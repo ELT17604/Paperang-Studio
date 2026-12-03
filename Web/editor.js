@@ -262,6 +262,7 @@ export function mountEditor(container, preview, { t, onChange, onError, onSettin
     panel = node('div', 'ed-panel'),
     notice = node('div', 'ed-notice');
   notice.setAttribute('role', 'status');
+  tabs.setAttribute('aria-label', t('Editor modes', '编辑模式'));
   container.append(tabs, panel, notice);
   const group = (parent, cls) => {
     const el = node('div', cls);
@@ -325,7 +326,7 @@ export function mountEditor(container, preview, { t, onChange, onError, onSettin
       change(el.value);
       schedule();
     };
-    parent.append(el);
+    field(parent, title, el);
     return el;
   }
   function fileButton(parent, title, accept, act) {
@@ -531,8 +532,8 @@ export function mountEditor(container, preview, { t, onChange, onError, onSettin
         2,
       ).maxLength = 10000;
     const geo = group(panel, 'ed-fields');
-    number(geo, 'X', l, 'x', 0, 575);
-    number(geo, 'Y', l, 'y', 0, 1399);
+    number(geo, 'X (px)', l, 'x', 0, 575);
+    number(geo, 'Y (px)', l, 'y', 0, 1399);
     number(geo, t('Width (px)', '宽 (px)'), l, 'w', 1, 576);
     number(geo, t('Height (px)', '高 (px)'), l, 'h', 1, 1400);
     if (l.kind === 'qr') {
@@ -632,6 +633,7 @@ export function mountEditor(container, preview, { t, onChange, onError, onSettin
   function build() {
     gesture = null;
     stage = null;
+    tabs.setAttribute('aria-label', t('Editor modes', '编辑模式'));
     tabs.replaceChildren();
     panel.replaceChildren();
     for (const [id, labels] of Object.entries(modes)) {
@@ -644,6 +646,7 @@ export function mountEditor(container, preview, { t, onChange, onError, onSettin
             revision++;
             statusMessage = '';
             build();
+            tabs.querySelector('[aria-pressed="true"]')?.focus();
           }
         },
         id === mode,
@@ -857,7 +860,20 @@ export function mountEditor(container, preview, { t, onChange, onError, onSettin
   }
   build();
   return {
-    refreshLanguage: build,
+    refreshLanguage() {
+      const open = Array.from(panel.querySelectorAll('details'), d => d.open);
+      const active = document.activeElement;
+      const controls = Array.from(container.querySelectorAll('button, input, select, textarea, summary'));
+      const index = controls.indexOf(active);
+      const selection = active?.tagName === 'TEXTAREA' ? [active.selectionStart, active.selectionEnd] : null;
+      build();
+      panel.querySelectorAll('details').forEach((d, i) => { d.open = !!open[i]; });
+      if (index >= 0) {
+        const next = container.querySelectorAll('button, input, select, textarea, summary')[index];
+        next?.focus({ preventScroll: true });
+        if (selection && next?.tagName === 'TEXTAREA') next.setSelectionRange(...selection);
+      }
+    },
     setSettings(options) {
       if ('dither' in options && (options.dither || s.method !== 'ordered'))
         s.method = options.dither ? 'floyd' : 'threshold';

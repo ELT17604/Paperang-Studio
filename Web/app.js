@@ -1,5 +1,6 @@
 import { Printer } from './ble.js';
 import { mountEditor } from './editor.js';
+import { resolveLocale, translate, copiesLabel } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const defaults = {
@@ -55,28 +56,45 @@ function normalized(current, updates) {
 }
 let settings = normalized(defaults, stored('settings'));
 const prefs = { language: 'auto', mode: 'auto', style: 'morandi', ...stored('preferences') };
-const dark = matchMedia('(prefers-color-scheme: dark)');
-const language = () =>
-  prefs.language === 'auto' ? navigator.languages?.[0] || navigator.language : prefs.language;
-const t = (en, zh) => (language()?.toLowerCase().startsWith('zh') ? zh : en);
+if (prefs.language === 'zh') prefs.language = 'zh-CN';
+if (!['auto', 'zh-CN', 'en', 'ja', 'sv'].includes(prefs.language)) prefs.language = 'auto';
+if (!['auto', 'light', 'dark'].includes(prefs.mode)) prefs.mode = 'auto';
+if (!['morandi', 'aero'].includes(prefs.style)) prefs.style = 'morandi';
+const dark = window.matchMedia?.('(prefers-color-scheme: dark)');
+const language = () => resolveLocale(prefs.language, navigator.languages || [navigator.language]);
+const t = (en, zh) => translate(language(), en, zh);
 let currentBytes = null,
   busy = '',
   deviceName = '',
   dialogPage = '',
   editor;
-function message(value = '') {
-  $('notice').textContent = value;
-  $('notice').hidden = !value;
+function message(value = '', kind = 'error') {
+  const target = busy === 'print' ? 'print-feedback' : 'notice';
+  if (!value) {
+    for (const id of ['notice', 'print-feedback']) {
+      $(id).textContent = '';
+      $(id).hidden = true;
+    }
+    return;
+  }
+  const el = $(target);
+  el.textContent = t(value);
+  el.dataset.kind = kind;
+  el.hidden = false;
 }
 function applyPreferences() {
   const root = document.documentElement;
-  root.lang = t('en', 'zh-CN');
+  root.lang = language();
+  document.title = t('Print workspace', '打印工作台') + ' · Paperang Studio';
   root.dataset.style = prefs.style;
-  root.dataset.mode = prefs.mode === 'auto' ? (dark.matches ? 'dark' : 'light') : prefs.mode;
+  root.dataset.mode = prefs.mode === 'auto' ? (dark?.matches ? 'dark' : 'light') : prefs.mode;
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(root)
     .getPropertyValue('--bg')
     .trim();
   document.querySelectorAll('[data-en]').forEach((el) => (el.textContent = t(el.dataset.en, el.dataset.zh)));
+  $('preferences').setAttribute('aria-label', t('Preferences', '偏好设置'));
+  $('progress').setAttribute('aria-label', t('Print transfer progress', '打印传输进度'));
+  $('preview').setAttribute('aria-label', t('Paper output', '纸张输出预览'));
 }
 const printer = new Printer(() => {
   deviceName = '';
@@ -99,10 +117,8 @@ function update() {
     : t('Connect printer', '连接打印机');
   $('dimensions').textContent = currentBytes ? '576 × ' + currentBytes.length / 72 + ' px' : '576 px';
   $('summary').textContent =
-    t(settings.copies + ' ' + (settings.copies === 1 ? 'copy' : 'copies'), settings.copies + ' 份') +
-    ' · ' +
-    settings.density +
-    '%';
+    copiesLabel(language(), settings.copies) + ' · ' +
+    new Intl.NumberFormat(language(), { style: 'percent' }).format(settings.density / 100);
   $('preview').hidden = !currentBytes;
   $('empty').hidden = !!currentBytes;
   $('print').disabled = !currentBytes || !connected || !$('armed').checked || !!busy;
@@ -111,7 +127,16 @@ function update() {
   $('progress').hidden = busy !== 'print';
   $('print-settings').disabled = !!busy;
   $('editor').inert = busy === 'print';
-  $('notice').setAttribute('aria-live', 'polite');
+  $('preferences').disabled = busy === 'print';
+  $('print-hint').textContent = busy === 'print'
+    ? t('Keep this page open while sending.', '发送期间请保持页面打开。')
+    : !connected
+      ? t('Connect a printer to print.', '连接打印机后即可打印。')
+      : !currentBytes
+        ? t('Add content to prepare a print.', '添加内容以生成打印预览。')
+        : !$('armed').checked
+          ? t('Enable printing when the preview is ready.', '确认预览后，开启打印。')
+          : t('Ready to send.', '可以发送打印数据。');
 }
 const paths = {
   bluetooth: 'm7 7 10 10-5 4V3l5 4L7 17',
@@ -189,8 +214,10 @@ function drawDialog() {
     $('dialog-title').textContent = t('Preferences', '偏好设置');
     preference('language', 'Language', '界面语言', [
       ['auto', 'System', '跟随系统'],
-      ['zh', '简体中文', '简体中文'],
+      ['zh-CN', '简体中文', '简体中文'],
       ['en', 'English', 'English'],
+      ['ja', '日本語', '日本語'],
+      ['sv', 'Svenska', 'Svenska'],
     ]);
     preference('mode', 'Appearance', '外观', [
       ['auto', 'System', '跟随系统'],
@@ -199,7 +226,7 @@ function drawDialog() {
     ]);
     preference('style', 'Theme', '主题', [
       ['morandi', 'Morandi', '莫兰迪'],
-      ['aero', 'Frutiger Aero', 'Frutiger Aero'],
+      ['aero', 'Aero', '天空蓝'],
     ]);
     return;
   }
@@ -224,7 +251,13 @@ function drawDialog() {
     ['between', 'Feed between copies', '每份之间送纸'],
   ])
     field(paper, ...args);
-  const ble = group('Bluetooth transfer', '蓝牙传输');
+  const advanced = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = t('Bluetooth transfer', '蓝牙传输');
+  const ble = document.createElement('div');
+  ble.className = 'fields';
+  advanced.append(summary, ble);
+  $('dialog-body').append(advanced);
   field(ble, 'interval', 'Write interval · ms', '写入间隔 · ms');
   field(ble, 'chunk', 'Chunk limit · bytes', '分块上限 · 字节');
 }
@@ -283,7 +316,7 @@ $('print').onclick = async () => {
     await printer.print(currentBytes, { ...settings }, (fraction) => {
       $('progress').value = fraction;
     });
-    message(t('Print data sent.', '打印数据已发送。'));
+    message(t('Print data sent.', '打印数据已发送。'), 'success');
   } catch (e) {
     message(e.message);
   } finally {
@@ -295,5 +328,5 @@ window.addEventListener('languagechange', () => {
   refresh();
   if ($('dialog').open) drawDialog();
 });
-dark.addEventListener('change', applyPreferences);
+dark?.addEventListener?.('change', applyPreferences);
 update();
