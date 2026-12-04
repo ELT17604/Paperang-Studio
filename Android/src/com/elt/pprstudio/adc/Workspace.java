@@ -1,5 +1,7 @@
 package com.elt.pprstudio.adc;
 
+import static com.elt.pprstudio.adc.StudioDesign.Role.*;
+
 import android.app.Dialog;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -66,10 +68,8 @@ final class Workspace
 		text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
 		text.setMinLines(4);
 		text.setGravity(android.view.Gravity.TOP | android.view.Gravity.START);
-		text.setPadding(app.dp(16), app.dp(14), app.dp(16), app.dp(14));
-		text.setBackground(app.paperSurface());
-		text.setTextColor(app.getColor(android.R.color.system_neutral1_900));
-		text.setHintTextColor(app.getColor(android.R.color.system_neutral2_700));
+		app.design().input(text);
+		text.setId(View.generateViewId());
 		text.addTextChangedListener(new android.text.TextWatcher() {
 			@Override public void beforeTextChanged(CharSequence s, int start, int count, int after)
 			{
@@ -119,6 +119,9 @@ final class Workspace
 		{
 		case 0 ->
 		{
+			var textLabel = app.label("打印内容", 14);
+			textLabel.setLabelFor(text.getId());
+			tools.addView(textLabel);
 			tools.addView(withRuler(text));
 			tools.addView(app.button("文字排版", this::layoutSettings));
 		}
@@ -129,6 +132,7 @@ final class Workspace
 			thumbnail.setImageBitmap(image);
 			thumbnail.setContentDescription(image == null ? "尚未选择图片" : "原图");
 			thumbnail.setMinimumHeight(app.dp(140));
+			if (image == null) tools.addView(app.label("尚未选择图片", 14));
 			thumbnail.setMaxHeight(app.dp(190));
 			thumbnail.setAdjustViewBounds(true);
 			tools.addView(withRuler(thumbnail));
@@ -510,6 +514,7 @@ final class Workspace
 		EditText width = field(form, "宽", (int)layer.bounds.width());
 		EditText height = field(form, "高", (int)layer.bounds.height());
 		EditText content = new EditText(app);
+		app.design().input(content);
 		content.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
 		content.setText(layer.text);
 		if (layer.kind != PaperComposition.PHOTO)
@@ -673,6 +678,7 @@ final class Workspace
 		EditText size = photo ? null : field(form, "字号（点）", layout.fontSize());
 		EditText spacing = photo ? null : field(form, "行距（点）", layout.spacing());
 		EditText family = new EditText(app);
+		app.design().input(family);
 		family.setText(layout.family());
 		CheckBox bold = check("粗体", layout.bold());
 		Spinner rotation = choice("0°", "90°", "180°", "270°");
@@ -727,9 +733,9 @@ final class Workspace
 	Spinner choice(String... values)
 	{
 		Spinner spinner = new Spinner(app, Spinner.MODE_DROPDOWN);
-		spinner.setBackground(app.shape(app.getColor(android.R.color.system_neutral1_100), 14));
+		spinner.setBackground(app.design().surface(SURFACE, StudioDesign.CONTROL, OUTLINE, 1));
 		spinner.setPadding(app.dp(10), 0, app.dp(10), 0);
-		spinner.setPopupBackgroundDrawable(app.shape(app.getColor(android.R.color.system_neutral1_50), 16));
+		spinner.setPopupBackgroundDrawable(app.shape(app.color(SURFACE), StudioDesign.CARD));
 		ArrayAdapter<String> adapter = new ArrayAdapter<>(app, android.R.layout.simple_spinner_dropdown_item, values);
 		adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 		spinner.setAdapter(adapter);
@@ -743,14 +749,18 @@ final class Workspace
 		CheckBox check = new CheckBox(app);
 		check.setText(title);
 		check.setChecked(checked);
+		check.setMinHeight(app.dp(StudioDesign.TARGET));
 		return check;
 	}
 
 	EditText field(LinearLayout form, String name, int initial)
 	{
-		form.addView(app.label(name, 14));
 		EditText field = new EditText(app);
-		field.setContentDescription(name);
+		field.setId(View.generateViewId());
+		app.design().input(field);
+		var fieldLabel = app.label(name, 14);
+		fieldLabel.setLabelFor(field.getId());
+		form.addView(fieldLabel);
 		field.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
 		field.setText(Integer.toString(initial));
 		form.addView(field);
@@ -776,10 +786,11 @@ final class Workspace
 
 	Dialog form(String title, LinearLayout fields, Runnable save)
 	{
-		fields.setPadding(app.dp(24), app.dp(8), app.dp(24), app.dp(12));
+		fields.setPadding(0, app.dp(StudioDesign.SM), 0, app.dp(StudioDesign.MD));
 		ScrollView scroll = new ScrollView(app);
 		scroll.addView(fields);
 		var errorMessage = app.label("", 14);
+		errorMessage.setTextColor(app.color(ERROR));
 		errorMessage.setVisibility(View.GONE);
 		errorMessage.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
 		fields.addView(errorMessage, 0);
@@ -822,7 +833,7 @@ final class Workspace
 		{
 			super(app);
 			setContentDescription("排版画布");
-			setBackground(app.shape(app.getColor(android.R.color.system_neutral1_100), 18));
+			setBackground(app.shape(app.color(CONTAINER), StudioDesign.CARD));
 			setClipToOutline(true);
 		}
 
@@ -869,7 +880,7 @@ final class Workspace
 
 		@Override protected void onDraw(Canvas canvas)
 		{
-			backdrop.setColor(app.getColor(android.R.color.system_neutral2_200));
+			backdrop.setColor(app.color(DIVIDER));
 			int step = app.dp(14);
 			for (int y = step / 2; y < getHeight(); y += step)
 			{
@@ -885,7 +896,7 @@ final class Workspace
 			canvas.clipRect(0, 0, Raster.WIDTH, composition.height);
 			composition.draw(canvas, false);
 			canvas.restore();
-			backdrop.setColor(app.getColor(android.R.color.system_neutral1_100));
+			backdrop.setColor(app.color(CONTAINER));
 			canvas.drawRect(viewportWidth(), 0, getWidth(), getHeight(), backdrop);
 			ruler.draw(canvas, viewportWidth() + app.dp(8), top(), scale(), composition.height, getHeight(),
 			           printedRows);
@@ -896,7 +907,7 @@ final class Workspace
 			var box = selected.bounds;
 			float l = left() + box.left * scale(), r = left() + box.right * scale();
 			float t = top() + box.top * scale(), b = top() + box.bottom * scale();
-			paint.setColor(app.getColor(android.R.color.system_accent1_700));
+			paint.setColor(app.color(PAPER_GUIDE));
 			paint.setStyle(Paint.Style.STROKE);
 			paint.setStrokeWidth(app.dp(2));
 			canvas.drawRect(l, t, r, b, paint);
