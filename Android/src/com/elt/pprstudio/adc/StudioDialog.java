@@ -1,5 +1,7 @@
 package com.elt.pprstudio.adc;
 
+import static com.elt.pprstudio.adc.StudioDesign.Role.*;
+
 import android.animation.ValueAnimator;
 import android.app.Dialog;
 import android.content.DialogInterface;
@@ -73,7 +75,7 @@ final class StudioDialog
 		dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
 		var panel = app.column();
 		panel.setFocusableInTouchMode(true);
-		panel.setPadding(app.dp(20), app.dp(16), app.dp(20), app.dp(16));
+		panel.setPadding(app.dp(StudioDesign.XL), app.dp(StudioDesign.LG), app.dp(StudioDesign.XL), app.dp(StudioDesign.LG));
 		if (title != null)
 		{
 			var heading = app.label(title.toString(), 23);
@@ -114,7 +116,7 @@ final class StudioDialog
 		}
 		dialog.setContentView(panel);
 		var window = dialog.getWindow();
-		window.setBackgroundDrawable(app.shape(app.getColor(android.R.color.system_neutral1_50), 28));
+		window.setBackgroundDrawable(app.shape(app.color(SURFACE), StudioDesign.DIALOG));
 		window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND | WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
 		var attributes = window.getAttributes();
 		attributes.setBlurBehindRadius(app.dp(12));
@@ -124,12 +126,16 @@ final class StudioDialog
 		dialog.show();
 		int width = app.getResources().getDisplayMetrics().widthPixels;
 		window.setLayout(Math.min(width - app.dp(32), app.dp(460)), -2);
+		View previouslyFocused = app.getCurrentFocus();
 		panel.requestFocus();
 		var manager = app.getSystemService(WindowManager.class);
 		java.util.function.Consumer<Boolean> blur = enabled -> window.setDimAmount(enabled ? .28f : .44f);
 		blur.accept(manager.isCrossWindowBlurEnabled());
 		manager.addCrossWindowBlurEnabledListener(app.getMainExecutor(), blur);
-		dialog.setOnDismissListener(ignored -> manager.removeCrossWindowBlurEnabledListener(blur));
+		dialog.setOnDismissListener(ignored -> {
+			manager.removeCrossWindowBlurEnabledListener(blur);
+			if (previouslyFocused != null && previouslyFocused.isShown()) previouslyFocused.requestFocus();
+		});
 		if (ValueAnimator.areAnimatorsEnabled())
 		{
 			panel.setAlpha(0);
@@ -137,7 +143,7 @@ final class StudioDialog
 			panel.animate()
 			    .alpha(1)
 			    .translationY(0)
-			    .setDuration(180)
+			    .setDuration(StudioDesign.STANDARD)
 			    .setInterpolator(new PathInterpolator(.2f, 0, 0, 1))
 			    .start();
 		}
@@ -155,10 +161,11 @@ final class StudioDialog
 			if (action != null)
 				action.onClick(dialog, which);
 		});
-		app.setSelectedStyle(button, which == DialogInterface.BUTTON_POSITIVE);
+		app.design().button(button, which == DialogInterface.BUTTON_NEGATIVE ? StudioDesign.Action.TEXT :
+		        ("删除".contentEquals(label) || "清空".contentEquals(label)) ? StudioDesign.Action.DESTRUCTIVE : StudioDesign.Action.PRIMARY);
 		button.setPadding(app.dp(16), app.dp(8), app.dp(16), app.dp(8));
 		var params = new LinearLayout.LayoutParams(-2, -2);
-		params.setMarginStart(app.dp(6));
+		params.setMarginStart(app.dp(StudioDesign.SM));
 		footer.addView(button, params);
 	}
 }

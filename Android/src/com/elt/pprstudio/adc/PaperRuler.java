@@ -1,5 +1,7 @@
 package com.elt.pprstudio.adc;
 
+import static com.elt.pprstudio.adc.StudioDesign.Role.*;
+
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Typeface;
@@ -15,12 +17,13 @@ final class PaperRuler
 	{
 		this.app = app;
 		paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-		paint.setTextSize(app.dp(10));
+		paint.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,
+		        10, app.getResources().getDisplayMetrics()));
 	}
 
 	void draw(Canvas canvas, float x, float top, float scale, int rows, int height, int printedRows)
 	{
-		draw(canvas, x, top, scale, rows, height, printedRows, app.getColor(android.R.color.system_neutral2_600));
+		draw(canvas, x, top, scale, rows, height, printedRows, app.color(MUTED));
 	}
 
 	void draw(Canvas canvas, float x, float top, float scale, int rows, int height, int printedRows, int color)
@@ -47,7 +50,7 @@ final class PaperRuler
 			float y = top + printedRows * scale;
 			if (y >= 0 && y <= height)
 			{
-				paint.setColor(app.getColor(android.R.color.system_accent1_700));
+				paint.setColor(app.color(PRIMARY));
 				paint.setStrokeWidth(app.dp(2));
 				canvas.drawLine(x - app.dp(10), y, x + app.dp(5), y, paint);
 				paint.setStrokeWidth(0);

@@ -1,5 +1,7 @@
 package com.elt.pprstudio.adc;
 
+import static com.elt.pprstudio.adc.StudioDesign.Role.*;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -71,10 +73,15 @@ import java.util.concurrent.Executors;
 	private Runnable showPreview;
 	private WorkspacePreset exportingPreset;
 	private SharedPreferences appSettings;
+	private StudioDesign design;
+
+	StudioDesign design() { return design; }
+	int color(StudioDesign.Role role) { return design.color(role); }
 
 	@Override public void onCreate(Bundle state)
 	{
 		super.onCreate(state);
+		design = new StudioDesign(this);
 		appSettings = getSharedPreferences("app-settings", MODE_PRIVATE);
 		history = new PrintHistory(getSharedPreferences("print-history", MODE_PRIVATE),
 		                           new LocalRasters(getFilesDir(), "print-history"),
@@ -82,11 +89,11 @@ import java.util.concurrent.Executors;
 		materials = new MaterialLibrary(getSharedPreferences("drawing-library", MODE_PRIVATE),
 		                                new LocalRasters(getFilesDir(), "drawing-library"));
 		ScrollView scroll = new ScrollView(this);
-		scroll.setBackgroundColor(getColor(android.R.color.system_neutral1_10));
+		scroll.setBackgroundColor(color(CANVAS));
 		LinearLayout page = column();
-		page.setPadding(dp(20), dp(16), dp(20), dp(24));
+		page.setPadding(dp(StudioDesign.LG), dp(StudioDesign.LG), dp(StudioDesign.LG), dp(StudioDesign.XL));
 		LinearLayout screen = column();
-		screen.setBackgroundColor(getColor(android.R.color.system_neutral1_10));
+		screen.setBackgroundColor(color(CANVAS));
 		screen.setOnApplyWindowInsetsListener((view, insets) -> {
 			var bars = insets.getInsets(android.view.WindowInsets.Type.systemBars() |
 			                            android.view.WindowInsets.Type.displayCutout());
@@ -124,17 +131,18 @@ import java.util.concurrent.Executors;
 		titleGroup.setPadding(dp(12), 0, 0, 0);
 		TextView title = label("Paperang Studio", 26);
 		title.setTypeface(null, android.graphics.Typeface.BOLD);
+		title.setAccessibilityHeading(true);
 		titleGroup.addView(title);
 		TextView subtitle = label("Paperang P2 · 蓝牙打印", 13);
-		subtitle.setTextColor(getColor(android.R.color.system_neutral2_700));
+		subtitle.setTextColor(color(MUTED));
 		titleGroup.addView(subtitle);
 		heading.addView(titleGroup, new LinearLayout.LayoutParams(0, -2, 1));
 		page.addView(heading);
 
 		LinearLayout printerPanel = card(page, "打印机");
 		status = label("连接 P2 后即可打印。", 16);
-		status.setBackground(shape(getColor(android.R.color.system_neutral1_100), 18));
-		status.setPadding(dp(14), dp(12), dp(14), dp(12));
+		status.setBackground(shape(color(CONTAINER), StudioDesign.CONTROL));
+		status.setPadding(dp(StudioDesign.MD), dp(StudioDesign.MD), dp(StudioDesign.MD), dp(StudioDesign.MD));
 		status.setAccessibilityLiveRegion(TextView.ACCESSIBILITY_LIVE_REGION_POLITE);
 		printerPanel.addView(status);
 		scanPrinter = button("扫描打印机", this::startScan);
@@ -167,7 +175,7 @@ import java.util.concurrent.Executors;
 		LinearLayout tray = column();
 		paperTray = tray;
 		tray.setPadding(dp(14), dp(14), dp(14), dp(16));
-		tray.setBackground(shape(getColor(android.R.color.system_neutral1_200), 20));
+		tray.setBackground(shape(color(STAGE), StudioDesign.LARGE));
 		LinearLayout paper = column();
 		paper.setBackground(paperSurface());
 		paper.setPadding(dp(8), dp(9), dp(8), dp(16));
@@ -175,10 +183,7 @@ import java.util.concurrent.Executors;
 		tray.addView(paper);
 		previewPanel.addView(tray);
 		print = button("打印预览内容", this::confirmPrint);
-		print.setTextColor(getColor(android.R.color.system_accent1_10));
-		print.setBackground(new android.graphics.drawable.RippleDrawable(
-		    android.content.res.ColorStateList.valueOf(0x33ffffff),
-		    shape(getColor(android.R.color.system_accent1_700), 24), null));
+		design.button(print, StudioDesign.Action.PRIMARY);
 		previewPanel.addView(print);
 		inspect = button("原始点阵", this::inspectPreview);
 		workStatus = label("连接 P2 后即可打印。", 16);
@@ -196,8 +201,8 @@ import java.util.concurrent.Executors;
 		page.addView(materialPanel);
 
 		LinearLayout navigation = new LinearLayout(this);
-		navigation.setPadding(dp(12), dp(4), dp(12), dp(8));
-		navigation.setBackgroundColor(getColor(android.R.color.system_neutral1_50));
+		navigation.setPadding(dp(StudioDesign.SM), dp(StudioDesign.SM), dp(StudioDesign.SM), dp(StudioDesign.SM));
+		navigation.setBackgroundColor(color(SURFACE));
 		Button editorTab = button("工作台", () -> {});
 		Button printerTab = button("打印机", () -> {});
 		Button historyTab = button("历史", () -> {});
@@ -209,11 +214,14 @@ import java.util.concurrent.Executors;
 			navigation.addView(tab, cell);
 		}
 		int[] currentPage = {-1};
+		int[] savedScroll = new int[tabs.length];
 		openPage = index ->
 		{
 			if (index == currentPage[0])
 				return;
 			boolean animate = currentPage[0] >= 0 && android.animation.ValueAnimator.areAnimatorsEnabled();
+			if (currentPage[0] >= 0)
+				savedScroll[currentPage[0]] = scroll.getScrollY();
 			currentPage[0] = index;
 			printerPanel.setVisibility(index == 1 ? android.view.View.VISIBLE : android.view.View.GONE);
 			work.setVisibility(index == 0 ? android.view.View.VISIBLE : android.view.View.GONE);
@@ -226,11 +234,11 @@ import java.util.concurrent.Executors;
 				showMaterials();
 			for (int i = 0; i < tabs.length; i++)
 				setSelectedStyle(tabs[i], i == index);
-			scroll.scrollTo(0, 0);
+			scroll.post(() -> { if (currentPage[0] == index) scroll.scrollTo(0, savedScroll[index]); });
 			page.animate().cancel();
 			page.setAlpha(animate ? .72f : 1f);
 			if (animate)
-				page.animate().alpha(1f).setDuration(150).start();
+				page.animate().alpha(1f).setDuration(StudioDesign.FAST).start();
 		};
 		for (int i = 0; i < tabs.length; i++)
 		{
@@ -239,6 +247,30 @@ import java.util.concurrent.Executors;
 		}
 		setButtonAction(connectFromWorkspace, () -> openPage.accept(1));
 		screen.addView(navigation);
+        // The same navigation destinations and content instances survive window resizing.
+        screen.addOnLayoutChangeListener((view, l, t, r, b, ol, ot, or, ob) -> {
+            int width = r - l - screen.getPaddingLeft() - screen.getPaddingRight();
+            boolean wide = width >= dp(600);
+            int wanted = wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL;
+            int rail = width >= dp(840) ? dp(200) : dp(112);
+            if (screen.getOrientation() != wanted ||
+                (wide && navigation.getLayoutParams().width != rail)) {
+                screen.removeView(navigation);
+                screen.setOrientation(wanted);
+                scroll.setLayoutParams(wide ? new LinearLayout.LayoutParams(0, -1, 1) :
+                        new LinearLayout.LayoutParams(-1, 0, 1));
+                navigation.setOrientation(wide ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+                for (Button tab : tabs) {
+                    LinearLayout.LayoutParams cell = wide ? new LinearLayout.LayoutParams(-1, -2) :
+                            new LinearLayout.LayoutParams(0, -2, 1);
+                    cell.setMargins(dp(StudioDesign.XS), dp(StudioDesign.XS),
+                            dp(StudioDesign.XS), dp(StudioDesign.XS));
+                    tab.setLayoutParams(cell);
+                }
+                if (wide) screen.addView(navigation, 0, new LinearLayout.LayoutParams(rail, -1));
+                else screen.addView(navigation, new LinearLayout.LayoutParams(-1, -2));
+            }
+        });
 		openPage.accept(0);
 		refreshButtons();
 	}
@@ -260,9 +292,9 @@ import java.util.concurrent.Executors;
 		TextView view = new TextView(this);
 		view.setText(text);
 		view.setTextSize(size);
-		view.setTextColor(getColor(android.R.color.system_neutral1_900));
-		view.setLineSpacing(dp(2), 1f);
-		view.setPadding(0, dp(6), 0, dp(6));
+		view.setTextColor(color(ON_SURFACE));
+		view.setLineSpacing(0, 1.25f);
+		view.setPadding(0, dp(StudioDesign.XS), 0, dp(StudioDesign.XS));
 		return view;
 	}
 
@@ -270,18 +302,8 @@ import java.util.concurrent.Executors;
 	{
 		Button button = new Button(this);
 		button.setText(text);
-		button.setAllCaps(false);
 		button.setStateListAnimator(null);
-		button.setMinHeight(dp(48));
-		button.setPadding(dp(8), dp(8), dp(8), dp(8));
-		button.setMinimumWidth(0);
-		button.setMinWidth(0);
-		button.setTextColor(new android.content.res.ColorStateList(
-		    new int[][] {new int[] {-android.R.attr.state_enabled}, new int[] {}},
-		    new int[] {getColor(android.R.color.system_neutral1_600), getColor(android.R.color.system_accent1_800)}));
-		var background = shape(getColor(android.R.color.system_accent1_100), 24);
-		var ripple = android.content.res.ColorStateList.valueOf(0x24000000);
-		button.setBackground(new android.graphics.drawable.RippleDrawable(ripple, background, null));
+		design.button(button, StudioDesign.Action.NEUTRAL);
 		LinearLayout.LayoutParams spacing = new LinearLayout.LayoutParams(-1, -2);
 		spacing.setMargins(0, dp(4), 0, dp(4));
 		button.setLayoutParams(spacing);
@@ -305,7 +327,7 @@ import java.util.concurrent.Executors;
 		for (Button button : buttons)
 		{
 			var cell = new LinearLayout.LayoutParams(0, -2, 1);
-			cell.setMargins(dp(3), dp(3), dp(3), dp(3));
+			cell.setMargins(dp(StudioDesign.XS), dp(StudioDesign.XS), dp(StudioDesign.XS), dp(StudioDesign.XS));
 			row.addView(button, cell);
 		}
 		return row;
@@ -313,12 +335,7 @@ import java.util.concurrent.Executors;
 
 	void setSelectedStyle(Button button, boolean selected)
 	{
-		button.setSelected(selected);
-		int surface = getColor(selected ? android.R.color.system_accent1_700 : android.R.color.system_neutral1_100);
-		button.setTextColor(
-		    getColor(selected ? android.R.color.system_accent1_10 : android.R.color.system_accent1_800));
-		button.setBackground(new android.graphics.drawable.RippleDrawable(
-		    android.content.res.ColorStateList.valueOf(selected ? 0x33ffffff : 0x24000000), shape(surface, 24), null));
+		design.button(button, selected ? StudioDesign.Action.SELECTED : StudioDesign.Action.UNSELECTED);
 	}
 
 	void jumpToPreview()
@@ -356,11 +373,13 @@ import java.util.concurrent.Executors;
 			var details = column();
 			var mark = new ImageView(this);
 			mark.setImageResource(getApplicationInfo().icon);
+			mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 			var iconSize = new LinearLayout.LayoutParams(dp(60), dp(60));
 			iconSize.bottomMargin = dp(10);
 			details.addView(mark, iconSize);
+			details.addView(label("Paperang P2 蓝牙打印、排版与手绘工作台。", 14));
 			var metadata = column();
-			metadata.setBackground(shape(getColor(android.R.color.system_neutral1_100), 18));
+			metadata.setBackground(shape(color(CONTAINER), 18));
 			metadata.setPadding(dp(14), dp(8), dp(14), dp(8));
 			metadata.addView(label("版本 · " + info.versionName, 15));
 			metadata.addView(label("内部版本 · " + info.getLongVersionCode(), 14));
@@ -368,8 +387,10 @@ import java.util.concurrent.Executors;
 			fingerprint.setTextIsSelectable(true);
 			metadata.addView(fingerprint);
 			details.addView(metadata);
+			details.addView(button("GitHub", () -> startActivity(new Intent(Intent.ACTION_VIEW,
+			        android.net.Uri.parse("https://github.com/ELT17604/Paperang-Studio")))));
 			TextView copyright = label("© 2026 ELT Group", 13);
-			copyright.setTextColor(getColor(android.R.color.system_neutral2_700));
+			copyright.setTextColor(color(MUTED));
 			copyright.setPadding(0, dp(12), 0, 0);
 			details.addView(copyright);
 			new StudioDialog(this)
@@ -395,7 +416,7 @@ import java.util.concurrent.Executors;
 	{
 		boolean printerReady = session != null && session.canPrint();
 		print.setEnabled(!preparingPrint && raster != null && printerReady);
-		print.setAlpha(print.isEnabled() ? 1f : .5f);
+		// Disabled appearance is managed by the shared button state drawable.
 		boolean connected = session != null && session.isOpen();
 		scanPrinter.setEnabled(!connected && scan == null);
 		scanPrinter.setText(scan == null ? "扫描打印机" : "正在扫描…");
@@ -690,7 +711,7 @@ import java.util.concurrent.Executors;
 
 	PaperSurface paperSurface()
 	{
-		return new PaperSurface(Color.WHITE, getColor(android.R.color.system_neutral1_300),
+		return new PaperSurface(color(PAPER), color(PAPER_EDGE),
 		                        getResources().getDisplayMetrics().density);
 	}
 
@@ -705,7 +726,7 @@ import java.util.concurrent.Executors;
 	private LinearLayout card(LinearLayout parent, String title)
 	{
 		LinearLayout card = column();
-		card.setBackground(shape(getColor(android.R.color.system_neutral1_50), 28));
+		card.setBackground(shape(color(SURFACE), StudioDesign.CARD));
 		card.setPadding(dp(16), dp(12), dp(16), dp(16));
 		var params = new LinearLayout.LayoutParams(-1, -2);
 		params.topMargin = dp(16);
@@ -906,6 +927,11 @@ import java.util.concurrent.Executors;
 		var name = new android.widget.EditText(this);
 		name.setSingleLine(true);
 		name.setHint("素材名称");
+		design.input(name);
+		name.setId(View.generateViewId());
+		TextView nameLabel = label("素材名称", 14);
+		nameLabel.setLabelFor(name.getId());
+		fields.addView(nameLabel);
 		name.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(60)});
 		fields.addView(name);
 		workspace.form("保存到本地素材库", fields, () -> {
@@ -1258,17 +1284,19 @@ import java.util.concurrent.Executors;
 			if (row == null)
 				continue;
 			var entry = card(historyPanel, row.optString("title"));
-			entry.setBackground(paperSurface());
+			entry.setBackground(new PaperSurface(color(SURFACE), color(DIVIDER),
+			        getResources().getDisplayMetrics().density));
 			entry.setPadding(dp(16), dp(12), dp(16), dp(21));
 			entry.addView(label(row.optString("detail"), 14));
 			entry.addView(label(row.optString("status"), 15));
 			TextView time = label(date.format(new java.util.Date(row.optLong("time"))), 12);
-			time.setTextColor(getColor(android.R.color.system_neutral2_700));
+			time.setTextColor(color(MUTED));
 			entry.addView(time);
 			String id = row.optString("id");
 			Button delete =
 			    button("删除记录",
 				       () -> confirmDelete("删除这条记录及其打印内容？", () -> history.delete(id), this::showHistory));
+			design.button(delete, StudioDesign.Action.DESTRUCTIVE);
 			delete.setEnabled(!"发送中".equals(row.optString("status")));
 			if (history.hasRaster(id))
 			{

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="efds_canvas">#1C1C1E</color>
+    <color name="efds_surface">#2C2C2E</color>
+    <color name="efds_container">#363638</color>
+    <color name="efds_on_surface">#F1F1F3</color>
+    <color name="efds_muted">#B0B0B5</color>
+    <color name="efds_outline">#85858D</color>
+    <color name="efds_divider">#444449</color>
+    <color name="efds_primary">#A2B9DC</color>
+    <color name="efds_on_primary">#202C40</color>
+    <color name="efds_primary_container">#34445D</color>
+    <color name="efds_on_primary_container">#D5E3F8</color>
+    <color name="efds_error">#F0A4AD</color>
+    <color name="efds_on_error">#461C26</color>
+    <color name="efds_error_container">#4B2D34</color>
+    <color name="efds_on_error_container">#FCD1D6</color>
+    <color name="efds_success">#98D4B0</color>
+    <color name="efds_warning">#E4BE7B</color>
+    <color name="efds_info">#9DBFE5</color>
+    <color name="efds_paper">#FFFFFF</color>
+    <color name="efds_paper_edge">#85858D</color>
+    <color name="efds_paper_ink">#242426</color>
+    <color name="efds_paper_guide">#48699D</color>
+    <color name="efds_stage">#363638</color>
+</resources>

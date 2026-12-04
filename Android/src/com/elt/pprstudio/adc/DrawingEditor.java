@@ -1,5 +1,7 @@
 package com.elt.pprstudio.adc;
 
+import static com.elt.pprstudio.adc.StudioDesign.Role.*;
+
 import android.app.Dialog;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -20,19 +22,21 @@ final class DrawingEditor
 
 	static void open(MainActivity app, byte[] previous, Consumer<byte[]> use)
 	{
-		Dialog dialog = new Dialog(app, android.R.style.Theme_Material_Light_NoActionBar);
+		Dialog dialog = new Dialog(app, app.getResources().getIdentifier("StudioTheme", "style", app.getPackageName()));
 		LinearLayout page = app.column();
-		page.setBackgroundColor(app.getColor(android.R.color.system_neutral1_10));
+		page.setBackgroundColor(app.color(CANVAS));
 		page.setPadding(app.dp(12), app.dp(8), app.dp(12), app.dp(12));
 		var heading = app.label("手绘纸条", 24);
+		heading.setAccessibilityHeading(true);
 		page.addView(heading);
 		var pad = new Pad(app);
 		if (previous != null)
 			pad.base = Raster.bitmap(previous, Color.TRANSPARENT);
 		var hint = app.label("单指或触控笔绘制 · 双指平移或缩放 · 尺标 mm", 13);
+		hint.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
 		page.addView(hint);
 		var stage = new android.widget.FrameLayout(app);
-		stage.setBackground(app.shape(0xff485361, 24));
+		stage.setBackground(app.shape(app.color(STAGE), StudioDesign.LARGE));
 		stage.setClipToOutline(true);
 		stage.setPadding(app.dp(12), app.dp(10), app.dp(12), app.dp(10));
 		stage.addView(pad, new android.widget.FrameLayout.LayoutParams(-1, -1));
@@ -70,19 +74,27 @@ final class DrawingEditor
 			                           }
 			                           catch (IllegalArgumentException error)
 			                           {
-				                           hint.setText(error.getMessage());
+				                           hint.setTextColor(app.color(ERROR));
+			                           hint.setText(error.getMessage());
 				                           return;
 			                           }
 			                           dialog.dismiss();
 			                           use.accept(bytes);
 		                           })));
+		page.setOnApplyWindowInsetsListener((view, insets) -> {
+			var bars = insets.getInsets(android.view.WindowInsets.Type.systemBars() |
+			        android.view.WindowInsets.Type.displayCutout());
+			view.setPadding(bars.left + app.dp(StudioDesign.MD), bars.top + app.dp(StudioDesign.SM),
+			        bars.right + app.dp(StudioDesign.MD), bars.bottom + app.dp(StudioDesign.MD));
+			return insets;
+		});
 		dialog.setContentView(page);
 		dialog.show();
 		dialog.getWindow().setLayout(-1, -1);
 		if (android.animation.ValueAnimator.areAnimatorsEnabled())
 		{
 			stage.setAlpha(0);
-			stage.animate().alpha(1).setDuration(180).start();
+			stage.animate().alpha(1).setDuration(StudioDesign.STANDARD).start();
 		}
 	}
 
@@ -97,6 +109,7 @@ final class DrawingEditor
 		private final int rulerHeight;
 		private final Paint rulerSurface = new Paint();
 		private final int rulerInk;
+		private final int edgeColor;
 		private PaperGesture gesture;
 		private float zoom = 1, offsetX, offsetY;
 		private boolean navigating;
@@ -114,10 +127,11 @@ final class DrawingEditor
 			ruler = new PaperRuler(app);
 			gutter = app.dp(43);
 			rulerHeight = app.dp(28);
-			rulerSurface.setColor(app.getColor(android.R.color.system_accent2_200));
-			rulerInk = app.getColor(android.R.color.system_accent2_900);
+			rulerSurface.setColor(app.color(CONTAINER));
+			rulerInk = app.color(ON_SURFACE);
 			surface.setColor(Color.WHITE);
-			edge.setColor(0xff26303b);
+			edgeColor = app.color(PAPER_EDGE);
+			edge.setColor(edgeColor);
 			pen.setColor(Color.BLACK);
 			pen.setStrokeCap(Paint.Cap.ROUND);
 			pen.setStrokeJoin(Paint.Join.ROUND);
@@ -196,7 +210,7 @@ final class DrawingEditor
 			edge.setTextSize(rulerHeight * .38f);
 			edge.setTextAlign(Paint.Align.CENTER);
 			canvas.drawText("mm", viewportWidth() + gutter / 2f, rulerHeight * .65f, edge);
-			edge.setColor(0xff26303b);
+			edge.setColor(edgeColor);
 		}
 
 		private void drawInk(Canvas canvas)
