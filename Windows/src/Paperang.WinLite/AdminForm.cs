@@ -22,15 +22,15 @@ internal sealed class AdminForm : Form
 	                                              IntegralHeight = false,
 	                                              ItemHeight = 46,
 	                                              Font = new Font("Microsoft YaHei UI", 11),
-	                                              BackColor = Color.FromArgb(239, 243, 249) };
+	                                              BackColor = StudioDesign.Container };
 	private readonly ComboBox pageSize = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 85 };
 	private readonly CheckBox hideRevoked =
 	    new() { Text = "隐藏已吊销", Checked = true, AutoSize = true, Padding = new Padding(8, 7, 0, 0) };
 	private readonly Label pageLabel = new() { AutoSize = true, Padding = new Padding(8, 8, 8, 0) };
 	private readonly Label heading = new() { AutoSize = true, Font = new Font("Microsoft YaHei UI", 17, FontStyle.Bold),
-	                                         ForeColor = Color.FromArgb(26, 43, 69) };
+	                                         ForeColor = StudioDesign.Text };
 	private readonly Label message = new() { Dock = DockStyle.Fill, AutoSize = true, Padding = new Padding(10),
-	                                         ForeColor = Color.FromArgb(65, 83, 107) };
+	                                         ForeColor = StudioDesign.Muted };
 	private readonly DataGridView grid = new() { Dock = DockStyle.Fill,
 	                                             ReadOnly = true,
 	                                             AllowUserToAddRows = false,
@@ -46,13 +46,13 @@ internal sealed class AdminForm : Form
 	private readonly TextBox detail =
 	    new() { Dock = DockStyle.Fill,        Multiline = true, ReadOnly = true,
 		        ScrollBars = ScrollBars.Both, WordWrap = false, BorderStyle = BorderStyle.None,
-		        BackColor = Color.White };
+		        BackColor = StudioDesign.Surface };
 	private readonly TextBox bodyText = new() { Multiline = true,
 	                                            ReadOnly = true,
 	                                            Dock = DockStyle.Fill,
 	                                            ScrollBars = ScrollBars.Vertical,
 	                                            BorderStyle = BorderStyle.None,
-	                                            BackColor = Color.White };
+	                                            BackColor = StudioDesign.Surface };
 	private readonly PictureBox bodyImage =
 	    new() { Dock = DockStyle.Fill, SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.White };
 	private readonly FlowLayoutPanel actions =
@@ -83,7 +83,7 @@ internal sealed class AdminForm : Form
 		Font = new Font("Microsoft YaHei UI", 9.5f);
 		AutoScaleMode = AutoScaleMode.Dpi;
 		StartPosition = FormStartPosition.CenterParent;
-		BackColor = Color.FromArgb(246, 248, 252);
+		BackColor = StudioDesign.Canvas;
 		var root =
 		    new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 3, ColumnCount = 1, Padding = new Padding(20) };
 		root.RowStyles.Add(new(SizeType.AutoSize));
@@ -96,9 +96,9 @@ internal sealed class AdminForm : Form
 		    new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.TopDown, Dock = DockStyle.Fill };
 		title.Controls.Add(new Label { Text = "管理中心", AutoSize = true,
 		                               Font = new Font(Font.FontFamily, 23, FontStyle.Bold),
-		                               ForeColor = Color.FromArgb(26, 43, 69) });
+		                               ForeColor = StudioDesign.Text });
 		title.Controls.Add(new Label { Text = "所有者私钥 · 安全连接   /   " + settings.Server, AutoSize = true,
-		                               ForeColor = Color.DimGray });
+		                               ForeColor = StudioDesign.Muted });
 		var login = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Dock = DockStyle.Fill };
 		AddButton(login, "登录 / 重新登录", LoginSaved);
 		AddButton(login, "切换私钥…", PrivateLogin);
@@ -124,12 +124,13 @@ internal sealed class AdminForm : Form
 			if (e.Index < 0)
 				return;
 			bool selected = (e.State & DrawItemState.Selected) != 0;
-			using var brush = new SolidBrush(selected ? Color.FromArgb(219, 231, 250) : navigation.BackColor);
+			using var brush = new SolidBrush(selected ? StudioDesign.Selection : navigation.BackColor);
 			e.Graphics.FillRectangle(brush, e.Bounds);
 			TextRenderer.DrawText(e.Graphics, categories[e.Index], navigation.Font,
 			                      new Rectangle(e.Bounds.X + 10, e.Bounds.Y, e.Bounds.Width - 12, e.Bounds.Height),
-			                      selected ? Color.FromArgb(25, 70, 135) : Color.FromArgb(65, 83, 107),
+			                      selected ? StudioDesign.SelectionText : StudioDesign.Muted,
 			                      TextFormatFlags.Left | TextFormatFlags.VerticalCenter);
+			e.DrawFocusRectangle();
 		};
 		navigation.Items.AddRange(categories);
 		navigation.SelectedIndex = view.SelectedIndex;
@@ -137,7 +138,7 @@ internal sealed class AdminForm : Form
 		                          BackColor = navigation.BackColor, Margin = new Padding(0, 0, 18, 0) };
 		sidebar.Controls.Add(navigation);
 		workspace.Controls.Add(sidebar, 0, 0);
-		var main = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 5, BackColor = Color.White,
+		var main = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 5, BackColor = StudioDesign.Surface,
 		                                  Padding = new Padding(16) };
 		main.RowStyles.Add(new(SizeType.AutoSize));
 		main.RowStyles.Add(new(SizeType.AutoSize));
@@ -178,18 +179,18 @@ internal sealed class AdminForm : Form
 		grid.ColumnHeadersHeight = 40;
 		grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
 		grid.ColumnHeadersDefaultCellStyle =
-		    new DataGridViewCellStyle { BackColor = Color.FromArgb(239, 243, 249),
-			                            ForeColor = Color.FromArgb(47, 65, 89), Font = new Font(Font, FontStyle.Bold),
+		    new DataGridViewCellStyle { BackColor = StudioDesign.Container,
+			                            ForeColor = StudioDesign.Text, Font = new Font(Font, FontStyle.Bold),
 			                            Padding = new Padding(6) };
 		grid.DefaultCellStyle = new DataGridViewCellStyle { Padding = new Padding(6, 3, 6, 3),
-		                                                    SelectionBackColor = Color.FromArgb(224, 235, 252),
-		                                                    SelectionForeColor = Color.FromArgb(24, 55, 98) };
-		grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(249, 251, 254);
+		                                                    SelectionBackColor = StudioDesign.Selection,
+		                                                    SelectionForeColor = StudioDesign.SelectionText };
+		grid.AlternatingRowsDefaultCellStyle.BackColor = StudioDesign.Canvas;
 		grid.RowTemplate.Height = 38;
 		var split = new SplitContainer { Dock = DockStyle.Fill,     Orientation = Orientation.Horizontal,
 		                                 Size = new Size(900, 480), SplitterDistance = 285,
 		                                 Panel1MinSize = 130,       Panel2MinSize = 100,
-		                                 SplitterWidth = 8,         BackColor = Color.FromArgb(246, 248, 252) };
+		                                 SplitterWidth = 8,         BackColor = StudioDesign.Canvas };
 		var contents = new TabControl { Dock = DockStyle.Fill, Padding = new Point(16, 6) };
 		var recordPage = new TabPage("记录详情") { Padding = new Padding(12) };
 		recordPage.Controls.Add(detail);
@@ -275,7 +276,7 @@ internal sealed class AdminForm : Form
 		                          Padding = new Padding(8, 3, 8, 3),
 		                          Margin = new Padding(0, 3, 8, 3),
 		                          FlatStyle = FlatStyle.Flat,
-		                          BackColor = Color.White };
+		                          BackColor = StudioDesign.Surface };
 		button.FlatAppearance.BorderColor = Color.FromArgb(211, 220, 232);
 		button.Click += async (_, _) => await Work(run);
 		panel.Controls.Add(button);

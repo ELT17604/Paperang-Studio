@@ -6,6 +6,7 @@ Run commands from the repository root.
 
 ```sh
 python3 scripts/check-versions.py
+python3 scripts/sync-design-colors.py --check
 python3 scripts/check-docs.py
 python3 scripts/check-source.py
 python3 tests/test_contract_inventory.py

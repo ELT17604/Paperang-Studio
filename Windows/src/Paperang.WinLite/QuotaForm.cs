@@ -13,7 +13,7 @@ internal sealed class QuotaForm : Form
 	private readonly CancellationTokenSource lifetime;
 	private readonly ComboBox target = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Top };
 	private readonly Label usage =
-	    new() { AutoSize = true, MaximumSize = new Size(550, 0), ForeColor = Color.FromArgb(50, 75, 110) };
+	    new() { AutoSize = true, MaximumSize = new Size(550, 0), ForeColor = StudioDesign.Muted };
 	private readonly Label feedback = new() { AutoSize = true, MaximumSize = new Size(550, 0) };
 	private readonly Button save =
 	    new() { Text = "保存此对象的限额", AutoSize = true, Padding = new Padding(10, 6, 10, 6) };
@@ -31,7 +31,7 @@ internal sealed class QuotaForm : Form
 		ClientSize = new Size(620, 650);
 		MinimumSize = new Size(600, 610);
 		Font = new Font("Microsoft YaHei UI", 10);
-		BackColor = Color.White;
+		BackColor = StudioDesign.Surface;
 		StartPosition = FormStartPosition.CenterParent;
 		var panel = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(24), ColumnCount = 1,
 		                                   AutoScroll = true };
@@ -40,7 +40,7 @@ internal sealed class QuotaForm : Form
 		    new Label { Text = "用量与限额", AutoSize = true, Font = new Font(Font.FontFamily, 20, FontStyle.Bold) });
 		panel.Controls.Add(new Label { Text = "单个身份优先于分类默认值。勾选继承使用上级设置；设为 0 可禁止投稿。",
 		                               AutoSize = true, MaximumSize = new Size(550, 0),
-		                               Margin = new Padding(0, 12, 0, 16), ForeColor = Color.DimGray });
+		                               Margin = new Padding(0, 12, 0, 16), ForeColor = StudioDesign.Muted });
 		if (!string.IsNullOrEmpty(userId))
 			target.Items.Add(new Scope("user:" + userId, "所选身份 · " + displayName));
 		target.Items.Add(new Scope("anonymous", "全部匿名身份 · 默认限额（每个身份）"));

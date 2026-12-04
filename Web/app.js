@@ -225,9 +225,18 @@ function drawDialog() {
       ['dark', 'Dark', '深色'],
     ]);
     preference('style', 'Theme', '主题', [
-      ['morandi', 'Morandi', '莫兰迪'],
-      ['aero', 'Aero', '天空蓝'],
+      ['morandi', 'Graphite', '中性石墨'],
+      ['aero', 'Cool Slate', '冷调岩灰'],
     ]);
+    const about = document.createElement('section');
+    about.className = 'preference-about';
+    const heading = document.createElement('h3');
+    heading.textContent = t('About Paperang Studio', '关于 Paperang Studio');
+    const identity = document.createElement('p');
+    identity.textContent = document.querySelector('footer > span').textContent;
+    const repository = document.querySelector('footer a').cloneNode(true);
+    about.append(heading, identity, repository);
+    $('dialog-body').append(about);
     return;
   }
   $('dialog-title').textContent = t('Print settings', '打印设置');

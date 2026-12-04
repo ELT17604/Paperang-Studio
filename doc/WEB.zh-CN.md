@@ -1,4 +1,4 @@
-# 网页工作台 · v0.3.3-web
+# 网页工作台 · v0.3.4-web
 
 [English](WEB.md) · [功能矩阵](FEATURE-MATRIX.zh-CN.md) · [静态项目目录](../Web/)
 
@@ -41,7 +41,7 @@ Android 每次写入消耗一个打印机流控额度，并等待前一次写入
 
 在 Cloudflare Pages 导入本 GitHub 仓库，生产分支选 `main`，根目录保留为仓库根。框架预设选无，构建命令填 `exit 0`，输出目录填 `Web`。站点以静态文件部署，编辑和打印均由正在访问页面的浏览器执行。[Cloudflare Pages 静态 HTML 部署指南](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)
 
-工作台默认跟随浏览器语言及系统深浅色，支持简体中文、英语、日语和瑞典语；可在偏好设置中切换 System / Light / Dark 及莫兰迪、Aero 配色。Aero 保留清爽的冷色基底，不再使用风景壁纸或大面积玻璃材质。
+工作台默认跟随浏览器语言及系统深浅色，支持简体中文、英语、日语和瑞典语；可在偏好设置中切换 System / Light / Dark 及 EFDS 1.0.2 的中性石墨或冷调岩灰配色。
 
 ## 原生源码对照
 

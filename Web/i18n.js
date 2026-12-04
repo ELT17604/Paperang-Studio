@@ -105,10 +105,20 @@ const messages = {
     "ja": "配色",
     "sv": "Färgtema"
   },
-  "Morandi": {
-    "zh": "莫兰迪",
-    "ja": "モランディ",
-    "sv": "Morandi"
+  "Graphite": {
+    "zh": "中性石墨",
+    "ja": "グラファイト",
+    "sv": "Grafit"
+  },
+  "Cool Slate": {
+    "zh": "冷调岩灰",
+    "ja": "スレートグレー",
+    "sv": "Kall skiffergrå"
+  },
+  "About Paperang Studio": {
+    "zh": "关于 Paperang Studio",
+    "ja": "Paperang Studio について",
+    "sv": "Om Paperang Studio"
   },
   "Margins · px": {
     "zh": "页边距 · px",

@@ -65,22 +65,24 @@ final class DrawingEditor
 			                                    .setItems(new String[] {"细笔 · 2 点", "中笔 · 5 点", "粗笔 · 12 点"},
 			                                              (d, which) -> pad.width = new int[] {2, 5, 12}[which])
 			                                    .show())));
-		page.addView(app.actionRow(app.button("关闭", dialog::cancel), app.button("适合纸张", pad::resetViewport),
-		                           app.button("完成", () -> {
-			                           byte[] bytes;
-			                           try
-			                           {
-				                           bytes = pad.raster();
-			                           }
-			                           catch (IllegalArgumentException error)
-			                           {
-				                           hint.setTextColor(app.color(ERROR));
-			                           hint.setText(error.getMessage());
-				                           return;
-			                           }
-			                           dialog.dismiss();
-			                           use.accept(bytes);
-		                           })));
+		var finish = app.button(app.string("done"), () -> {
+			byte[] bytes;
+			try
+			{
+				bytes = pad.raster();
+			}
+			catch (IllegalArgumentException error)
+			{
+				hint.setTextColor(app.color(ERROR));
+				hint.setText(error.getMessage());
+				return;
+			}
+			dialog.dismiss();
+			use.accept(bytes);
+		});
+		app.design().button(finish, StudioDesign.Action.PRIMARY);
+		page.addView(app.actionRow(app.button(app.string("close"), dialog::cancel),
+		                           app.button(app.string("fit_paper"), pad::resetViewport), finish));
 		page.setOnApplyWindowInsetsListener((view, insets) -> {
 			var bars = insets.getInsets(android.view.WindowInsets.Type.systemBars() |
 			        android.view.WindowInsets.Type.displayCutout());
@@ -89,6 +91,7 @@ final class DrawingEditor
 			return insets;
 		});
 		dialog.setContentView(page);
+		dialog.getWindow().setWindowAnimations(0);
 		dialog.show();
 		dialog.getWindow().setLayout(-1, -1);
 		if (android.animation.ValueAnimator.areAnimatorsEnabled())

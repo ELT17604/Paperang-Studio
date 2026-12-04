@@ -1,11 +1,11 @@
 #ifndef AppVersion
-#define AppVersion "0.3.3-winclient-dev5"
+#define AppVersion "0.3.4-winclient-dev1"
 #endif
 [Setup]
 AppId={{B9251EAC-830D-4DF6-BD30-A4FC8BD4A7DC}
 AppName=Paperang Studio WinClient
 AppVersion={#AppVersion}
-VersionInfoVersion=0.3.3.0
+VersionInfoVersion=0.3.4.0
 AppPublisher=ELT Group
 AppPublisherURL=https://github.com/ELT17604/Paperang-Studio
 DefaultDirName={localappdata}\Programs\Paperang Studio

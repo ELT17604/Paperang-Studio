@@ -61,15 +61,10 @@ internal sealed partial class WorkspaceWindow : Window
 		Title = "Paperang Studio · WinClient";
 		var display = Microsoft.UI.Windowing.DisplayArea.GetFromWindowId(AppWindow.Id, Microsoft.UI.Windowing.DisplayAreaFallback.Primary);
 		AppWindow.Resize(new global::Windows.Graphics.SizeInt32((int)(display.WorkArea.Width * .9), (int)(display.WorkArea.Height * .9)));
-		SystemBackdrop = new MicaBackdrop();
 		var navigation = new NavigationView { IsBackButtonVisible = NavigationViewBackButtonVisible.Collapsed,
 		                                     IsSettingsVisible = false, CompactModeThresholdWidth = 700 };
 		navigation.PaneTitle = "Paperang Studio";
-		var navigationSurface = new SolidColorBrush(Microsoft.UI.ColorHelper.FromArgb(255, 243, 245, 248));
-		navigation.Background = navigationSurface;
-		navigation.Resources["NavigationViewDefaultPaneBackground"] = navigationSurface;
-		navigation.Resources["NavigationViewExpandedPaneBackground"] = navigationSurface;
-		navigation.OpenPaneLength = 200;
+		navigation.Style = (Style)Application.Current.Resources["StudioNavigation"];
 		navigation.ExpandedModeThresholdWidth = 1200;
 		navigation.PaneDisplayMode = NavigationViewPaneDisplayMode.Auto;
 		var workspaceItem = new NavigationViewItem { Content = "打印工作台", Icon = new SymbolIcon(Symbol.Edit), Tag = "workspace" };
@@ -550,20 +545,17 @@ internal sealed partial class WorkspaceWindow : Window
 		action();
 		return Task.CompletedTask;
 	});
-	private static TextBlock Heading(string title) => new() { Text = title, FontSize = 24, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+	private static TextBlock Heading(string title) => new() { Text = title, FontSize = 28, FontFamily = new FontFamily("Georgia"), FontWeight = Microsoft.UI.Text.FontWeights.Normal, TextWrapping = TextWrapping.Wrap };
 	private static FrameworkElement PropertyGroup(string title, FrameworkElement content, bool expanded = false)
 	{
 		var panel = new StackPanel { Spacing = 12 };
 		panel.Children.Add(new TextBlock { Text = title, FontSize = 16, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
 		panel.Children.Add(content);
-		return new Border { Tag = title, Child = panel, Padding = new Thickness(16), CornerRadius = new CornerRadius(8),
-			Background = ThemeBrush("CardBackgroundFillColorDefaultBrush"), BorderBrush = ThemeBrush("CardStrokeColorDefaultBrush"), BorderThickness = new Thickness(1) };
+		return new Border { Tag = title, Child = panel, Style = (Style)Application.Current.Resources["StudioCard"] };
 	}
 	private static FrameworkElement CollapsibleGroup(string title, FrameworkElement content) =>
 		new Expander { Header = title, Content = content, IsExpanded = false, HorizontalAlignment = HorizontalAlignment.Stretch,
 			HorizontalContentAlignment = HorizontalAlignment.Stretch };
-	private static Microsoft.UI.Xaml.Media.Brush ThemeBrush(string name) =>
-		(Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[name];
 	private static Grid TwoColumns(FrameworkElement first, FrameworkElement second)
 	{
 		var grid = new Grid { ColumnSpacing = 12 };

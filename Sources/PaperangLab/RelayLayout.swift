@@ -345,7 +345,7 @@ struct RelayLayoutEditor: View
 				{
 					dismiss()
 				}
-				Button("保存并应用", action: save).buttonStyle(.borderedProminent)
+				Button("保存并应用", action: save).buttonStyle(StudioPrimaryButton())
 			}
 			HStack
 			{
@@ -569,9 +569,10 @@ struct RelayLayoutEditor: View
 								})
 						}
 					}.frame(width: 460).background(.white).padding(16)
-				}.background(.quaternary.opacity(0.4)).frame(minWidth: 490)
+				}.background(StudioDesign.container).frame(minWidth: 490)
 			}
-		}.padding(20).frame(minWidth: 1150, minHeight: 700)
+		}.padding(24).frame(minWidth: 1150, minHeight: 700)
+			.background(StudioDesign.canvas)
 			.task(id: previewKey)
 			{
 				do

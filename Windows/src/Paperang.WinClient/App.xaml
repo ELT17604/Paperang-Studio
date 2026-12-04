@@ -7,6 +7,42 @@
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="StudioCanvasBrush" Color="#F7F7F8" />
+                    <SolidColorBrush x:Key="StudioSurfaceBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="StudioContainerBrush" Color="#EDEDEF" />
+                    <SolidColorBrush x:Key="StudioOutlineBrush" Color="#DADADD" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="StudioCanvasBrush" Color="#1C1C1E" />
+                    <SolidColorBrush x:Key="StudioSurfaceBrush" Color="#2C2C2E" />
+                    <SolidColorBrush x:Key="StudioContainerBrush" Color="#363638" />
+                    <SolidColorBrush x:Key="StudioOutlineBrush" Color="#444449" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="StudioCanvasBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="StudioSurfaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="StudioContainerBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="StudioOutlineBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style x:Key="StudioNavigation" TargetType="NavigationView">
+                <Setter Property="Background" Value="{ThemeResource StudioCanvasBrush}" />
+                <Setter Property="OpenPaneLength" Value="240" />
+                <Setter Property="CompactPaneLength" Value="72" />
+            </Style>
+            <Style x:Key="StudioCard" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource StudioSurfaceBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource StudioOutlineBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="16" />
+                <Setter Property="Padding" Value="16" />
+            </Style>
+            <Style x:Key="StudioPreview" TargetType="ScrollViewer">
+                <Setter Property="Background" Value="{ThemeResource StudioContainerBrush}" />
+                <Setter Property="Padding" Value="12" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

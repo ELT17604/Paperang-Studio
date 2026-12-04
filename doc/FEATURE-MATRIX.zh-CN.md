@@ -8,11 +8,11 @@
 
 | 发行版 | 当前版本 | 指南 |
 |---|---|---|
-| MacClient | `0.3.3-macclient-opt2` | [macOS 指南](USER-GUIDE.zh-CN.md) |
-| WinClient（当前） | `0.3.3-winclient-dev5` | [Windows 指南](WINDOWS.zh-CN.md) |
-| AndroidClient | `0.3.3-androidclient-opt2` | [Android 指南](../Android/README.md) |
-| Web | `0.3.3-web` | [网页直连与部署](WEB.zh-CN.md) |
-| LinuxRelayServer | `0.3.2-linuxrelayserver-opt1` | [服务端部署](../Server/README.md) |
+| MacClient | `0.3.4-macclient` | [macOS 指南](USER-GUIDE.zh-CN.md) |
+| WinClient（当前） | `0.3.4-winclient-dev1` | [Windows 指南](WINDOWS.zh-CN.md) |
+| AndroidClient | `0.3.4-androidclient` | [Android 指南](../Android/README.md) |
+| Web | `0.3.4-web` | [网页直连与部署](WEB.zh-CN.md) |
+| LinuxRelayServer | `0.3.3-linuxrelayserver` | [服务端部署](../Server/README.md) |
 
 ## 当前已实现功能
 

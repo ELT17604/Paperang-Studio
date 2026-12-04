@@ -143,7 +143,7 @@ struct PaperEditor: View
 				{
 					paper.padding(12)
 				}
-					.background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 8))
+					.background(StudioDesign.container, in: RoundedRectangle(cornerRadius: 8))
 				ScrollView
 				{
 					if let index = session.draft.layers.firstIndex(where:
@@ -181,10 +181,11 @@ struct PaperEditor: View
 					{
 						session.error = error.localizedDescription
 					}
-				}.buttonStyle(.borderedProminent)
+				}.buttonStyle(StudioPrimaryButton())
 			}
 		}
-		.padding(20).frame(width: 830, height: 640)
+		.padding(24).frame(width: 830, height: 640)
+		.background(StudioDesign.canvas)
 		.onChange(of: session.draft.height)
 		{
 			_, _ in

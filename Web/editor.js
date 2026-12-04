@@ -621,6 +621,7 @@ export function mountEditor(container, preview, { t, onChange, onError, onSettin
       Object.assign(s, p.external, p.internal);
       statusMessage = 'preset';
     }
+    onError('');
     build();
   }
   function clearImportedSheet() {

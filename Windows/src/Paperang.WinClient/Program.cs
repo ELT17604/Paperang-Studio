@@ -7,7 +7,7 @@ namespace Paperang.WinClient;
 
 internal static class Program
 {
-	internal const string Version = "0.3.3-winclient-dev5";
+	internal const string Version = "0.3.4-winclient-dev1";
 
 	[STAThread]
 	private static void Main(string[] args)
@@ -71,7 +71,6 @@ public sealed partial class StudioApp : Application
 	{
 		this.dispatcher = dispatcher;
 		this.args = args;
-		RequestedTheme = ApplicationTheme.Light;
 		UnhandledException += (_, failure) => Console.Error.WriteLine(failure.Exception);
 		InitializeComponent();
 	}

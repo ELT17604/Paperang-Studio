@@ -1,30 +1,31 @@
-/* Preserve the saved aero preference as a restrained cool palette.
-   No wallpaper, gradients, or glass surfaces; layout and contrast match Morandi. */
+/* The saved aero preference maps to the EFDS 1.0.2 Cool Slate palette. */
 :root[data-style="aero"] {
-  --bg: #f0f4f6;
-  --surface: #fcfeff;
-  --inset: #e6edf2;
-  --elevated: #ffffff;
-  --line: #c0cdd5;
-  --outline: #647986;
-  --fg: #1d2c35;
-  --muted: #475e6c;
-  --accent: #285c79;
-  --on-accent: #ffffff;
-  --tint: #d9eaf4;
-  --stage: #e0e9ef;
+  --bg: #F4F6F8;
+  --surface: #FFFFFF;
+  --inset: #E8EDF2;
+  --elevated: #FFFFFF;
+  --line: #D5DDE5;
+  --outline: #718091;
+  --fg: #242C35;
+  --muted: #566373;
+  --accent: #40688F;
+  --on-accent: #FFFFFF;
+  --tint: #DFEAF5;
+  --on-tint: #305475;
+  --stage: #E8EDF2;
 }
 :root[data-style="aero"][data-mode="dark"] {
-  --bg: #16232c;
-  --surface: #202e38;
-  --inset: #2d404c;
-  --elevated: #283945;
-  --line: #405766;
-  --outline: #8aa5b5;
-  --fg: #e9f2f7;
-  --muted: #bdced9;
-  --accent: #a5d3ee;
-  --on-accent: #14384c;
-  --tint: #304d60;
-  --stage: #34434d;
+  --bg: #1D2025;
+  --surface: #2B3038;
+  --inset: #343B44;
+  --elevated: #2B3038;
+  --line: #454D58;
+  --outline: #8795A5;
+  --fg: #ECF0F5;
+  --muted: #B0BAC7;
+  --accent: #9AB9D8;
+  --on-accent: #203344;
+  --tint: #344A60;
+  --on-tint: #D3E6F8;
+  --stage: #343B44;
 }

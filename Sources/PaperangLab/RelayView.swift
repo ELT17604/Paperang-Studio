@@ -87,7 +87,7 @@ extension Content
 					Button("断开", action: lab.stopRelay)
 				} else
 				{
-					Button("连接中转", action: lab.startRelay).buttonStyle(.borderedProminent)
+					Button("连接中转", action: lab.startRelay).buttonStyle(StudioPrimaryButton())
 				}
 			}.frame(maxWidth: .infinity, alignment: .leading).padding(4)
 		}
@@ -331,7 +331,7 @@ extension Content
 	@ViewBuilder private var relayTaskActions: some View
 	{
 		Button("生成预览", action: lab.previewRelay).disabled(lab.selectedRelayJob == nil || lab.relayPreviewLoading)
-		Button("打印所选任务", action: lab.printSelectedRelay).buttonStyle(.borderedProminent).disabled(
+		Button("打印所选任务", action: lab.printSelectedRelay).buttonStyle(StudioPrimaryButton()).disabled(
 			lab.selectedRelayJob?.state != "queued" || !lab.relayOnline || !lab.ready || lab.busy
 				|| !lab.networkPrintAllowed || lab.relayMutating || lab.relayFlight != nil)
 		Button("拒绝", role: .destructive, action: lab.rejectRelay).disabled(

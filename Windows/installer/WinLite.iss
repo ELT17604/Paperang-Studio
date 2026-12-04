@@ -1,11 +1,11 @@
 #ifndef AppVersion
-#define AppVersion "0.3.3-winlite-opt1"
+#define AppVersion "0.3.4-winlite"
 #endif
 [Setup]
 AppId={{BF30D1A7-D03B-434C-A51B-718507439EC8}
 AppName=Paperang Studio WinLite
 AppVersion={#AppVersion}
-VersionInfoVersion=0.3.3.0
+VersionInfoVersion=0.3.4.0
 AppPublisher=ELT Group
 AppPublisherURL=https://github.com/ELT17604/Paperang-Studio
 DefaultDirName={localappdata}\Programs\Paperang Studio WinLite

@@ -258,7 +258,7 @@ extension Content
 							integer("列", value: $lab.ttyColumns, range: 20...200)
 							integer("行", value: $lab.ttyRows, range: 5...100)
 							Toggle("加载用户.zshrc", isOn: $lab.ttyLoadProfile)
-							Button("启动终端", action: lab.startTTY).buttonStyle(.borderedProminent)
+							Button("启动终端", action: lab.startTTY).buttonStyle(StudioPrimaryButton())
 						}
 					}.padding(6)
 				}

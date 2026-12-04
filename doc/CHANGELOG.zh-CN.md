@@ -2,6 +2,12 @@
 
 当前发布见 [v0.3.3](RELEASE-v0.3.3.md)。历次版本涉及的暂停组件见[暂停维护声明](PAUSED-BRANCHES.zh-CN.md)。
 
+## v0.3.4 · EFDS 界面开发
+
+- Web、MacClient、AndroidClient、Windows 与 Relay 界面统一采用 EFDS 1.0.2 中性石墨色板。
+- 增加 MacClient 与 AndroidClient 的原生外观设置，调整打印工作台、预览与关于页面。
+- 各端独立递增补丁版本，运行时版本见 [VERSIONS.json](../VERSIONS.json)。
+
 ## v0.3.3-web
 
 新增[静态网页工作台](WEB.zh-CN.md)，支持本地排版、黑白预览和 Web Bluetooth 直连 P2 打印。Cloudflare Pages 可直接托管 `Web/` 目录。

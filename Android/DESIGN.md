@@ -1,16 +1,19 @@
-# AndroidClient EFDS design profile — work in progress
+# AndroidClient design profile
 
-Baseline: ELT Forma Design System 1.0.2, 2026-12-03. Platform: Android 13+ native Views.
-Minimal shell, lightweight implementation, A/B default with C for composition and printer parameters.
-Graphite paired neutral foundation and independent blue accent. Native theme resources are the color source;
-StudioDesign maps semantic roles to resources, action variants and focus/disabled feedback.
-White paper and dark ink are physical print content; do not invert raster output. The tray and non-print
-surfaces follow the application theme. No added dependencies or font assets.
-Compact bottom navigation; wide windows use a labeled rail. Core destinations and workspace objects stay unchanged.
+AndroidClient uses ELT Forma Design System 1.0.2 on Android 13+ native Views.
+The Graphite light and dark resources supply semantic colors. StudioDesign
+maps them to controls, rounded sections and focus states. The white paper
+surface represents the physical print output.
 
-This branch is a **partial implementation**, not an opt3 release or certification.
-Remaining gates: manual System/Light/Dark preference without losing in-flight print/draft,
-four-language resources and translated dynamic messages, adaptive text and navigation/icon review,
-all modal/form states, custom-canvas accessibility, real screenshots and color contrast,
-Android SDK build, existing runtime and printer regression checks.
-No release version or Android versionCode is incremented until the full implementation is ready.
+The compact workspace uses bottom navigation. Larger windows move the same
+destinations to a labeled rail and place the editor beside the preview when
+both panes fit. Settings provide system, light and dark appearance and open
+Android's app-language settings. The shell and common workspace controls
+have Simplified Chinese, English, Japanese and Swedish resources. Existing
+advanced controls and diagnostics still contain Chinese text.
+
+Appearance changes retain editor content while the activity is recreated.
+The app disables appearance and language changes from its preferences while
+it is connected to a printer or preparing a print.
+
+Build and offline runtime checks are documented under [tests](../tests/README.md).

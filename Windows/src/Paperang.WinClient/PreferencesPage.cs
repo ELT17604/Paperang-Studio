@@ -1,3 +1,4 @@
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Paperang.Windows;
 using Windows.Storage.Pickers;
@@ -11,7 +12,25 @@ internal sealed partial class WorkspaceWindow
 	private void BuildPreferences()
 	{
 		preferencesPage.Children.Add(Heading("设置与关于"));
-		preferencesPage.Children.Add(Paragraph("Paperang Studio\n版本 " + Program.Version));
+		var theme = Choice("外观", "跟随系统", "浅色", "深色");
+		if (trayHost != null)
+		{
+			try { theme.SelectedIndex = trayHost.LoadAppearance(); }
+			catch (Exception error) { Report(error.Message, InfoBarSeverity.Error); }
+		}
+		((FrameworkElement)Content).RequestedTheme = (ElementTheme)theme.SelectedIndex;
+		theme.SelectionChanged += (_, _) =>
+		{
+			if (theme.SelectedIndex < 0) return;
+			var newTheme = (ElementTheme)theme.SelectedIndex;
+			try
+			{
+				trayHost?.SaveAppearance(newTheme);
+				((FrameworkElement)Content).RequestedTheme = newTheme;
+			}
+			catch (Exception error) { Report(error.Message, InfoBarSeverity.Error); }
+		};
+		preferencesPage.Children.Add(theme);
 		var startup = new CheckBox { Content = "登录 Windows 后在后台启动 WinClient" };
 		try { startup.IsChecked = trayHost?.Settings().StartAtLogin ?? StartupRegistration.Enabled; }
 		catch (Exception error) { Report(error.Message, InfoBarSeverity.Error); }
@@ -36,6 +55,8 @@ internal sealed partial class WorkspaceWindow
 				note = "含私钥路径；不含私钥文件、密钥正文、会话、任务正文或待回报认领。" };
 			await File.WriteAllTextAsync(file.Path, System.Text.Json.JsonSerializer.Serialize(export, Paperang.Core.RelayClient.Json), token);
 		}));
+		preferencesPage.Children.Add(Heading("关于 Paperang Studio"));
+		preferencesPage.Children.Add(Paragraph("版本 " + Program.Version + "\n© 2026 ELT Group"));
 		preferencesPage.Children.Add(new HyperlinkButton { Content = "GitHub 发布与更新", NavigateUri = new Uri("https://github.com/ELT17604/Paperang-Studio/releases") });
 		preferencesPage.Children.Add(new HyperlinkButton { Content = "项目源码与使用说明", NavigateUri = new Uri("https://github.com/ELT17604/Paperang-Studio") });
 	}

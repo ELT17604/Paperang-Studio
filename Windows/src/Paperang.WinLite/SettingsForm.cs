@@ -60,15 +60,16 @@ internal sealed class SettingsForm : Form
 		AutoScaleMode = AutoScaleMode.Dpi;
 		Font = new Font("Microsoft YaHei UI", 9);
 		StartPosition = FormStartPosition.CenterScreen;
+		BackColor = StudioDesign.Canvas;
 		ShowInTaskbar = true;
 		Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!);
 		var root =
-		    new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(20) };
+		    new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(24) };
 		root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 		root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 		root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 		root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-		root.Controls.Add(new Label { Text = "PAPERANG STUDIO  /  WIN LITE", AutoSize = true,
+		root.Controls.Add(new Label { Text = "Paperang Studio", AutoSize = true,
 		                              Font = new Font(Font.FontFamily, 13, FontStyle.Bold),
 		                              Margin = new Padding(0, 0, 0, 16) });
 		connectionStatus.Margin = new Padding(0, 0, 0, 12);
@@ -468,7 +469,7 @@ internal sealed class SettingsForm : Form
 	}
 	private static (TabPage Page, TableLayoutPanel Body) Page(string title)
 	{
-		var page = new TabPage(title) { Padding = new Padding(16), AutoScroll = true, BackColor = SystemColors.Window };
+		var page = new TabPage(title) { Padding = new Padding(16), AutoScroll = true, BackColor = StudioDesign.Surface };
 		var body = new TableLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
 		                                  Dock = DockStyle.Top, ColumnCount = 1 };
 		page.Controls.Add(body);

@@ -70,6 +70,8 @@ import java.util.concurrent.Executors;
 	private LinearLayout materialPanel;
 	private java.util.function.IntConsumer openPage;
 	private boolean preparingPrint;
+	private int currentTab;
+	private record Retained(Workspace.Retained workspace, PrintOptions print, int tab) {}
 	private Runnable showPreview;
 	private WorkspacePreset exportingPreset;
 	private SharedPreferences appSettings;
@@ -109,7 +111,8 @@ import java.util.concurrent.Executors;
 		content.addView(page, new android.widget.FrameLayout.LayoutParams(-1, -2, android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL));
 		content.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
 		{
-			int width = Math.min(right - left, dp(720));
+			int available = right - left;
+			int width = Math.min(available, dp(available >= dp(960) ? 1120 : 720));
 			var params = page.getLayoutParams();
 			if (width > 0 && params.width != width)
 			{
@@ -129,47 +132,52 @@ import java.util.concurrent.Executors;
 		heading.addView(mark, new LinearLayout.LayoutParams(dp(44), dp(44)));
 		LinearLayout titleGroup = column();
 		titleGroup.setPadding(dp(12), 0, 0, 0);
-		TextView title = label("Paperang Studio", 26);
-		title.setTypeface(null, android.graphics.Typeface.BOLD);
+		TextView title = label("Paperang Studio", 24);
+		title.setTypeface(android.graphics.Typeface.create("serif", android.graphics.Typeface.NORMAL));
 		title.setAccessibilityHeading(true);
 		titleGroup.addView(title);
-		TextView subtitle = label("Paperang P2 · 蓝牙打印", 13);
+		TextView subtitle = label("Paperang P2", 13);
 		subtitle.setTextColor(color(MUTED));
 		titleGroup.addView(subtitle);
 		heading.addView(titleGroup, new LinearLayout.LayoutParams(0, -2, 1));
+		Button preferences = button(string("preferences"), this::showAppSettings);
+		var preferencesSize = new LinearLayout.LayoutParams(-2, -2);
+		preferencesSize.setMarginStart(dp(StudioDesign.SM));
+		heading.addView(preferences, preferencesSize);
 		page.addView(heading);
 
-		LinearLayout printerPanel = card(page, "打印机");
-		status = label("连接 P2 后即可打印。", 16);
+		LinearLayout printerPanel = card(page, string("printer"));
+		status = label(string("connect_to_print"), 16);
 		status.setBackground(shape(color(CONTAINER), StudioDesign.CONTROL));
 		status.setPadding(dp(StudioDesign.MD), dp(StudioDesign.MD), dp(StudioDesign.MD), dp(StudioDesign.MD));
 		status.setAccessibilityLiveRegion(TextView.ACCESSIBILITY_LIVE_REGION_POLITE);
 		printerPanel.addView(status);
-		scanPrinter = button("扫描打印机", this::startScan);
+		scanPrinter = button(string("scan"), this::startScan);
 		printerPanel.addView(scanPrinter);
 		devices = column();
 		printerPanel.addView(devices);
-		disconnect = button("断开连接", () -> disconnect("已断开。打印机已接收的数据可能继续打印。"));
+		disconnect = button(string("disconnect"), () -> disconnect("已断开。打印机已接收的数据可能继续打印。"));
 
-		refreshPrinter = button("刷新状态", () -> {
+		refreshPrinter = button(string("device_refresh"), () -> {
 			if (session != null)
 				session.refreshDevice();
 		});
 		printerPanel.addView(actionRow(refreshPrinter, disconnect));
-		feed = button("自定义送纸", this::feedPaper);
-		printerPanel.addView(actionRow(button("打印设置", this::printSettings), feed));
-		printerPanel.addView(actionRow(button("应用设置", this::showAppSettings),
-		                              button("关于与版本", this::showVersion)));
+		feed = button(string("feed_paper"), this::feedPaper);
+		printerPanel.addView(actionRow(button(string("print_settings"), this::printSettings), feed));
 
-		LinearLayout work = card(page, "打印工作台");
+
+		LinearLayout workspaceArea = column();
+		page.addView(workspaceArea);
+		LinearLayout work = card(workspaceArea, string("workspace"));
 		workspace = new Workspace(this, work);
-		LinearLayout previewPanel = card(page, "打印预览");
-		document = label("输入文字或导入内容以生成预览。", 16);
+		LinearLayout previewPanel = card(workspaceArea, string("preview"));
+		document = label(string("empty_preview"), 16);
 		document.setAccessibilityLiveRegion(TextView.ACCESSIBILITY_LIVE_REGION_POLITE);
 		previewPanel.addView(document);
 		preview = new ImageView(this);
 		preview.setAdjustViewBounds(true);
-		preview.setContentDescription("打印预览");
+		preview.setContentDescription(string("preview"));
 		setButtonAction(preview, this::inspectPreview);
 		preview.setMaxHeight(dp(400));
 		LinearLayout tray = column();
@@ -182,19 +190,34 @@ import java.util.concurrent.Executors;
 		paper.addView(preview, new LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT));
 		tray.addView(paper);
 		previewPanel.addView(tray);
-		print = button("打印预览内容", this::confirmPrint);
+		print = button(string("print_preview"), this::confirmPrint);
 		design.button(print, StudioDesign.Action.PRIMARY);
 		previewPanel.addView(print);
-		inspect = button("原始点阵", this::inspectPreview);
-		workStatus = label("连接 P2 后即可打印。", 16);
+		inspect = button(string("raw_raster"), this::inspectPreview);
+		workStatus = label(string("connect_to_print"), 16);
 		workStatus.setAccessibilityLiveRegion(TextView.ACCESSIBILITY_LIVE_REGION_POLITE);
 		previewPanel.addView(workStatus);
-		connectFromWorkspace = button("连接打印机", () -> {});
-		printSettingsButton = button("打印设置", this::printSettings);
+		connectFromWorkspace = button(string("connect_printer"), () -> {});
+		printSettingsButton = button(string("print_settings"), this::printSettings);
 		previewPanel.addView(actionRow(connectFromWorkspace, printSettingsButton));
-		export = button("导出文件", this::exportPreview);
+		export = button(string("export_file"), this::exportPreview);
 		previewPanel.addView(actionRow(inspect, export));
-		showPreview = () -> scroll.smoothScrollTo(0, previewPanel.getTop());
+		showPreview = () -> scroll.smoothScrollTo(0, workspaceArea.getTop() + previewPanel.getTop());
+		workspaceArea.addOnLayoutChangeListener((view, l, t, r, b, ol, ot, or, ob) -> {
+			boolean split = r - l >= dp(900);
+			int direction = split ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL;
+			if (workspaceArea.getOrientation() != direction)
+			{
+				workspaceArea.setOrientation(direction);
+				for (LinearLayout pane : new LinearLayout[]{work, previewPanel})
+				{
+					var size = new LinearLayout.LayoutParams(split ? 0 : -1, -2, split ? 1 : 0);
+					size.topMargin = dp(StudioDesign.LG);
+					if (split && pane == previewPanel) size.setMarginStart(dp(StudioDesign.LG));
+					pane.setLayoutParams(size);
+				}
+			}
+		});
 		historyPanel = column();
 		page.addView(historyPanel);
 		materialPanel = column();
@@ -203,10 +226,10 @@ import java.util.concurrent.Executors;
 		LinearLayout navigation = new LinearLayout(this);
 		navigation.setPadding(dp(StudioDesign.SM), dp(StudioDesign.SM), dp(StudioDesign.SM), dp(StudioDesign.SM));
 		navigation.setBackgroundColor(color(SURFACE));
-		Button editorTab = button("工作台", () -> {});
-		Button printerTab = button("打印机", () -> {});
-		Button historyTab = button("历史", () -> {});
-		Button[] tabs = {editorTab, printerTab, historyTab, button("素材", () -> {})};
+		Button editorTab = button(string("nav_workspace"), () -> {});
+		Button printerTab = button(string("printer"), () -> {});
+		Button historyTab = button(string("history"), () -> {});
+		Button[] tabs = {editorTab, printerTab, historyTab, button(string("materials"), () -> {})};
 		for (Button tab : tabs)
 		{
 			var cell = new LinearLayout.LayoutParams(0, -2, 1);
@@ -223,9 +246,9 @@ import java.util.concurrent.Executors;
 			if (currentPage[0] >= 0)
 				savedScroll[currentPage[0]] = scroll.getScrollY();
 			currentPage[0] = index;
+			currentTab = index;
 			printerPanel.setVisibility(index == 1 ? android.view.View.VISIBLE : android.view.View.GONE);
-			work.setVisibility(index == 0 ? android.view.View.VISIBLE : android.view.View.GONE);
-			previewPanel.setVisibility(work.getVisibility());
+			workspaceArea.setVisibility(index == 0 ? View.VISIBLE : View.GONE);
 			historyPanel.setVisibility(index == 2 ? android.view.View.VISIBLE : android.view.View.GONE);
 			if (index == 2)
 				showHistory();
@@ -233,7 +256,7 @@ import java.util.concurrent.Executors;
 			if (index == 3)
 				showMaterials();
 			for (int i = 0; i < tabs.length; i++)
-				setSelectedStyle(tabs[i], i == index);
+				styleTab(tabs[i], i == index, navigation.getOrientation() == LinearLayout.VERTICAL);
 			scroll.post(() -> { if (currentPage[0] == index) scroll.scrollTo(0, savedScroll[index]); });
 			page.animate().cancel();
 			page.setAlpha(animate ? .72f : 1f);
@@ -266,12 +289,20 @@ import java.util.concurrent.Executors;
                     cell.setMargins(dp(StudioDesign.XS), dp(StudioDesign.XS),
                             dp(StudioDesign.XS), dp(StudioDesign.XS));
                     tab.setLayoutParams(cell);
+                    styleTab(tab, tab.isSelected(), wide);
                 }
                 if (wide) screen.addView(navigation, 0, new LinearLayout.LayoutParams(rail, -1));
                 else screen.addView(navigation, new LinearLayout.LayoutParams(-1, -2));
             }
         });
-		openPage.accept(0);
+		if (getLastNonConfigurationInstance() instanceof Retained retained)
+		{
+			settings = retained.print();
+			workspace.restore(retained.workspace());
+			openPage.accept(retained.tab());
+		}
+		else
+			openPage.accept(0);
 		refreshButtons();
 	}
 
@@ -285,6 +316,12 @@ import java.util.concurrent.Executors;
 	int dp(int value)
 	{
 		return Math.round(value * getResources().getDisplayMetrics().density);
+	}
+
+	String string(String key, Object... arguments)
+	{
+		int resource = getResources().getIdentifier(key, "string", getPackageName());
+		return arguments.length == 0 ? getString(resource) : getString(resource, arguments);
 	}
 
 	TextView label(String text, int size)
@@ -338,6 +375,20 @@ import java.util.concurrent.Executors;
 		design.button(button, selected ? StudioDesign.Action.SELECTED : StudioDesign.Action.UNSELECTED);
 	}
 
+	private void styleTab(Button tab, boolean selected, boolean wide)
+	{
+		setSelectedStyle(tab, selected);
+		int horizontal = dp(wide ? StudioDesign.MD : StudioDesign.XS);
+		tab.setPadding(horizontal, dp(StudioDesign.SM), horizontal, dp(StudioDesign.SM));
+	}
+
+	String printSettingsLabel(int copies)
+	{
+		var resources = getResources();
+		int resource = resources.getIdentifier("print_settings_copies", "plurals", getPackageName());
+		return resources.getQuantityString(resource, copies, copies);
+	}
+
 	void jumpToPreview()
 	{
 		if (showPreview != null)
@@ -352,16 +403,51 @@ import java.util.concurrent.Executors;
 	private void showAppSettings()
 	{
 		var settings = column();
+		settings.addView(label(string("appearance"), 16));
+		Button appearance = button(string("appearance_theme"), this::showAppearance);
+		boolean mayChangeAppearance = session == null && !preparingPrint;
+		appearance.setEnabled(mayChangeAppearance);
+		settings.addView(appearance);
+		Button language = button(string("language"), () ->
+			startActivity(new Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS,
+			                         android.net.Uri.fromParts("package", getPackageName(), null))));
+		language.setEnabled(mayChangeAppearance);
+		settings.addView(language);
+		if (!mayChangeAppearance)
+			settings.addView(label(string("change_after_disconnect"), 13));
 		var feedback = new Switch(this);
-		feedback.setText("按键触感反馈");
+		feedback.setText(string("haptic_feedback"));
 		feedback.setTextSize(16);
 		feedback.setMinHeight(dp(48));
 		feedback.setHapticFeedbackEnabled(false);
 		feedback.setChecked(buttonHapticsEnabled());
 		feedback.setOnCheckedChangeListener((view, enabled) -> appSettings.edit().putBoolean(BUTTON_HAPTICS, enabled).apply());
 		settings.addView(feedback);
-		settings.addView(label("点按应用内按键时轻振，遵循系统触感设置。", 13));
-		new StudioDialog(this).setTitle("应用设置").setView(settings).setPositiveButton("完成", null).show();
+		settings.addView(label(string("haptic_description"), 13));
+		settings.addView(button(string("about"), this::showVersion));
+		new StudioDialog(this).setTitle(string("preferences")).setView(settings).setPositiveButton(string("done"), null).show();
+	}
+
+	private void showAppearance()
+	{
+		var manager = getSystemService(android.app.UiModeManager.class);
+		int[] modes = {android.app.UiModeManager.MODE_NIGHT_AUTO,
+		               android.app.UiModeManager.MODE_NIGHT_NO,
+		               android.app.UiModeManager.MODE_NIGHT_YES};
+		String[] labels = {string("appearance_system"), string("appearance_light"), string("appearance_dark")};
+		int selected = appSettings.getInt("appearance", modes[0]);
+		for (int i = 0; i < modes.length; i++)
+			if (modes[i] == selected) labels[i] += " ✓";
+		new StudioDialog(this).setTitle(string("appearance_theme")).setItems(labels, (dialog, index) -> {
+			if (session != null || preparingPrint || modes[index] == selected) return;
+			appSettings.edit().putInt("appearance", modes[index]).apply();
+			manager.setApplicationNightMode(modes[index]);
+		}).setNegativeButton(string("cancel"), null).show();
+	}
+
+	@Override public Object onRetainNonConfigurationInstance()
+	{
+		return new Retained(workspace.retain(), settings, currentTab);
 	}
 
 	private void showVersion()
@@ -377,13 +463,13 @@ import java.util.concurrent.Executors;
 			var iconSize = new LinearLayout.LayoutParams(dp(60), dp(60));
 			iconSize.bottomMargin = dp(10);
 			details.addView(mark, iconSize);
-			details.addView(label("Paperang P2 蓝牙打印、排版与手绘工作台。", 14));
+			details.addView(label(string("about_intro"), 14));
 			var metadata = column();
 			metadata.setBackground(shape(color(CONTAINER), 18));
 			metadata.setPadding(dp(14), dp(8), dp(14), dp(8));
-			metadata.addView(label("版本 · " + info.versionName, 15));
-			metadata.addView(label("内部版本 · " + info.getLongVersionCode(), 14));
-			TextView fingerprint = label("源码构建 · " + build, 14);
+			metadata.addView(label(string("version_format", info.versionName), 15));
+			metadata.addView(label(string("build_format", info.getLongVersionCode()), 14));
+			TextView fingerprint = label(string("source_format", build), 14);
 			fingerprint.setTextIsSelectable(true);
 			metadata.addView(fingerprint);
 			details.addView(metadata);
@@ -394,9 +480,9 @@ import java.util.concurrent.Executors;
 			copyright.setPadding(0, dp(12), 0, 0);
 			details.addView(copyright);
 			new StudioDialog(this)
-			    .setTitle("关于 Paperang Studio")
+			    .setTitle(string("about_app"))
 			    .setView(details)
-			    .setPositiveButton("完成", null)
+			    .setPositiveButton(string("done"), null)
 			    .show();
 		}
 		catch (java.io.IOException | PackageManager.NameNotFoundException error)
@@ -419,10 +505,10 @@ import java.util.concurrent.Executors;
 		// Disabled appearance is managed by the shared button state drawable.
 		boolean connected = session != null && session.isOpen();
 		scanPrinter.setEnabled(!connected && scan == null);
-		scanPrinter.setText(scan == null ? "扫描打印机" : "正在扫描…");
+		scanPrinter.setText(scan == null ? string("scan") : string("scanning"));
 		connectFromWorkspace.setVisibility(connected ? android.view.View.GONE : android.view.View.VISIBLE);
 		disconnect.setEnabled(connected);
-		printSettingsButton.setText("打印设置 · " + settings.copies() + " 份");
+		printSettingsButton.setText(printSettingsLabel(settings.copies()));
 		feed.setEnabled(printerReady);
 		refreshPrinter.setEnabled(printerReady);
 		inspect.setEnabled(raster != null);
@@ -654,7 +740,7 @@ import java.util.concurrent.Executors;
 		    .setTitle("打印当前预览？")
 		    .setMessage("打印 " + settings.copies() + " 份 · 浓度 " + settings.density() + " · 前送纸 " +
 			            settings.before() + " 行 · 后送纸 " + settings.after() + " 行")
-		    .setNegativeButton("取消", null)
+		    .setNegativeButton(string("cancel"), null)
 		    .setPositiveButton(
 		        "打印",
 		        (dialog, which) -> {
@@ -726,8 +812,8 @@ import java.util.concurrent.Executors;
 	private LinearLayout card(LinearLayout parent, String title)
 	{
 		LinearLayout card = column();
-		card.setBackground(shape(color(SURFACE), StudioDesign.CARD));
-		card.setPadding(dp(16), dp(12), dp(16), dp(16));
+		card.setBackground(design.surface(SURFACE, StudioDesign.CARD, DIVIDER, 1));
+		card.setPadding(dp(StudioDesign.LG), dp(StudioDesign.LG), dp(StudioDesign.LG), dp(StudioDesign.LG));
 		var params = new LinearLayout.LayoutParams(-1, -2);
 		params.topMargin = dp(16);
 		parent.addView(card, params);
@@ -840,7 +926,7 @@ import java.util.concurrent.Executors;
 
 	private void inspectRaster(CharSequence title, byte[] bytes)
 	{
-		new StudioDialog(this).setTitle(title).setView(rasterView(bytes)).setPositiveButton("关闭", null).show();
+		new StudioDialog(this).setTitle(title).setView(rasterView(bytes)).setPositiveButton(string("close"), null).show();
 	}
 
 	private ScrollView rasterView(byte[] bytes)
@@ -959,14 +1045,14 @@ import java.util.concurrent.Executors;
 		if (entries.isEmpty())
 		{
 			new StudioDialog(this)
-			    .setTitle("本地素材库")
+			    .setTitle(string("asset_library"))
 			    .setMessage("完成手绘后，点按「存为素材」。")
-			    .setPositiveButton("关闭", null)
+			    .setPositiveButton(string("close"), null)
 			    .show();
 			return;
 		}
 		new StudioDialog(this)
-		    .setTitle("本地素材库")
+		    .setTitle(string("asset_library"))
 		    .setItems(entries.stream().map(MaterialLibrary.Entry::name).toArray(String[] ::new),
 			          (dialog, index) -> {
 			              var entry = entries.get(index);
@@ -997,7 +1083,7 @@ import java.util.concurrent.Executors;
 			                            })
 			                  .show();
 		              })
-		    .setNegativeButton("关闭", null)
+		    .setNegativeButton(string("close"), null)
 		    .show();
 	}
 
@@ -1005,14 +1091,14 @@ import java.util.concurrent.Executors;
 	{
 		new StudioDialog(this)
 		    .setTitle(title)
-		    .setNegativeButton("取消", null)
+		    .setNegativeButton(string("cancel"), null)
 		    .setPositiveButton(
 		        "删除",
 		        (dialog, which) -> {
 			        if (delete.getAsBoolean())
 				        done.run();
 			        else
-				        new StudioDialog(this).setMessage("删除失败，请重试。").setPositiveButton("关闭", null).show();
+				        new StudioDialog(this).setMessage("删除失败，请重试。").setPositiveButton(string("close"), null).show();
 		        })
 		    .show();
 	}
@@ -1136,7 +1222,7 @@ import java.util.concurrent.Executors;
 			P2Session printer = session;
 			new StudioDialog(this)
 			    .setTitle("将打印机浓度设为 " + value + "？")
-			    .setNegativeButton("取消", null)
+			    .setNegativeButton(string("cancel"), null)
 			    .setPositiveButton("应用",
 				                   (dialog, which) -> {
 				                       if (session == printer)
@@ -1180,7 +1266,7 @@ import java.util.concurrent.Executors;
 	private void showMaterials()
 	{
 		materialPanel.removeAllViews();
-		var header = card(materialPanel, "已存素材");
+		var header = card(materialPanel, string("saved_assets"));
 		var entries = materials.entries();
 		header.addView(
 		    label(entries.isEmpty() ? "在手绘工作台完成绘制后，点按「存为素材」。" : entries.size() + " 项素材", 14));
@@ -1207,7 +1293,7 @@ import java.util.concurrent.Executors;
 		               "删除",
 		               (dialog,
 					    which) -> confirmDelete("删除这项素材？", () -> materials.delete(entry), this::showMaterials))
-		           .setPositiveButton("导出 JSON", (dialog, which) -> exportRaster(bytes, 9))
+		           .setPositiveButton(string("export_json"), (dialog, which) -> exportRaster(bytes, 9))
 		           .show());
 	}
 
@@ -1219,7 +1305,7 @@ import java.util.concurrent.Executors;
 		}
 		catch (Exception error)
 		{
-			new StudioDialog(this).setMessage("无法读取本地素材").setPositiveButton("关闭", null).show();
+			new StudioDialog(this).setMessage("无法读取本地素材").setPositiveButton(string("close"), null).show();
 		}
 	}
 
@@ -1234,7 +1320,7 @@ import java.util.concurrent.Executors;
 			new StudioDialog(this)
 			    .setTitle("恢复打印任务？")
 			    .setMessage("将把历史任务载入工作台，替换该模式中当前的内容。")
-			    .setNegativeButton("取消", null)
+			    .setNegativeButton(string("cancel"), null)
 			    .setPositiveButton("恢复", (dialog, which) -> restorePrint(id, bytes))
 			    .show();
 		}));
@@ -1243,7 +1329,7 @@ import java.util.concurrent.Executors;
 			openPage.accept(0);
 			workspace.insertIllustration(bytes);
 		}));
-		popup[0] = new StudioDialog(this).setTitle(title).setView(body).setPositiveButton("关闭", null).show();
+		popup[0] = new StudioDialog(this).setTitle(title).setView(body).setPositiveButton(string("close"), null).show();
 	}
 
 	private void restorePrint(String id, byte[] bytes)
@@ -1265,7 +1351,7 @@ import java.util.concurrent.Executors;
 			{
 				main.post(() -> {
 					if (!isDestroyed())
-						new StudioDialog(this).setMessage("无法读取可编辑任务").setPositiveButton("关闭", null).show();
+						new StudioDialog(this).setMessage("无法读取可编辑任务").setPositiveButton(string("close"), null).show();
 				});
 			}
 		});
@@ -1275,7 +1361,7 @@ import java.util.concurrent.Executors;
 	{
 		historyPanel.removeAllViews();
 		var rows = history.rows();
-		var heading = card(historyPanel, "本地打印历史");
+		var heading = card(historyPanel, string("local_history"));
 		heading.addView(label(rows.length() == 0 ? "打印或送纸后，记录会出现在这里。" : rows.length() + " 条记录", 14));
 		var date = java.text.DateFormat.getDateTimeInstance();
 		for (int i = 0; i < rows.length(); i++)
@@ -1307,7 +1393,7 @@ import java.util.concurrent.Executors;
 					}
 					catch (Exception error)
 					{
-						new StudioDialog(this).setMessage("无法读取打印内容").setPositiveButton("关闭", null).show();
+						new StudioDialog(this).setMessage("无法读取打印内容").setPositiveButton(string("close"), null).show();
 					}
 				});
 				entry.addView(actionRow(content, delete));

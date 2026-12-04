@@ -142,8 +142,8 @@ internal sealed partial class WorkspaceWindow
 		paper.PointerCaptureLost += (_, _) => drag = null;
 		previewSheet.Child = paper;
 		var paperScroll = new ScrollViewer { Content = previewSheet, HorizontalScrollMode = ScrollMode.Enabled,
-			ZoomMode = ZoomMode.Enabled, MinZoomFactor = .15f, MaxZoomFactor = 3, Padding = new Thickness(12),
-			Background = new SolidColorBrush(Microsoft.UI.ColorHelper.FromArgb(255, 243, 245, 248)),
+			ZoomMode = ZoomMode.Enabled, MinZoomFactor = .15f, MaxZoomFactor = 3,
+			Style = (Style)Application.Current.Resources["StudioPreview"],
 			HorizontalScrollBarVisibility = ScrollBarVisibility.Auto };
 		Grid.SetRow(paperScroll, 1); preview.Children.Add(paperScroll);
 		paperScroll.SizeChanged += (_, _) => FitPaper();

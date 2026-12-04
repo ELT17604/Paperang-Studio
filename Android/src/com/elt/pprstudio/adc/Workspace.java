@@ -52,7 +52,8 @@ final class Workspace
 	Workspace(MainActivity app, LinearLayout page)
 	{
 		this.app = app;
-		String[] names = {"文字", "图片", "排版", "位图", "手绘"};
+		String[] names = {app.string("editor_text"), app.string("editor_image"),
+		                  app.string("editor_layout"), app.string("editor_raster"), app.string("editor_drawing")};
 		for (int i = 0; i < modes.length; i++)
 		{
 			int index = i;
@@ -64,7 +65,7 @@ final class Workspace
 		tools = app.column();
 		page.addView(tools);
 		text = new EditText(app);
-		text.setHint("输入打印内容");
+		text.setHint(app.string("text_hint"));
 		text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
 		text.setMinLines(4);
 		text.setGravity(android.view.Gravity.TOP | android.view.Gravity.START);
@@ -119,44 +120,44 @@ final class Workspace
 		{
 		case 0 ->
 		{
-			var textLabel = app.label("打印内容", 14);
+			var textLabel = app.label(app.string("print_content"), 14);
 			textLabel.setLabelFor(text.getId());
 			tools.addView(textLabel);
 			tools.addView(withRuler(text));
-			tools.addView(app.button("文字排版", this::layoutSettings));
+			tools.addView(app.button(app.string("text_layout"), this::layoutSettings));
 		}
 		case 1 ->
 		{
 			var thumbnail = new android.widget.ImageView(app);
 			thumbnail.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
 			thumbnail.setImageBitmap(image);
-			thumbnail.setContentDescription(image == null ? "尚未选择图片" : "原图");
+			thumbnail.setContentDescription(image == null ? app.string("no_image") : "原图");
 			thumbnail.setMinimumHeight(app.dp(140));
-			if (image == null) tools.addView(app.label("尚未选择图片", 14));
+			if (image == null) tools.addView(app.label(app.string("no_image"), 14));
 			thumbnail.setMaxHeight(app.dp(190));
 			thumbnail.setAdjustViewBounds(true);
 			tools.addView(withRuler(thumbnail));
-			tools.addView(app.actionRow(app.button(image == null ? "选择图片" : "更换图片", () -> app.pickImage(false)),
-			                            app.button("图片排版", this::layoutSettings)));
+			tools.addView(app.actionRow(app.button(image == null ? app.string("select_image") : app.string("replace_image"), () -> app.pickImage(false)),
+			                            app.button(app.string("image_layout"), this::layoutSettings)));
 		}
 		case 2 ->
 		{
-			tools.addView(toolbar(app.button("添加对象", this::addMenu), app.button("纸张", this::paperSettings),
-			                      app.button("图层", this::chooseLayer)));
+			tools.addView(toolbar(app.button(app.string("add_object"), this::addMenu), app.button(app.string("paper"), this::paperSettings),
+			                      app.button(app.string("layers"), this::chooseLayer)));
 			var canvasSize = new LinearLayout.LayoutParams(-1, app.dp(360));
 			canvasSize.setMargins(0, app.dp(8), 0, app.dp(8));
 			tools.addView(paper, canvasSize);
 			lengthLabel = app.label("", 13);
-			editButton = app.button("属性", this::editLayer);
-			duplicateButton = app.button("复制", this::duplicateLayer);
-			tools.addView(toolbar(editButton, duplicateButton, app.button("适合纸张", paper::resetViewport)));
+			editButton = app.button(app.string("properties"), this::editLayer);
+			duplicateButton = app.button(app.string("duplicate"), this::duplicateLayer);
+			tools.addView(toolbar(editButton, duplicateButton, app.button(app.string("fit_paper"), paper::resetViewport)));
 			tools.addView(app.label("单指拖对象或圆点，双指平移或缩放纸面。", 13));
 			selectionChanged();
 		}
-		case 3 -> tools.addView(app.button("导入 raster1 JSON 或 RAW", app::openDocument));
+		case 3 -> tools.addView(app.button(app.string("import_raster"), app::openDocument));
 		case 4 ->
 		{
-			tools.addView(app.button(drawing == null ? "全屏绘制" : "继续全屏绘制",
+			tools.addView(app.button(app.string(drawing == null ? "full_screen_drawing" : "continue_drawing"),
 			                         () -> DrawingEditor.open(app, drawing, bytes -> {
 				                         drawing = bytes;
 				                         showMode();
@@ -164,14 +165,14 @@ final class Workspace
 			                         })));
 			if (drawing != null)
 			{
-				tools.addView(app.actionRow(app.button("存为素材", () -> app.saveMaterial(drawing)),
-				                            app.button("导出 JSON", () -> app.exportRaster(drawing, 9))));
-				tools.addView(app.button("插入当前排版", () -> {
+				tools.addView(app.actionRow(app.button(app.string("save_asset"), () -> app.saveMaterial(drawing)),
+				                            app.button(app.string("export_json"), () -> app.exportRaster(drawing, 9))));
+				tools.addView(app.button(app.string("insert_layout"), () -> {
 					selectMode(2);
 					add(PaperComposition.PHOTO, Raster.bitmap(drawing, Color.TRANSPARENT));
 				}));
 			}
-			tools.addView(app.button("本地素材库", () -> app.chooseMaterial(bytes -> {
+			tools.addView(app.button(app.string("asset_library"), () -> app.chooseMaterial(bytes -> {
 				drawing = bytes;
 				showMode();
 				changed();
@@ -188,9 +189,9 @@ final class Workspace
 		}
 		if (mode < 3)
 		{
-			tools.addView(app.actionRow(app.button("黑白转换", this::toneSettings), app.button("预设", app::presets)));
+			tools.addView(app.actionRow(app.button(app.string("tone_settings"), this::toneSettings), app.button(app.string("presets"), app::presets)));
 		}
-		tools.addView(app.button("查看打印预览", () -> {
+		tools.addView(app.button(app.string("view_preview"), () -> {
 			if (mode != 3)
 				render(true);
 			app.jumpToPreview();
@@ -228,9 +229,8 @@ final class Workspace
 		printedRows = rows;
 		if (lengthLabel != null)
 		{
-			String value = rows > 0 ? String.format(java.util.Locale.getDefault(), "纸长约 %.1f mm · %d 点 · 300 DPI",
-			                                        rows / PaperRuler.DOTS_PER_MM, rows)
-			                        : "纸长 · 等待可打印内容";
+			String value = rows > 0 ? app.string("paper_length", rows / PaperRuler.DOTS_PER_MM, rows)
+			                        : app.string("paper_length_empty");
 			lengthLabel.setText(value);
 			if (lengthGauge != null)
 				lengthGauge.invalidate();
@@ -255,6 +255,35 @@ final class Workspace
 		importedName = name;
 		imported = bytes;
 		render(false);
+	}
+
+	// Keep every editor's content when Android recreates the activity for appearance.
+	record Retained(int mode, String text, Bitmap image, byte[] imported, String importedName,
+	                byte[] drawing, PaperComposition paper, int selection, boolean snap,
+	                PaperRenderer.LayoutOptions layout, PaperRenderer.Tone tone) {}
+
+	Retained retain()
+	{
+		return new Retained(mode, text.getText().toString(), image, imported, importedName, drawing,
+		                    composition.snapshot(), composition.layers.indexOf(selected), snap, layout, tone);
+	}
+
+	void restore(Retained state)
+	{
+		image = state.image();
+		imported = state.imported();
+		importedName = state.importedName();
+		drawing = state.drawing();
+		layout = state.layout();
+		tone = state.tone();
+		snap = state.snap();
+		composition.height = state.paper().height;
+		composition.autoLength = state.paper().autoLength;
+		composition.layers.addAll(state.paper().layers);
+		selected = state.selection() < 0 ? null : composition.layers.get(state.selection());
+		text.setText(state.text());
+		selectMode(state.mode());
+		changed();
 	}
 
 	PrintDraft draft(PrintOptions print)
@@ -518,7 +547,7 @@ final class Workspace
 		content.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
 		content.setText(layer.text);
 		if (layer.kind != PaperComposition.PHOTO)
-			form.addView(content);
+			labeled(form, layer.kind == PaperComposition.QR ? "二维码内容" : "图层文字", content);
 		Spinner alignment = choice("居左", "居中", "居右");
 		alignment.setSelection(layer.style.align());
 		Spinner formats = choice("纯文字", "网页链接", "电子邮件");
@@ -530,19 +559,19 @@ final class Workspace
 		CheckBox border = check("显示外框", layer.qr.border());
 		if (layer.kind == PaperComposition.QR)
 		{
-			form.addView(formats);
-			form.addView(correction);
-			form.addView(shape);
+			labeled(form, "内容类型", formats);
+			labeled(form, "纠错等级", correction);
+			labeled(form, "码点形状", shape);
 			form.addView(border);
 		}
 		else if (layer.kind != PaperComposition.PHOTO)
 		{
-			form.addView(alignment);
+			labeled(form, "文字对齐", alignment);
 			form.addView(app.button("设置所选文字的字体与样式", () -> spanStyle(content)));
 		}
 		Spinner order = choice("保留层级", "移到顶层", "移到底层", "向上一层", "向下一层");
 		if (!inserting)
-			form.addView(order);
+			labeled(form, "图层顺序", order);
 		Dialog editor = form(inserting ? "插入图层" : "图层属性", form, () -> {
 			int left = number(x, 0, 575);
 			int top = number(y, 0, composition.height - 1);
@@ -583,7 +612,7 @@ final class Workspace
 			                        ()
 			                            -> new StudioDialog(app)
 			                                   .setTitle("删除所选图层？")
-			                                   .setNegativeButton("取消", null)
+			                                   .setNegativeButton(app.string("cancel"), null)
 			                                   .setPositiveButton("删除",
 			                                                      (dialog, which) -> {
 				                                                      composition.layers.remove(layer);
@@ -673,7 +702,7 @@ final class Workspace
 		EditText width = field(form, "内容宽度", layout.width());
 		Spinner align = choice("居左", "居中", "居右");
 		align.setSelection(layout.align());
-		form.addView(align);
+		labeled(form, "对齐", align);
 		boolean photo = mode == 1;
 		EditText size = photo ? null : field(form, "字号（点）", layout.fontSize());
 		EditText spacing = photo ? null : field(form, "行距（点）", layout.spacing());
@@ -688,14 +717,13 @@ final class Workspace
 		EditText crop = null;
 		if (photo)
 		{
-			form.addView(rotation);
-			form.addView(fit);
+			labeled(form, "旋转", rotation);
+			labeled(form, "缩放方式", fit);
 			crop = field(form, "裁切高度", layout.cropHeight());
 		}
 		else
 		{
-			form.addView(app.label("字体族（如 sans-serif、serif、monospace）", 14));
-			form.addView(family);
+			labeled(form, "字体族（如 sans-serif、serif、monospace）", family);
 			form.addView(bold);
 		}
 		EditText cropHeight = crop;
@@ -715,7 +743,7 @@ final class Workspace
 		LinearLayout form = app.column();
 		Spinner method = choice("阈值", "Floyd–Steinberg", "有序抖动");
 		method.setSelection(tone.method());
-		form.addView(method);
+		labeled(form, "转换方式", method);
 		EditText threshold = field(form, "阈值", tone.threshold());
 		EditText brightness = field(form, "亮度", tone.brightness());
 		EditText contrast = field(form, "对比度（百分比）", (int)Math.round(tone.contrast() * 100));
@@ -756,15 +784,22 @@ final class Workspace
 	EditText field(LinearLayout form, String name, int initial)
 	{
 		EditText field = new EditText(app);
-		field.setId(View.generateViewId());
 		app.design().input(field);
-		var fieldLabel = app.label(name, 14);
-		fieldLabel.setLabelFor(field.getId());
-		form.addView(fieldLabel);
 		field.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
 		field.setText(Integer.toString(initial));
-		form.addView(field);
+		labeled(form, name, field);
 		return field;
+	}
+
+	private void labeled(LinearLayout form, String name, View control)
+	{
+		control.setId(View.generateViewId());
+		var label = app.label(name, 14);
+		label.setLabelFor(control.getId());
+		var labelSize = new LinearLayout.LayoutParams(-1, -2);
+		if (form.getChildCount() > 0) labelSize.topMargin = app.dp(StudioDesign.XS);
+		form.addView(label, labelSize);
+		form.addView(control);
 	}
 
 	int number(EditText field, int min, int max)
@@ -797,7 +832,7 @@ final class Workspace
 		return new StudioDialog(app)
 		    .setTitle(title)
 		    .setView(scroll)
-		    .setNegativeButton("取消", null)
+		    .setNegativeButton(app.string("cancel"), null)
 		    .keepOpenOnApply()
 		    .setPositiveButton("应用",
 		                       (dialog, which) -> {

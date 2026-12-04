@@ -1,6 +1,6 @@
 .ed-tabs { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: var(--space-xs); padding: var(--space-xs); background: var(--inset); border-radius: var(--radius-md); }
 .ed-tabs .ed-btn { min-width: 0; padding: var(--space-sm) var(--space-xs); border: 1px solid transparent; background: transparent; color: var(--muted); font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere; }
-.ed-tabs .ed-btn.selected { color: var(--accent); background: var(--surface); border-color: var(--outline); }
+.ed-tabs .ed-btn.selected { color: var(--on-tint); background: var(--tint); border-color: var(--accent); font-weight: 700; }
 .ed-panel { display: grid; gap: var(--space-lg); margin-top: var(--space-xl); min-width: 0; }
 .ed-panel textarea { width: 100%; min-height: 5rem; resize: vertical; padding: var(--space-md); line-height: 1.6; }
 .ed-panel textarea::placeholder { color: var(--muted); opacity: .85; }
@@ -10,7 +10,7 @@
 .ed-field:has([type="checkbox"]) { display: flex; align-items: center; flex-direction: row-reverse; justify-content: flex-end; min-height: var(--control); gap: var(--space-sm); }
 .ed-field input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
 .ed-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
-.ed-tools .ed-btn, .ed-panel > .ed-btn { font-size: .875rem; border-radius: var(--radius-md); color: var(--accent); background: var(--tint); border-color: transparent; padding-inline: var(--space-md); }
+.ed-tools .ed-btn, .ed-panel > .ed-btn { font-size: .875rem; border-radius: var(--radius-md); color: var(--on-tint); background: var(--tint); border-color: transparent; padding-inline: var(--space-md); }
 .ed-tools .ed-btn:hover:enabled, .ed-panel > .ed-btn:hover:enabled { border-color: var(--accent); }
 .ed-panel > .ed-btn { justify-self: start; }
 .ed-panel > .ed-export { background: transparent; border: 1px solid var(--outline); color: var(--muted); justify-self: end; }

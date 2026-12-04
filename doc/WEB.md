@@ -1,4 +1,4 @@
-# Web workspace · v0.3.3-web
+# Web workspace · v0.3.4-web
 
 [简体中文](WEB.zh-CN.md) · [Feature matrix](FEATURE-MATRIX.md) · [Static application](../Web/)
 
@@ -41,7 +41,7 @@ From the repository root run `python -m http.server 8080 --bind 127.0.0.1 --dire
 
 In Cloudflare Pages, import this GitHub repository, select the `main` production branch and leave the root directory at the repository root. Use no framework preset, `exit 0` as the build command and `Web` as the output directory. The application is served as static files. The connected browser handles editing and Bluetooth printing. [Cloudflare Pages static HTML guide](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)
 
-The workspace follows the browser language and system appearance by default, with Simplified Chinese, English, Japanese and Swedish available in Preferences. Choose System, Light or Dark and the Morandi or Aero color palette. Aero uses a restrained cool palette instead of wallpaper and glass surfaces.
+The workspace follows the browser language and system appearance by default, with Simplified Chinese, English, Japanese and Swedish available in Preferences. Choose System, Light or Dark and either of the EFDS 1.0.2 palettes, Graphite or Cool Slate.
 
 ## Native implementation references
 

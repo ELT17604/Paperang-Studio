@@ -116,6 +116,7 @@ final class StudioDialog
 		}
 		dialog.setContentView(panel);
 		var window = dialog.getWindow();
+		window.setWindowAnimations(0);
 		window.setBackgroundDrawable(app.shape(app.color(SURFACE), StudioDesign.DIALOG));
 		window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND | WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
 		var attributes = window.getAttributes();

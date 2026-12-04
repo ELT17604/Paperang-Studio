@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.4 · EFDS interface development
+
+- Adopt the EFDS 1.0.2 Graphite palette across the Web, MacClient, AndroidClient, Windows and Relay interfaces.
+- Add native MacClient and AndroidClient appearance settings and reorganize workspace, preview and About surfaces.
+- Increment each changed distribution independently. Runtime versions are tracked in [VERSIONS.json](VERSIONS.json).
+
 ## v0.3.3-web
 
 Add the [static browser workspace](doc/WEB.md) for local composition, monochrome preview and direct P2 printing through Web Bluetooth. The Web distribution can be hosted from `Web/` on Cloudflare Pages.

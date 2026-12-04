@@ -15,7 +15,7 @@ internal static class AdminDialogs
 	                                                    ClientSize = new Size(570, 500),
 	                                                    MinimumSize = new Size(570, 500),
 	                                                    Font = new Font("Microsoft YaHei UI", 10),
-	                                                    BackColor = Color.White,
+	                                                    BackColor = StudioDesign.Surface,
 	                                                    StartPosition = FormStartPosition.CenterParent,
 	                                                    MaximizeBox = false,
 	                                                    MinimizeBox = false,
@@ -29,7 +29,7 @@ internal static class AdminDialogs
 		layout.Controls.Add(new Label { Text = title, Font = new Font(dialog.Font.FontFamily, 19, FontStyle.Bold),
 		                                AutoSize = true, Margin = new Padding(0, 0, 0, 10) });
 		layout.Controls.Add(new Label { Text = subtitle, AutoSize = true, MaximumSize = new Size(510, 0),
-		                                ForeColor = Color.DimGray, Margin = new Padding(0, 0, 0, 14) });
+		                                ForeColor = StudioDesign.Muted, Margin = new Padding(0, 0, 0, 14) });
 		dialog.Controls.Add(layout);
 		return layout;
 	}

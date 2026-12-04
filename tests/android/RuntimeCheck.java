@@ -178,7 +178,7 @@ public final class RuntimeCheck extends Instrumentation
 	private void checkWorkspace()
 	{
 		Intent intent = new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-		Activity activity = startActivitySync(intent);
+		MainActivity activity = (MainActivity)startActivitySync(intent);
 		try
 		{
 			View root = activity.getWindow().getDecorView();
@@ -187,12 +187,12 @@ public final class RuntimeCheck extends Instrumentation
 				require(editor != null, "text editor");
 				editor.setText("Runtime preview");
 			});
-			for (String mode : new String[]{"图片", "排版", "位图", "手绘"})
+			for (String mode : new String[]{"editor_image", "editor_layout", "editor_raster", "editor_drawing"})
 			{
-				runOnMainSync(() -> find(root, Button.class, mode).performClick());
+				runOnMainSync(() -> find(root, Button.class, activity.string(mode)).performClick());
 				waitForIdleSync();
 				runOnMainSync(() -> {
-					find(root, Button.class, "文字").performClick();
+					find(root, Button.class, activity.string("editor_text")).performClick();
 					EditText editor = (EditText)find(root, EditText.class, null);
 					require(editor != null && editor.isShown(), "text editor after switching from " + mode);
 					require("Runtime preview".contentEquals(editor.getText()), "text survives switching from " + mode);
@@ -204,7 +204,7 @@ public final class RuntimeCheck extends Instrumentation
 			{
 				SystemClock.sleep(100);
 				boolean[] enabled = new boolean[1];
-				runOnMainSync(() -> enabled[0] = find(root, Button.class, "原始点阵").isEnabled());
+				runOnMainSync(() -> enabled[0] = find(root, Button.class, activity.string("raw_raster")).isEnabled());
 				ready = enabled[0];
 			}
 			require(ready, "live preview enables output");
@@ -213,25 +213,27 @@ public final class RuntimeCheck extends Instrumentation
 				               .text("Runtime preview", PaperRenderer.LayoutOptions.DEFAULT, PaperRenderer.Tone.DEFAULT)
 				               .length /
 				           Raster.STRIDE;
-				String expectedLength = String.format(java.util.Locale.getDefault(), "纸长约 %.1f mm · %d 点 · 300 DPI",
+				String expectedLength = activity.string("paper_length",
 				                                      rows / PaperRuler.DOTS_PER_MM, rows);
 				require(find(root, TextView.class, expectedLength).isShown(), "ruler shows rendered paper length");
-				require(!find(root, Button.class, "打印预览内容").isEnabled(), "print requires connection");
-				find(root, Button.class, "连接打印机").performClick();
-				require(find(root, Button.class, "扫描打印机").isShown(), "workspace connection shortcut");
-				require(!find(root, Button.class, "自定义送纸").isEnabled(), "feed requires connection");
-				find(root, Button.class, "工作台").performClick();
-				require(find(root, Button.class, "原始点阵").isEnabled(), "navigation preserves preview");
-				require(find(root, Button.class, "打印设置 · 1 份").isShown(), "workspace print settings");
-				find(root, Button.class, "排版").performClick();
-				require(find(root, Button.class, "添加对象") != null, "composition toolbar");
-				find(root, Button.class, "素材").performClick();
-				require(find(root, TextView.class, "已存素材").isShown(), "standalone material library");
-				find(root, Button.class, "历史").performClick();
-				require(find(root, TextView.class, "本地打印历史").isShown(), "history tab");
-				find(root, Button.class, "打印机").performClick();
-				require(find(root, Button.class, "关于与版本").isShown(), "build info entry");
-				find(root, Button.class, "关于与版本").performClick();
+				require(!find(root, Button.class, activity.string("print_preview")).isEnabled(), "print requires connection");
+				find(root, Button.class, activity.string("connect_printer")).performClick();
+				require(find(root, Button.class, activity.string("scan")).isShown(), "workspace connection shortcut");
+				require(!find(root, Button.class, activity.string("feed_paper")).isEnabled(), "feed requires connection");
+				find(root, Button.class, activity.string("nav_workspace")).performClick();
+				require(find(root, Button.class, activity.string("raw_raster")).isEnabled(), "navigation preserves preview");
+				require(find(root, Button.class, activity.printSettingsLabel(1)).isShown(), "workspace print settings");
+				find(root, Button.class, activity.string("editor_layout")).performClick();
+				require(find(root, Button.class, activity.string("add_object")) != null, "composition toolbar");
+				find(root, Button.class, activity.string("materials")).performClick();
+				require(find(root, TextView.class, activity.string("saved_assets")).isShown(), "standalone material library");
+				find(root, Button.class, activity.string("history")).performClick();
+				require(find(root, TextView.class, activity.string("local_history")).isShown(), "history tab");
+				find(root, Button.class, activity.string("printer")).performClick();
+				find(root, Button.class, activity.string("preferences")).performClick();
+				View about = findWindowView(Button.class, activity.string("about"));
+				require(about != null && about.isShown(), "build info entry");
+				about.performClick();
 			});
 		}
 		finally
@@ -253,10 +255,10 @@ public final class RuntimeCheck extends Instrumentation
 		{
 			runOnMainSync(() -> {
 				View root = activity.getWindow().getDecorView();
-				find(root, Button.class, "打印机").performClick();
-				View settings = find(root, Button.class, "应用设置");
+				find(root, Button.class, activity.string("printer")).performClick();
+				View settings = find(root, Button.class, activity.string("preferences"));
 				settings.performClick();
-				var feedback = (Switch)findWindowView(Switch.class, "按键触感反馈");
+				var feedback = (Switch)findWindowView(Switch.class, activity.string("haptic_feedback"));
 				require(feedback.isChecked(), "button haptics are on by default");
 				int[] counts = new int[2];
 				var probe = new View(activity) {
@@ -272,14 +274,14 @@ public final class RuntimeCheck extends Instrumentation
 				feedback.performClick();
 				probe.performClick();
 				require(counts[0] == 1 && counts[1] == 2, "disabling haptics preserves button actions");
-				findWindowView(Button.class, "完成").performClick();
+				findWindowView(Button.class, activity.string("done")).performClick();
 				settings.performClick();
-				feedback = (Switch)findWindowView(Switch.class, "按键触感反馈");
+				feedback = (Switch)findWindowView(Switch.class, activity.string("haptic_feedback"));
 				require(!feedback.isChecked(), "button haptics preference persists");
 				feedback.performClick();
 				probe.performClick();
 				require(counts[0] == 2 && counts[1] == 3, "button haptics can be re-enabled");
-				findWindowView(Button.class, "完成").performClick();
+				findWindowView(Button.class, activity.string("done")).performClick();
 			});
 		}
 		finally
@@ -307,16 +309,16 @@ public final class RuntimeCheck extends Instrumentation
 
 	private void checkDrawingAndLibrary() throws Exception
 	{
-		Activity activity = startActivitySync(
+		MainActivity activity = (MainActivity)startActivitySync(
 		    new Intent(getTargetContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
 		byte[][] captured = new byte[1][];
 		try
 		{
 			runOnMainSync(() -> {
 				View root = activity.getWindow().getDecorView();
-				find(root, Button.class, "手绘").performClick();
-				require(find(root, Button.class, "全屏绘制").isShown(), "drawing entry");
-				var pad = new DrawingEditor.Pad((MainActivity)activity);
+				find(root, Button.class, activity.string("editor_drawing")).performClick();
+				require(find(root, Button.class, activity.string("full_screen_drawing")).isShown(), "drawing entry");
+				var pad = new DrawingEditor.Pad(activity);
 				pad.layout(0, 0, 576, 1400);
 				long now = SystemClock.uptimeMillis();
 				sendStroke(pad, now, android.view.MotionEvent.ACTION_DOWN, 80, 320);

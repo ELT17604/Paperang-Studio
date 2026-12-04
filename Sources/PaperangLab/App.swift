@@ -26,6 +26,7 @@ import PrintCore
 {
 	@NSApplicationDelegateAdaptor(StudioLifecycle.self) private var lifecycle
 	@StateObject var lab: Lab
+	@AppStorage("studio.appearance") private var appearance = StudioAppearance.system
 	init()
 	{
 		let model = Lab()
@@ -36,7 +37,11 @@ import PrintCore
 	{
 		Window("Paperang Studio", id: "main")
 		{
-			Content(lab: lab).frame(minWidth: 1050, minHeight: 680)
+			Content(lab: lab)
+				.tint(StudioDesign.accent)
+				.groupBoxStyle(StudioGroupStyle())
+				.preferredColorScheme(appearance.scheme)
+				.frame(minWidth: 1050, minHeight: 680)
 		}.defaultSize(
 			width: 1420, height: 940
 		).commands
@@ -61,6 +66,7 @@ import PrintCore
 					.keyboardShortcut("3", modifiers: .command)
 			}
 		}
+		Settings { StudioSettings() }
 		MenuBarExtra(isInserted: Binding(get:
 		{
 			lab.trayMode
@@ -83,27 +89,30 @@ import PrintCore
 struct Content: View
 {
 	@ObservedObject var lab: Lab
+	@AppStorage("studio.language") private var language = StudioLanguage.system
+	private var columns = SwiftUI.State<NavigationSplitViewVisibility>(initialValue: .all)
 	var body: some View
 	{
-		NavigationSplitView
+		NavigationSplitView(columnVisibility: columns.projectedValue)
 		{
 			VStack(alignment: .leading, spacing: 16)
 			{
-				Label("Paperang Studio", systemImage: "printer.fill").font(.title2.bold())
-				Text("P2 · 打印与调试").foregroundStyle(.secondary)
+				Label("Paperang Studio", systemImage: "printer").font(.title3.weight(.semibold))
 				List(selection: $lab.page)
 				{
-					Label("打印工作台", systemImage: "doc.richtext").tag("打印工作台")
-					Label("打印机", systemImage: "antenna.radiowaves.left.and.right").tag("打印机")
-					Label("打印记录", systemImage: "clock").tag("打印记录")
-					Label("纸带终端", systemImage: "terminal").tag("纸带终端")
-					Label("本地 API", systemImage: "network").tag("本地 API")
-					Label("远程打印", systemImage: "globe").tag("远程打印")
+					Label(language.label("Print workspace"), systemImage: "doc.richtext").tag("打印工作台")
+					Label(language.label("Printer"), systemImage: "antenna.radiowaves.left.and.right").tag("打印机")
+					Label(language.label("Print history"), systemImage: "clock").tag("打印记录")
+					Label(language.label("Paper terminal"), systemImage: "terminal").tag("纸带终端")
+					Label(language.label("Local API"), systemImage: "network").tag("本地 API")
+					Label(language.label("Remote printing"), systemImage: "globe").tag("远程打印")
 					if lab.engineer
 					{
-						Label("工程界面", systemImage: "wrench.and.screwdriver").tag("工程界面")
+						Label(language.label("Engineering"), systemImage: "wrench.and.screwdriver").tag("工程界面")
 					}
 				}
+				.scrollContentBackground(.hidden)
+				SettingsLink { Label(language.label("Preferences"), systemImage: "gearshape") }
 				Toggle("显示工程界面", isOn: $lab.engineer).onChange(of: lab.engineer)
 				{
 					_, v in
@@ -130,9 +139,9 @@ struct Content: View
 					.secondary)
 				Divider()
 				Label(
-					lab.ready ? lab.connectedName : "未连接",
+					lab.ready ? lab.connectedName : language.label("Disconnected"),
 					systemImage: lab.ready ? "checkmark.circle.fill" : "circle.dotted"
-				).foregroundStyle(lab.ready ? .green : .secondary)
+				).foregroundStyle(lab.ready ? StudioDesign.success : Color(nsColor: .secondaryLabelColor))
 				Text(lab.state).font(.caption).textSelection(.enabled)
 				Text(lab.batterySummary).font(.caption)
 				if lab.ready
@@ -141,7 +150,7 @@ struct Content: View
 					Button("断开连接", action: lab.disconnect)
 				} else
 				{
-					Button("连接打印机")
+					Button(language.label("Connect printer"))
 					{
 						lab.page = "打印机"
 					}
@@ -150,15 +159,16 @@ struct Content: View
 				Button("进入托盘模式", action: lab.enterTray).help("维持蓝牙和网络监听，自动允许网络请求打印")
 				Text("v" + AppIdentity.version).font(.caption2).foregroundStyle(.secondary)
 				Text(AppIdentity.copyright).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
-			}.padding().navigationSplitViewColumnWidth(min: 190, ideal: 220, max: 280)
+			}.padding(16).background(StudioDesign.surface)
+				.navigationSplitViewColumnWidth(min: 208, ideal: 240, max: 280)
 		} detail:
 		{
-			VStack(alignment: .leading, spacing: 14)
+			VStack(alignment: .leading, spacing: 16)
 			{
 				header
 				if !lab.error.isEmpty
 				{
-					Label(lab.error, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red).textSelection(
+					Label(lab.error, systemImage: "exclamationmark.triangle.fill").foregroundStyle(StudioDesign.error).textSelection(
 						.enabled)
 				}
 				if !lab.notice.isEmpty
@@ -186,7 +196,9 @@ struct Content: View
 				case "远程打印": relayPage
 				default: workspace
 				}
-			}.padding(22)
+			}.padding(24)
+				.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+				.background(StudioDesign.canvas)
 		}
 	}
 	var header: some View
@@ -195,7 +207,7 @@ struct Content: View
 		{
 			VStack(alignment: .leading, spacing: 4)
 			{
-				Text(lab.page).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+				Text(language.label(pageTitle)).font(.system(.largeTitle, design: .serif).weight(.medium)).accessibilityAddTraits(.isHeader)
 				Text(pageSubtitle).font(.callout).foregroundStyle(.secondary)
 			}
 			Spacer()
@@ -203,10 +215,22 @@ struct Content: View
 			{
 				ProgressView().controlSize(.small).accessibilityLabel("正在处理打印机操作")
 			}
-			Text("P2 / 300 DPI").font(.system(.caption, design: .monospaced)).padding(8).background(
-				.quaternary, in: RoundedRectangle(cornerRadius: 8))
 		}
 	}
+	private var pageTitle: String
+	{
+		switch lab.page
+		{
+		case "打印机": return "Printer"
+		case "打印记录": return "Print history"
+		case "纸带终端": return "Paper terminal"
+		case "本地 API": return "Local API"
+		case "远程打印": return "Remote printing"
+		case "工程界面": return "Engineering"
+		default: return "Print workspace"
+		}
+	}
+
 	var pageSubtitle: String
 	{
 		switch lab.page
@@ -278,7 +302,7 @@ struct Content: View
 				{
 					HStack
 					{
-						Label("最终黑白预览", systemImage: "eye").font(.headline)
+						Label(language.label("Print preview"), systemImage: "eye").font(.headline)
 						Spacer()
 						if lab.rendering
 						{
@@ -288,22 +312,29 @@ struct Content: View
 					Text(lab.previewSummary).font(.caption.monospaced()).foregroundStyle(.secondary)
 					if !lab.previewError.isEmpty
 					{
-						Text(lab.previewError).foregroundStyle(.orange).textSelection(.enabled)
+						Text(lab.previewError).foregroundStyle(StudioDesign.warning).textSelection(.enabled)
 					}
-					ScrollView([.vertical, .horizontal])
-					{
+					GeometryReader
+					{ geometry in
 						if let image = lab.preview
 						{
-							Image(nsImage: image).resizable().interpolation(.none).frame(
-								width: 460, height: 460 * image.size.height / 576
-							).background(.white).padding(16).shadow(color: .black.opacity(0.15), radius: 5)
+							let width = max(1, min(460, geometry.size.width - 32))
+							ScrollView
+							{
+								Image(nsImage: image).resizable().interpolation(.none).frame(
+									width: width, height: width * image.size.height / 576
+								).background(.white)
+									.shadow(color: .black.opacity(0.15), radius: 5)
+									.accessibilityLabel(language.label("Print preview"))
+									.frame(maxWidth: .infinity)
+									.padding(16)
+							}
 						} else
 						{
 							ContentUnavailableView(
 								"尚无预览", systemImage: "doc.viewfinder", description: Text("输入文字或导入图片，调整参数后自动更新"))
 						}
-					}.frame(maxWidth: .infinity, maxHeight: .infinity).background(
-						.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
+					}.background(StudioDesign.container, in: RoundedRectangle(cornerRadius: 12))
 					HStack
 					{
 						Button("导出PNG")
@@ -317,7 +348,8 @@ struct Content: View
 						Spacer()
 						Text("1黑0白 · 72字节/行").font(.caption)
 					}.disabled(lab.raster == nil || lab.busy)
-				}.padding(.leading, 18).frame(minWidth: 430)
+				}.padding(16).frame(minWidth: 430)
+					.background(StudioDesign.surface, in: RoundedRectangle(cornerRadius: 16))
 			}
 			Divider()
 			footer
@@ -515,7 +547,7 @@ struct Content: View
 				{
 					Button("停止并断开", role: .destructive, action: lab.stopJob)
 				}
-				Button("打印 \(lab.settings.copies)份", action: lab.submitJob).buttonStyle(.borderedProminent).disabled(
+				Button("打印 \(lab.settings.copies)份", action: lab.submitJob).buttonStyle(StudioPrimaryButton()).disabled(
 					!lab.canPrint)
 			}
 			Text(lab.busy ? "停止会阻止后续发送，无法撤回已进入打印机的内容。" : "576点固定画布 · 300 DPI · 发送后请核对实际纸面").font(.caption)
@@ -575,6 +607,7 @@ struct Content: View
 			if lab.jobs.isEmpty
 			{
 				ContentUnavailableView("还没有打印记录", systemImage: "clock", description: Text("在工作台完成预览后发送一批打印"))
+					.frame(maxWidth: .infinity, maxHeight: .infinity)
 			} else
 			{
 				List(lab.jobs.reversed())

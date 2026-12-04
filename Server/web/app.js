@@ -138,8 +138,9 @@ function renderJob(job)
 	const order = ['queued', 'claimed', 'printing', 'sent', 'confirmed'];
 	const stage = order.indexOf(job.state) + 1;
 	const counted = job.progress && Number.isFinite(job.progress.percent);
-	document.querySelector('.progress-heading').hidden = Boolean(job.accepted);
-	document.querySelector('.progress-track').hidden = Boolean(job.accepted);
+	const showProgress = !job.accepted && stage > 0;
+	document.querySelector('.progress-heading').hidden = !showProgress;
+	document.querySelector('.progress-track').hidden = !showProgress;
 	$('progress').value = counted
 		? 40 + Math.min(100, Math.max(0, job.progress.percent)) * 0.2
 		: Math.max(0, stage) * 20;
@@ -177,6 +178,10 @@ async function lookup(id)
 	try
 	{
 		const normalized = id.trim().replace(/-/g, '').toUpperCase();
+		if (!/^[0-9A-Z]{12}$/.test(normalized)) {
+			error('Enter the 12-character note ID from your receipt.');
+			return;
+		}
 		const job = await request('jobs/lookup/' + normalized);
 		renderJob(job);
 		error();

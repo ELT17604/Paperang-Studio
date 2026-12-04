@@ -78,6 +78,8 @@ internal sealed class ClientSession : IDisposable
 	}
 	private void Notify() => Changed?.Invoke();
 	internal AppSettings Settings() => store.LoadForEditing();
+	internal int LoadAppearance() => Math.Clamp(store.LoadAppearance(), 0, 2);
+	internal void SaveAppearance(Microsoft.UI.Xaml.ElementTheme value) => store.SaveAppearance((int)value);
 	internal void SaveSettings(AppSettings value)
 	{
 		if (!gate.Wait(0))

@@ -6,7 +6,7 @@ import argparse, contextlib, hashlib, hmac, ipaddress, json, os, re, secrets, si
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-APP_VERSION = "0.3.2-linuxrelayserver-opt1"
+APP_VERSION = "0.3.3-linuxrelayserver"
 
 JOB_PATTERN = r"(?:[a-f0-9]{40}|[a-f0-9-]{36})"
 

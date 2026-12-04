@@ -19,7 +19,7 @@ internal sealed class TemplateEditor : Form
 	    new() { Multiline = true, Height = 90, MaxLength = 2000, ScrollBars = ScrollBars.Vertical };
 	private readonly NumericUpDown size = Number(8, 96), margin = Number(0, 120), gap = Number(0, 200);
 	private readonly Label message =
-	    new() { AutoSize = true, MaximumSize = new Size(1100, 0), ForeColor = Color.DimGray };
+	    new() { AutoSize = true, MaximumSize = new Size(1100, 0), ForeColor = StudioDesign.Muted };
 	private readonly Panel properties = new() { Dock = DockStyle.Fill, AutoScroll = true };
 	private readonly PictureBox paper =
 	    new() { Width = 460, Height = 300, BackColor = Color.White, SizeMode = PictureBoxSizeMode.StretchImage };
@@ -126,7 +126,7 @@ internal sealed class TemplateEditor : Form
 		      new Label {
 			      Text =
 			          "{{text}} {{sender}} {{id}} {{time}}\n{{ip}} {{ua}} {{device}}\n正文区块同时接收图片与说明文字。",
-			      AutoSize = true, ForeColor = Color.DimGray
+			      AutoSize = true, ForeColor = StudioDesign.Muted
 		      });
 		Field(fields, "字体", font);
 		Field(fields, "字号（8–96）", size);
@@ -137,10 +137,10 @@ internal sealed class TemplateEditor : Form
 		Field(fields, "",
 		      new Label { Text = "Mac 字体映射：\nPingFang SC → 微软雅黑\nMenlo → Consolas\nHelvetica → Arial\n模板 " +
 		                         "JSON 保留原字体名。",
-		                  AutoSize = true, ForeColor = Color.DimGray });
+		                  AutoSize = true, ForeColor = StudioDesign.Muted });
 		properties.Controls.Add(fields);
 		columns.Controls.Add(properties);
-		var preview = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Color.FromArgb(226, 229, 233),
+		var preview = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = StudioDesign.Container,
 		                          Padding = new Padding(16) };
 		paper.Location = new Point(16, 16);
 		preview.Controls.Add(paper);

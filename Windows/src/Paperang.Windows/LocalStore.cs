@@ -35,6 +35,8 @@ internal sealed class LocalStore : IJournal
 	public void SaveDraft(AppSettings value) => Write("settings-draft.dat", value);
 	public UiPreferences LoadUi() => Read<UiPreferences>("ui.dat") ?? new();
 	public void SaveUi(UiPreferences value) => Write("ui.dat", value);
+	internal int LoadAppearance() => Read<int?>("winclient-appearance.dat") ?? 0;
+	internal void SaveAppearance(int value) => Write("winclient-appearance.dat", value);
 	internal T? LoadWorkspaceLibrary<T>() => Read<T>("workspace-library.dat");
 	internal void SaveWorkspaceLibrary<T>(T value) => Write("workspace-library.dat", value);
 	public PendingResult? Load() => Read<PendingResult>("pending.dat");

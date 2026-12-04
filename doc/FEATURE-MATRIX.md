@@ -8,11 +8,11 @@ The [v0.3.3 product release](RELEASE-v0.3.3.md) contains MacClient, WinClient, A
 
 | Distribution | Current version | Guide |
 |---|---|---|
-| MacClient | `0.3.3-macclient-opt2` | [macOS guide](USER-GUIDE.md) |
-| WinClient (in development) | `0.3.3-winclient-dev5` | [Windows workspace and validation](WINCLIENT.md) |
-| AndroidClient | `0.3.3-androidclient-opt2` | [Android guide](../Android/README.md) |
-| Web | `0.3.3-web` | [Browser workspace and deployment](WEB.md) |
-| LinuxRelayServer | `0.3.2-linuxrelayserver-opt1` | [Server deployment](../Server/README.md) |
+| MacClient | `0.3.4-macclient` | [macOS guide](USER-GUIDE.md) |
+| WinClient (in development) | `0.3.4-winclient-dev1` | [Windows workspace and validation](WINCLIENT.md) |
+| AndroidClient | `0.3.4-androidclient` | [Android guide](../Android/README.md) |
+| Web | `0.3.4-web` | [Browser workspace and deployment](WEB.md) |
+| LinuxRelayServer | `0.3.3-linuxrelayserver` | [Server deployment](../Server/README.md) |
 
 ## Implemented features
 

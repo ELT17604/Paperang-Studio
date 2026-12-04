@@ -444,7 +444,7 @@ extension Content
 						Button("停止API", role: .destructive, action: lab.stopAPI)
 					} else
 					{
-						Button("启动本地API", action: lab.startAPI).buttonStyle(.borderedProminent)
+						Button("启动本地API", action: lab.startAPI).buttonStyle(StudioPrimaryButton())
 					}
 					Text(lab.apiRunning ? "http://127.0.0.1:\(String(lab.apiPort))" : "API未监听")
 				}

@@ -1,16 +1,45 @@
+/* EFDS 1.0.2 · Graphite */
 :root
 {
-	color-scheme: light;
-	--bg: #f6f5f0;
-	--paper: #fffefa;
-	--ink: #252f2b;
-	--muted: #626b63;
-	--line: #e4e7df;
-	--green: #46715b;
-	--green-soft: #e9efe7;
-	--warning: #94612e;
-	--danger: #a4473e;
+	color-scheme: light dark;
+	--bg: #F7F7F8;
+	--surface: #FFFFFF;
+	--ink: #242426;
+	--muted: #606068;
+	--line: #DADADD;
+	--outline: #777780;
+	--primary: #48699D;
+	--on-primary: #FFFFFF;
+	--primary-container: #E3EAF5;
+	--on-primary-container: #304D78;
+	--container: #EDEDEF;
+	--success: #276749;
+	--warning: #885516;
+	--danger: #822D38;
+	--error-surface: #F9E4E7;
 }
+@media (prefers-color-scheme: dark)
+{
+	:root
+	{
+		--bg: #1C1C1E;
+		--surface: #2C2C2E;
+		--ink: #F1F1F3;
+		--muted: #B0B0B5;
+		--line: #444449;
+		--outline: #85858D;
+		--primary: #A2B9DC;
+		--on-primary: #202C40;
+		--primary-container: #34445D;
+		--on-primary-container: #D5E3F8;
+		--container: #363638;
+		--success: #98D4B0;
+		--warning: #E4BE7B;
+		--danger: #FCD1D6;
+		--error-surface: #4B2D34;
+	}
+}
+
 *
 {
 	box-sizing: border-box;
@@ -32,27 +61,27 @@ body
 .shell
 {
 	width: min(100% - 48px, 620px);
-	margin: 72px auto 32px;
+	margin: 48px auto 32px;
 }
 .header
 {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin-bottom: 27px;
+	margin-bottom: 24px;
 	gap: 20px;
 }
 h1
 {
 	margin: 0;
 	font-size: 32px;
-	font-weight: 650;
-	line-height: 1;
-	letter-spacing: -1.8px;
+	font-family: Georgia, "Songti SC", "Yu Mincho", serif;
+	font-weight: 500;
+	line-height: 1.2;
 }
 .brand-dot
 {
-	color: var(--green);
+	color: var(--primary);
 }
 .connection
 {
@@ -69,26 +98,23 @@ h1
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
-	background: #a9afa8;
+	background: var(--outline);
 }
 #dot.online
 {
-	background: var(--green);
-	box-shadow: 0 0 0 4px var(--green-soft);
+	background: var(--success);
+	box-shadow: 0 0 0 4px var(--primary-container);
 }
 .paper
 {
-	background: var(--paper);
+	background: var(--surface);
 	border: 1px solid var(--line);
-	border-radius: 18px;
-	box-shadow:
-		0 3px 5px #29382a02,
-		0 18px 54px #29382a05;
+	border-radius: 16px;
 	overflow: hidden;
 }
 form
 {
-	padding: 27px 28px 21px;
+	padding: 24px;
 }
 .paper-heading
 {
@@ -106,7 +132,7 @@ form
 {
 	font-size: 20px;
 	line-height: 1;
-	color: #a4b09f;
+	color: var(--muted);
 }
 textarea
 {
@@ -129,7 +155,7 @@ textarea
 }
 textarea::placeholder
 {
-	color: #737b70;
+	color: var(--muted);
 }
 textarea:focus
 {
@@ -137,7 +163,7 @@ textarea:focus
 }
 textarea:focus-visible
 {
-	outline: 2px solid #b4c7b2;
+	outline: 2px solid var(--primary);
 	outline-offset: 9px;
 	border-radius: 2px;
 }
@@ -198,14 +224,14 @@ input
 	border-radius: 8px;
 	padding: 10px 11px;
 	color: var(--ink);
-	background: #fff;
+	background: var(--surface);
 	font: inherit;
 	font-size: 13px;
 	line-height: 1.4;
 }
 input:focus-visible
 {
-	outline: 2px solid #b4c7b2;
+	outline: 2px solid var(--primary);
 	outline-offset: 2px;
 }
 #key-help
@@ -220,13 +246,13 @@ button
 	align-items: center;
 	justify-content: space-between;
 	gap: 27px;
-	min-height: 43px;
+	min-height: 44px;
 	flex: none;
 	padding: 11px 17px;
 	border: 1px solid transparent;
 	border-radius: 9px;
-	background: var(--ink);
-	color: white;
+	background: var(--primary);
+	color: var(--on-primary);
 	font:
 		500 13px/1.5 ui-sans-serif,
 		system-ui,
@@ -238,7 +264,8 @@ button
 }
 button:hover:enabled
 {
-	background: var(--green);
+	background: var(--primary-container);
+	color: var(--on-primary-container);
 }
 button:active:enabled
 {
@@ -253,7 +280,7 @@ button:focus-visible,
 summary:focus-visible,
 a:focus-visible
 {
-	outline: 2px solid var(--green);
+	outline: 2px solid var(--primary);
 	outline-offset: 4px;
 }
 #privacy
@@ -299,23 +326,23 @@ progress
 	border: 0;
 	border-radius: 10px;
 	overflow: hidden;
-	background: #e3e7de;
-	color: var(--green);
+	background: var(--container);
+	color: var(--primary);
 }
 progress::-webkit-progress-bar
 {
-	background: #e3e7de;
+	background: var(--container);
 	border-radius: 10px;
 }
 progress::-webkit-progress-value
 {
-	background: var(--green);
+	background: var(--primary);
 	border-radius: 10px;
-	transition: width 0.5s ease;
+	transition: width 200ms cubic-bezier(.2, 0, 0, 1);
 }
 progress::-moz-progress-bar
 {
-	background: var(--green);
+	background: var(--primary);
 	border-radius: 10px;
 }
 .delivery[data-tone='warning'] progress
@@ -342,9 +369,9 @@ progress::-moz-progress-bar
 	font-size: 12px;
 	color: var(--danger);
 	padding: 12px 15px;
-	border: 1px solid #ebd9d2;
+	border: 1px solid var(--line);
 	border-radius: 9px;
-	background: #fff9f5;
+	background: var(--error-surface);
 	margin: 16px 0 0;
 }
 footer
@@ -460,7 +487,7 @@ a:hover
 }
 .lookup button:hover:enabled
 {
-	background: var(--green-soft);
+	background: var(--primary-container);
 }
 .progress-heading
 {
@@ -544,14 +571,14 @@ select
 	font: inherit;
 	border: 1px solid var(--line);
 	border-radius: 6px;
-	background: white;
+	background: var(--surface);
 	padding: 6px;
 	color: var(--ink);
 }
 .draw-tools button
 {
 	padding: 5px 9px;
-	min-height: 32px;
+	min-height: 44px;
 	font-size: 11px;
 	gap: 0;
 }
@@ -606,7 +633,7 @@ select
 	min-height: 34px;
 	padding: 7px 12px;
 	gap: 8px;
-	background: var(--green-soft);
+	background: var(--primary-container);
 	color: var(--ink);
 	border-color: var(--line);
 }
@@ -661,7 +688,7 @@ h2
 	font:
 		11px ui-monospace,
 		monospace;
-	background: var(--paper);
+	background: var(--surface);
 	border-color: var(--line);
 	color: var(--ink);
 	min-height: 30px;
@@ -733,18 +760,18 @@ h2
 	inset: 12px auto auto 12px;
 	z-index: 2;
 	padding: 12px 16px;
-	background: var(--green);
-	color: white;
+	background: var(--primary);
+	color: var(--on-primary);
 	border-radius: 8px;
-	transform: translateY(-200%);
+	clip-path: inset(50%);
 }
 .skip-link:focus
 {
-	transform: none;
+	clip-path: none;
 }
 select:focus-visible
 {
-	outline: 2px solid var(--green);
+	outline: 2px solid var(--primary);
 	outline-offset: 3px;
 }
 @media (max-width: 480px)
