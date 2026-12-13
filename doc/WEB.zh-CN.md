@@ -1,6 +1,8 @@
 # 网页工作台 · v0.3.4-web
 
-[English](WEB.md) · [功能矩阵](FEATURE-MATRIX.zh-CN.md) · [静态项目目录](../Web/)
+[打开蓝牙工作台](https://p2print.patronum.uk/) · [English](WEB.md) · [功能矩阵](FEATURE-MATRIX.zh-CN.md) · [静态项目目录](../Web/)
+
+在偏好设置中切换语言时，编辑内容会保留。主题和外观切换无需重新加载编辑器。蓝牙错误提示跟随界面语言。
 
 ## 第一次打印
 

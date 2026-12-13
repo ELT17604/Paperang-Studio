@@ -4,6 +4,7 @@
 
 ## 当前源码 · EFDS 1.0.2-fix1
 
+- Relay 投稿与查询页增加四种语言。WebPrint 蓝牙错误跟随界面语言，切换外观不再重建编辑器。
 - Web、MacClient、AndroidClient、Windows 与 Relay 界面统一采用 EFDS 1.0.2-fix1 中性石墨色板。
 - 增加 MacClient 与 AndroidClient 的原生外观设置，调整打印工作台、预览与关于页面。
 - Relay 因内置投稿网页更新从 `0.3.2-linuxrelayserver-opt1` 升至 `0.3.3-linuxrelayserver`。本次更新的独立客户端使用 0.3.4 补丁号。详见[当前源码与下载](CURRENT.zh-CN.md)。

@@ -14,9 +14,9 @@ The current source includes the EFDS 1.0.2-fix1 interface update. The latest pac
 
 ## Two browser interfaces
 
-[WebPrint](WEB.md) composes and previews output locally and sends it directly to a P2 using Web Bluetooth. [LinuxRelayServer](../Server/README.md) runs as a headless HTTP service and serves a note/drawing submission and tracking page at its root. MacClient or WinClient claims Relay jobs and sends them to the printer. Relay administration is available from a local terminal.
+[WebPrint Bluetooth workspace](https://p2print.patronum.uk/) composes and previews output locally and sends it directly to a P2 using Web Bluetooth. [LinuxRelayServer](../Server/README.md) runs as a headless HTTP service and serves a note/drawing submission and tracking page at its root. MacClient or WinClient claims Relay jobs and sends them to the printer. Relay administration is available from a local terminal.
 
-The Relay patch covers changes to its bundled page. Relay HTTP API v2, Local HTTP API v2 and raster1 schema 1 remain independent of distribution versions.
+Select a language in the Relay footer or WebPrint preferences. Both support browser defaults, English, Simplified Chinese, Japanese and Swedish. Relay HTTP API v2, Local HTTP API v2 and raster1 schema 1 remain independent of distribution versions.
 
 ## Validation of the interface update
 

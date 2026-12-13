@@ -8,7 +8,7 @@
 
 表中「—」表示该发行版未提供对应功能。
 
-| 功能 | MacClient | WinClient | AndroidClient | LinuxRelayServer | Web |
+| 功能 | MacClient | WinClient | AndroidClient | LinuxRelayServer | WebPrint |
 |---|---|---|---|---| --- |
 | P2 直连 | BLE | USB 优先/BLE 回退或仅 BLE | BLE | — | Web Bluetooth GATT |
 | 本地工作台 | 图文、富文本图层、二维码 | 图文、可编辑图层、二维码、实时扫描 | 图文、富文本图层、二维码、触屏绘图 | — | 图文、图层、手绘 |

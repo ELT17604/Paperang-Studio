@@ -78,7 +78,7 @@ function message(value = '', kind = 'error') {
     return;
   }
   const el = $(target);
-  el.textContent = t(value);
+  el.textContent = value;
   el.dataset.kind = kind;
   el.hidden = false;
 }
@@ -234,7 +234,7 @@ function drawDialog() {
     heading.textContent = t('About Paperang Studio', '关于 Paperang Studio');
     const identity = document.createElement('p');
     identity.textContent = document.querySelector('footer > span').textContent;
-    const repository = document.querySelector('footer a').cloneNode(true);
+    const repository = document.querySelector('footer [data-repository]').cloneNode(true);
     about.append(heading, identity, repository);
     $('dialog-body').append(about);
     return;
@@ -276,7 +276,10 @@ function openDialog(page) {
   $('dialog').showModal();
 }
 function refresh() {
+  const changed = document.documentElement.lang !== language();
   applyPreferences();
+  if (!changed) return;
+  message();
   editor?.refreshLanguage();
   update();
 }

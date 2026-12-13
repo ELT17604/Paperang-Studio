@@ -1,6 +1,8 @@
 # Web workspace · v0.3.4-web
 
-[简体中文](WEB.zh-CN.md) · [Feature matrix](FEATURE-MATRIX.md) · [Static application](../Web/)
+[Open Bluetooth workspace](https://p2print.patronum.uk/) · [简体中文](WEB.zh-CN.md) · [Feature matrix](FEATURE-MATRIX.md) · [Static application](../Web/)
+
+Switch languages in Preferences without losing your draft. Bluetooth errors follow the selected language. Changing the theme or appearance leaves the editor in place.
 
 ## First print
 

@@ -1,3 +1,5 @@
+import { resolveLocale, translate } from './i18n.js';
+
 const SERVICE = 0xff00;
 const RX = 0xff01;
 const TX = 0xff02;
@@ -8,22 +10,19 @@ const IO_TIMEOUT = 6000;
 const FINISH_WAIT = 2000;
 
 const messages = {
-  unavailable: [
-    'Open in a browser with Web Bluetooth over HTTPS or localhost.',
-    '请通过 HTTPS 或 localhost 在支持网页蓝牙的浏览器中打开。',
-  ],
-  offline: ['Printer disconnected.', '打印机已断开。'],
-  busy: ['Printer is busy.', '打印机正忙。'],
-  timeout: ['Printer timed out.', '打印机响应超时。'],
-  model: ['Select a Paperang P2.', '请选择 Paperang P2。'],
-  writer: ['P2 write characteristic unavailable.', '设备缺少 P2 写入特征。'],
-  rejected: ['Printer rejected the command.', '打印机拒绝了指令。'],
-  paper: ['Load a roll of paper.', '请装入纸卷。'],
-  lid: ['Close the printer cover.', '请合上纸仓盖。'],
-  media: ['Invalid paper status.', '纸仓状态响应无效。'],
-  density: ['Print density readback failed.', '打印浓度回读失败。'],
-  options: ['Check print settings.', '请检查打印参数。'],
-  raster: ['Invalid print bitmap.', '打印点阵格式无效。'],
+  unavailable: 'Open in a browser with Web Bluetooth over HTTPS or localhost.',
+  offline: 'Printer disconnected.',
+  busy: 'Printer is busy.',
+  timeout: 'Printer timed out.',
+  model: 'Select a Paperang P2.',
+  writer: 'P2 write characteristic unavailable.',
+  rejected: 'Printer rejected the command.',
+  paper: 'Load a roll of paper.',
+  lid: 'Close the printer cover.',
+  media: 'Invalid paper status.',
+  density: 'Print density readback failed.',
+  options: 'Check print settings.',
+  raster: 'Invalid print bitmap.',
 };
 
 function crc32(bytes, seed) {
@@ -256,7 +255,7 @@ export class Printer {
 
   error(key) {
     const lang = typeof this.language === 'function' ? this.language() : this.language;
-    return new Error(messages[key][/^zh/i.test(lang) ? 1 : 0]);
+    return new Error(translate(resolveLocale(lang), messages[key]));
   }
 
   get connected() {

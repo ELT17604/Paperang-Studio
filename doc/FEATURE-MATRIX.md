@@ -8,7 +8,7 @@ The distributions share the `0.3.x` compatibility baseline. See [current source 
 
 A dash indicates that the distribution does not provide the feature.
 
-| Feature | MacClient | WinClient | AndroidClient | LinuxRelayServer | Web |
+| Feature | MacClient | WinClient | AndroidClient | LinuxRelayServer | WebPrint |
 |---|---|---|---|---| --- |
 | Direct P2 transport | BLE | USB first, BLE fallback or BLE-only | BLE | — | Web Bluetooth GATT |
 | Local workspace | Text/image, styled layers, QR | Text/image, editable layers, QR, live scan | Text/image, styled layers, QR, touch drawing | — | Text, images, layers, drawing |

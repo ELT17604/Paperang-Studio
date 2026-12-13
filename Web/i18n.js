@@ -777,7 +777,7 @@ const messages = {
   }
 };
 export function resolveLocale(preference, system = []) {
-  const candidates = preference && preference !== 'auto' ? [preference] : system;
+  const candidates = preference && preference !== 'auto' ? [preference, ...system] : system;
   for (const candidate of candidates) {
     const lang = String(candidate || '').toLowerCase().split('-')[0];
     if (lang === 'zh') return 'zh-CN';

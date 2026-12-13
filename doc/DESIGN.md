@@ -47,6 +47,6 @@ Use the [square artwork](../assets/logo.svg) in navigation and the [horizontal s
 | AndroidClient | Text, images, layouts, drawing, printer, history, assets and settings on an emulator | TalkBack and physical device |
 | WinClient | Navigation, theme resources and source for workspace, printer, archive, templates, engineering, access management, Relay, local API and terminal | Windows XAML build and desktop interaction |
 | WebPrint | Editors, preview, import recovery, preferences and simulated Bluetooth | Physical P2 |
-| Relay | Text, drawing, identity, recent IDs, tracking and delivery errors | Four-language coverage and real receiver |
+| Relay | Text, drawing, identity, recent IDs, tracking and delivery errors | Real receiver and physical output |
 
-The Relay page uses English. Parts of the native clients remain Chinese. This review does not establish full EFDS compliance. See [maintenance status](PAUSED-BRANCHES.md) for archived components.
+The Relay page follows browser preferences and offers four languages in its footer. Parts of the native clients remain Chinese. This review does not establish full EFDS compliance. See [maintenance status](PAUSED-BRANCHES.md) for archived components.

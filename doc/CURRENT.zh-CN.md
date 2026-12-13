@@ -14,9 +14,9 @@
 
 ## 两种浏览器界面
 
-[WebPrint](WEB.zh-CN.md) 在浏览器内排版、预览，通过 Web Bluetooth 直连 P2。[LinuxRelayServer](../Server/README.md) 以无桌面 HTTP 服务运行，在根路径提供投稿、手绘和查询状态的网页。MacClient 或 WinClient 领取任务并发送给打印机。服务可从本机终端管理。
+[WebPrint 蓝牙直连](https://p2print.patronum.uk/) 在浏览器内排版、预览，通过 Web Bluetooth 直连 P2。[LinuxRelayServer](../Server/README.md) 以无桌面 HTTP 服务运行，在根路径提供投稿、手绘和查询状态的网页。MacClient 或 WinClient 领取任务并发送给打印机。服务可从本机终端管理。
 
-这次 Relay 补丁覆盖随服务部署的网页改动。Relay HTTP API v2、本机 HTTP API v2 和 raster1 schema 1 各自独立版本化。
+Relay 投稿页在页脚切换语言，WebPrint 在偏好设置中切换。两者均支持跟随浏览器、简体中文、英语、日语和瑞典语。Relay HTTP API v2、本机 HTTP API v2 和 raster1 schema 1 各自独立版本化。
 
 ## 本次界面更新的验证范围
 

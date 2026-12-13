@@ -176,3 +176,9 @@ test('credit starvation pauses until disconnect, without replay', async () => {
   assert.equal(printer.connected, false);
   assert.ok(!device.commands.some((p) => p.cmd === 0));
 });
+
+test('printer errors follow the selected interface language', () => {
+  for (const [locale, expected] of [['zh-CN', '打印机已断开。'], ['ja-JP', 'プリンターとの接続が切れました。'], ['sv-SE', 'Skrivaren kopplades från.'], ['en', 'Printer disconnected.']]) {
+    assert.equal(new Printer(undefined, locale).error('offline').message, expected);
+  }
+});

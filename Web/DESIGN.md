@@ -13,5 +13,7 @@ including the settings saved by earlier WebPrint versions.
 - Graphite roles live in `style.css`. `aero.css` maps the existing alternate
   palette preference to Cool Slate.
 
+The editor stays mounted during appearance changes. Browser locale selection and Bluetooth errors share the catalog in `i18n.js`.
+
 Local browser verification covers the offline workspace. The BLE suite uses a
 simulated P2; a physical printer is needed to verify paper output.

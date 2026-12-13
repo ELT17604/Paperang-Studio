@@ -2,6 +2,7 @@
 
 ## Current source · EFDS 1.0.2-fix1
 
+- Add four-language Relay submissions and tracking, localize WebPrint printer errors and preserve the editor when switching appearance.
 - Adopt the EFDS 1.0.2-fix1 Graphite palette across the Web, MacClient, AndroidClient, Windows and Relay interfaces.
 - Add native MacClient and AndroidClient appearance settings and reorganize workspace, preview and About surfaces.
 - The Relay runtime increments from `0.3.2-linuxrelayserver-opt1` to `0.3.3-linuxrelayserver` for changes to its bundled submission page. The standalone clients in this update use the 0.3.4 patch. See [source and packaged versions](doc/CURRENT.md).

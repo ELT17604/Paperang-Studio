@@ -17,7 +17,7 @@ Paperang Studio is a cross-platform printing toolkit for the **Paperang P2**. Co
 | MacClient | macOS 14+ · Paperang P2 Bluetooth printing and Relay reception | [Install and use](doc/USER-GUIDE.md) |
 | AndroidClient | Android 13+ · Bluetooth printing, touch layout and drawing | [Install and use](Android/README.md) |
 | WinClient | Windows 10 2004+ / 11 · USB-first printing, Bluetooth fallback and Relay reception | [Install and use](doc/WINDOWS.md) |
-| WebPrint | Web Bluetooth browser · Local editing, preview and direct Bluetooth printing | [Run and use](doc/WEB.md) |
+| [WebPrint](https://p2print.patronum.uk/) | Web Bluetooth browser · Local editing, preview and direct Bluetooth printing | [Run and use](doc/WEB.md) |
 | LinuxRelayServer | Ubuntu · Self-hosted browser submissions, print queue and access management | [Deploy and configure](Server/README.md) |
 
 Connect to the P2, check the monochrome preview, then set density and paper feed before printing. See [current source and downloads](doc/CURRENT.md) for packaged builds and compatibility.

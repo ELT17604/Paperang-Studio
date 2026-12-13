@@ -17,7 +17,7 @@ Paperang Studio 是面向 **Paperang P2 喵喵机**的跨平台打印工具。ma
 | MacClient | macOS 14+ · Paperang P2 蓝牙打印与 Relay 接收 | [安装与使用](USER-GUIDE.zh-CN.md) |
 | AndroidClient | Android 13+ · 蓝牙打印、触屏排版与手绘 | [安装与使用](../Android/README.md) |
 | WinClient | Windows 10 2004+ / 11 · USB 优先、蓝牙回退与 Relay 接收 | [安装与使用](WINDOWS.zh-CN.md) |
-| WebPrint | 支持 Web Bluetooth 的浏览器 · 本地排版、预览与蓝牙直连 | [运行与使用](WEB.zh-CN.md) |
+| [WebPrint](https://p2print.patronum.uk/) | 支持 Web Bluetooth 的浏览器 · 本地排版、预览与蓝牙直连 | [运行与使用](WEB.zh-CN.md) |
 | LinuxRelayServer | Ubuntu · 自托管网页投稿、打印队列与权限管理 | [部署与配置](../Server/README.md) |
 
 连接 P2 后，先检查黑白预览，再设置浓度与走纸并打印。发布包、源码版本和兼容性见[当前源码与下载](CURRENT.zh-CN.md)。
