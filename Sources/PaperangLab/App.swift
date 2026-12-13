@@ -97,7 +97,12 @@ struct Content: View
 		{
 			VStack(alignment: .leading, spacing: 16)
 			{
-				Label("Paperang Studio", systemImage: "printer").font(.title3.weight(.semibold))
+				Label {
+					Text("Paperang Studio").font(.title3.weight(.semibold))
+				} icon: {
+					Image(nsImage: NSApplication.shared.applicationIconImage)
+						.resizable().scaledToFit().frame(width: 24, height: 24)
+				}
 				List(selection: $lab.page)
 				{
 					Label(language.label("Print workspace"), systemImage: "doc.richtext").tag("打印工作台")
@@ -111,6 +116,7 @@ struct Content: View
 						Label(language.label("Engineering"), systemImage: "wrench.and.screwdriver").tag("工程界面")
 					}
 				}
+				.listStyle(.inset)
 				.scrollContentBackground(.hidden)
 				SettingsLink { Label(language.label("Preferences"), systemImage: "gearshape") }
 				Toggle("显示工程界面", isOn: $lab.engineer).onChange(of: lab.engineer)

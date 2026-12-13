@@ -59,6 +59,7 @@ internal sealed partial class WorkspaceWindow
 		preferencesPage.Children.Add(Paragraph("版本 " + Program.Version + "\n© 2026 ELT Group"));
 		preferencesPage.Children.Add(new HyperlinkButton { Content = "GitHub 发布与更新", NavigateUri = new Uri("https://github.com/ELT17604/Paperang-Studio/releases") });
 		preferencesPage.Children.Add(new HyperlinkButton { Content = "项目源码与使用说明", NavigateUri = new Uri("https://github.com/ELT17604/Paperang-Studio") });
+		preferencesPage.Children.Add(new HyperlinkButton { Content = "ELT Forma Design System", NavigateUri = new Uri("https://github.com/ELT17604/EFDS") });
 	}
 	internal Task StopTerminalSessionAsync() => terminal?.StopAsync() ?? Task.CompletedTask;
 }
