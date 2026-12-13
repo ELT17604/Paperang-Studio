@@ -27,6 +27,11 @@ extension Lab
 			alert.icon = icon
 		}
 		alert.addButton(withTitle: "OK")
-		alert.runModal()
+		alert.addButton(withTitle: "ELT Forma Design System")
+		if alert.runModal() == .alertSecondButtonReturn,
+		   let url = URL(string: "https://github.com/ELT17604/EFDS")
+		{
+			NSWorkspace.shared.open(url)
+		}
 	}
 }

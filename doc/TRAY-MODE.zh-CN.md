@@ -2,8 +2,6 @@
 
 > **平台范围。** 下文为 [MacClient](USER-GUIDE.zh-CN.md) 菜单栏行为。[WinClient](WINDOWS.zh-CN.md) 关闭工作台后可继续在托盘接收 Relay，窗口所属的 Shell 和本机 API 随窗口关闭。Windows 托盘操作见当前指南。
 
-> v0.3.0：本文原有截图/观测和旧版行为保留为历史；当前中转鉴权、历史权限、依赖、版本及验证状态以 [AUTH v2](AUTH-v2.zh-CN.md)、[升级记录](UPGRADE-v0.3.0.zh-CN.md) 与[矩阵](FEATURE-MATRIX.md)为准。本机 API v2 和 BLE/模板记录仍独立有效。
-
 [English](TRAY-MODE.md) · [用户手册](USER-GUIDE.zh-CN.md)
 
 点击侧栏底部或“文件”菜单的“进入托盘模式”：隐藏主窗口与 Dock 图标，在 macOS 顶部菜单栏保留打印机图标。点图标可查看蓝牙、本地 API 真实监听状态、中转在线/重试/错误、打印进度，并可暂停/恢复网络打印、复制 API 令牌、恢复主界面或退出。
@@ -26,12 +24,8 @@ Bearer 鉴权、Origin 白名单和仅 127.0.0.1 监听继续生效。单独送�
 
 恢复主界面即退出托盘，移除菜单栏图标，恢复进入前的中转自动打印偏好；只有托盘临时启动的本地 API 才会停止，原本已启动的监听会保留。工作台耗纸开关不变，不自动重启 shell，也不跨 App 启动保存托盘授权。
 
-## v0.2.3 同步范围
-
-App 包版本、关于、侧栏、托盘菜单、仓库 VERSION、服务端版本和状态、网页标题/页脚/meta、SDK 包、OpenAPI 及当前文档同步为 0.2.3。历史变更和第三方依赖版本保留。App 和服务端需要重启，静态网页文件应同批部署。公共状态返回 version:"0.2.3"；新鲜设备遥测中的 relayAutomaticPrinting（旧客户端回退 automaticNetworkConsent）决定 status.automaticPrinting，网页据此提示自动打印模式。
+## 恢复窗口
 
 托盘期间重新打开/激活 App 不会结束后台会话；请通过菜单栏的“恢复主界面”明确退出并恢复权限。
-
-relayAutomaticPrinting 表示中转自动处理器是否真正开启；网页优先使用它，避免在打印出错暂停处理后，仅凭网络授权仍开启就误报自动处理。托盘也单独展示中转自动处理开关状态。
 
 Python/JavaScript SDK 的打印方法默认省略单次授权字段，以便托盘自动授权；显式 false 仍拒绝，普通模式仍需显式 true。

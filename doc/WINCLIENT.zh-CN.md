@@ -2,7 +2,7 @@
 
 [English](WINCLIENT.md) · [用户指南](WINDOWS.zh-CN.md) · [构建入口](../Windows/README.md)
 
-当前版本为 `0.3.3-winclient-dev5`，兼容基线 `0.3.x`。Windows 使用 WinUI 3、Windows App SDK 2.7.0 与 .NET 10。WinLite 暂停功能研发，当前应用不依赖其可执行项目。
+当前源码为 `0.3.4-winclient-dev1`，已发布的 x64 包为 `0.3.3-winclient-dev5`。详见[当前源码与下载](CURRENT.zh-CN.md)。兼容基线 `0.3.x`。Windows 使用 WinUI 3、Windows App SDK 2.7.0 与 .NET 10。WinLite 暂停功能研发，当前应用不依赖其可执行项目。
 
 ## 目录与构建
 
@@ -14,6 +14,8 @@
 运行 `./Windows/scripts/build-client.ps1`。脚本先生成外部验收包并执行桌面检查，再生成生产包，检查 PRI/XBF、旧应用残留与测试代码残留，最后对生产包执行离线启动检查。`build-client-installer.ps1` 还会生成按用户安装包与 SHA-256。运行中的便携目录不可覆盖，应退出客户端或设置独立的 `PAPERANG_WIN_WORK_DIR`。
 
 ## 已验证范围
+
+下表记录 `0.3.3-winclient-dev5` 的 Windows 基线。EFDS 更新增加浅色、深色和系统外观设置，更新了 WinUI 主题资源。本次尚未在 Windows 上完成 XAML 编译和桌面验收。
 
 | 项目 | 检查 |
 |---|---|

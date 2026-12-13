@@ -774,8 +774,17 @@ select:focus-visible
 	outline: 2px solid var(--primary);
 	outline-offset: 3px;
 }
-@media (max-width: 480px)
+@media (max-width: 480px), (pointer: coarse)
 {
+	footer a, #key-label { display: inline-flex; align-items: center; }
+	.identity-actions button,
+	#history-list button,
+	#lookup-id,
+	#track,
+	#key,
+	#pen-size,
+	footer a,
+	#key-label,
 	.compose-tools select,
 	.draw-tools select,
 	.draw-tools button,

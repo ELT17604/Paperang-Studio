@@ -20,7 +20,7 @@
       "runtimeVersion": "0.3.4-macclient",
       "versionSource": "VERSION",
       "compatibleBaseline": "0.3.x",
-      "documentation": "doc/RELEASE-v0.3.3-macclient.md",
+      "documentation": "doc/USER-GUIDE.md",
       "publicationStatus": "Development source; latest packaged release is recorded separately",
       "buildNumber": 3401
     },
@@ -41,8 +41,8 @@
       "runtimeVersion": "0.3.4-winlite",
       "versionSource": "Windows/VERSION",
       "compatibleBaseline": "0.3.x",
-      "publicationStatus": "Development source; latest packaged release is recorded separately",
-      "documentation": "doc/RELEASE-v0.3.3-winlite.md",
+      "publicationStatus": "Archived WinForms client. Maintenance paused. Use WinClient.",
+      "documentation": "doc/WINLITE-LEGACY.md",
       "assemblyVersion": "0.3.4.0"
     },
     "winclient": {
@@ -70,7 +70,7 @@
       "versionSource": "Android/VERSION",
       "compatibleBaseline": "0.3.x",
       "publicationStatus": "Development source; latest packaged release is recorded separately",
-      "documentation": "doc/RELEASE-v0.3.3-androidclient.md",
+      "documentation": "Android/README.md",
       "buildNumber": 13
     },
     "web": {

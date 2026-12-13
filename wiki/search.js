@@ -5,14 +5,6 @@ const normalize = value => value.toLocaleLowerCase(lang).normalize('NFKC');
 let request;
 let generation = 0;
 
-const navigation = document.querySelector('.nav-shell');
-const compact = matchMedia('(max-width: 839px)');
-function syncNavigation() {
-	navigation.open = !compact.matches;
-}
-syncNavigation();
-compact.addEventListener('change', syncNavigation);
-
 input.disabled = false;
 function closeSearch() {
 	generation++;
@@ -111,3 +103,88 @@ document.addEventListener('keydown', event => {
 		results.querySelector('a')?.focus();
 	}
 });
+
+const navigation = document.querySelector('.nav-shell');
+const compact = matchMedia('(max-width: 51.99rem)');
+const { read, save, browserLocale } = window.wikiPreferences;
+function syncNavigation() {
+	navigation.open = !compact.matches && read('navigation') !== 'closed';
+}
+syncNavigation();
+compact.addEventListener('change', syncNavigation);
+navigation.querySelector('summary').addEventListener('click', () => {
+	if (!compact.matches)
+		save('navigation', navigation.open ? 'closed' : 'open');
+});
+
+const preferences = document.querySelector('.preferences');
+const theme = document.querySelector('#theme');
+theme.value = document.documentElement.dataset.theme ?? 'system';
+theme.addEventListener('change', () => {
+	save('theme', theme.value);
+	if (theme.value === 'system')
+		delete document.documentElement.dataset.theme;
+	else
+		document.documentElement.dataset.theme = theme.value;
+});
+const locale = document.querySelector('#language');
+const language = read('language') ?? 'system';
+locale.value = language === 'system' && browserLocale() !== lang ? lang : language;
+locale.addEventListener('change', () => {
+	const preference = locale.value;
+	save('language', preference);
+	const target = preference === 'system' ? browserLocale() : preference;
+	if (target === lang)
+		return;
+	const topic = locale.dataset.topic;
+	const sameDocument = [lang, target].every(code => code !== 'zh-CN');
+	window.location.assign('/' + target + '/' + (topic ? topic + '/' : '') + location.search + (sameDocument ? location.hash : ''));
+});
+document.addEventListener('pointerdown', event => {
+	if (!preferences.contains(event.target))
+		preferences.open = false;
+});
+preferences.addEventListener('keydown', event => {
+	if (preferences.open && event.key === 'Escape') {
+		preferences.open = false;
+		preferences.querySelector('summary').focus();
+	}
+});
+
+const inlineDirectory = document.querySelector('.inline-toc');
+const progress = document.querySelector('.reading');
+if (progress && inlineDirectory) {
+	const article = document.querySelector('.prose');
+	const header = document.querySelector('.top');
+	const links = Array.from(inlineDirectory.querySelectorAll('a'));
+	const positions = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+	const directories = [links, Array.from(document.querySelectorAll('.toc a'))];
+	let scheduled = false;
+	let lastActive = -2;
+	function updateReading() {
+		scheduled = false;
+		const line = header.getBoundingClientRect().bottom + 32;
+		const bounds = article.getBoundingClientRect();
+		const distance = Math.max(bounds.height - window.innerHeight + line, 1);
+		progress.value = Math.max(0, Math.min(100, (line - bounds.top) * 100 / distance));
+		const active = positions.findLastIndex(heading => heading.getBoundingClientRect().top <= line + 1);
+		if (active !== lastActive) {
+			for (const list of directories) {
+				list[lastActive]?.removeAttribute('aria-current');
+				list[active]?.setAttribute('aria-current', 'location');
+			}
+			lastActive = active;
+		}
+	}
+	function scheduleReading() {
+		if (scheduled)
+			return;
+		scheduled = true;
+		requestAnimationFrame(updateReading);
+	}
+	window.addEventListener('scroll', scheduleReading, { passive: true });
+	const readingObserver = new ResizeObserver(scheduleReading);
+	readingObserver.observe(article);
+	readingObserver.observe(header);
+	scheduleReading();
+}

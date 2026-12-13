@@ -1,12 +1,16 @@
-# Paperang Studio LinuxRelayServer v0.3.2
+# LinuxRelayServer
 
 [API v2](../doc/API-v2-032.md) · [Authentication](../doc/AUTH-v2.md) · [Upgrade and rollback](../doc/UPGRADE-v0.3.2.md) · [Terminal console](ADMIN-CONSOLE.md) · [Tests](../tests/README.md)
 
-Python 3.10+, SQLite, argon2-cffi and cryptography. Relay API v2 is incompatible with v0.2.x; old relay /v1 routes return 410. The Mac local API v2 is separate. Receivers use scoped M keys; C administration is available in native clients. Public submissions require a registered browser identity; Explicit A keys cannot read print status; anonymous browser identities and B can read only their own states. Task content is available only in C history or a matching device-scoped active claim (M or proven public-key C).
+LinuxRelayServer is a headless Python service. Its HTTP listener serves both Relay API v2 and the packaged browser submission page at `/`. The page supports notes, drawing, and delivery tracking. The terminal administration console is a separate local command. [WebPrint](../doc/WEB.md) is the independent browser-to-printer workspace.
+
+The current source runtime is `0.3.3-linuxrelayserver`. The patch updates the bundled page in `Server/web/` and leaves the Relay v2 contract and SQLite schema unchanged. The archive attached to the [v0.3.3 product release](../doc/RELEASE-v0.3.3.md) still runs `0.3.2-linuxrelayserver-opt1`. See [current source and downloads](../doc/CURRENT.md).
+
+Requires Python 3.10+, SQLite, argon2-cffi and cryptography. Relay API v2 is incompatible with v0.2.x; old relay /v1 routes return 410. The Mac local API v2 is separate. Receivers use scoped M keys; C administration is available in native clients. Public submissions require a registered browser identity. Explicit A keys cannot read print status; anonymous browser identities and B can read only their own states. Task content is available only in C history or a matching device-scoped active claim (M or proven public-key C).
 
 ## Ubuntu installation
 
-Download the Relay source package from the [unified v0.3.3 release](../doc/RELEASE-v0.3.3.md). Its server runtime is `0.3.2-linuxrelayserver-opt1`. Extract the archive and run installation commands from its root.
+Run the installer from the chosen source tree or extracted release archive. On an existing managed deployment, follow the upgrade section below.
 
 Install python3, python3-venv and systemd prerequisites, then run `sudo bash Server/install.sh`. The installer creates `/opt/paperang-relay/venv`, installs requirements.txt and uses this interpreter in systemd. Source is installed in a dedicated directory; database/config are separate.
 
@@ -48,8 +52,8 @@ key-add prints a newly generated secret once; redirect to a private file rather 
 
 ## Upgrade an existing deployment
 
-Use `Server/deploy.py` with a pinned package as described in the upgrade guide. It verifies checksums, rehearses new and old code on a consistent SQLite copy, refuses active printing, takes a protected backup and switches the release. The configuration, database, users, keys, quotas and history remain intact. A rollback switches programs and keeps the current database, including post-upgrade writes.
+For the managed release layout, use `Server/deploy.py` with a pinned package as described in the [upgrade guide](../doc/UPGRADE-v0.3.2.md). It verifies checksums, rehearses new and old code on a consistent SQLite copy, refuses active printing, takes a protected backup and switches the release. A rollback switches programs and keeps the current database, including post-upgrade writes. For the standard `/opt/paperang-relay` installation, follow the installer procedure above.
 
-`sudo python3 /home/elt/paperang/manage.py` opens the [local terminal console](ADMIN-CONSOLE.md). It supports configuration, credential distribution/revocation, identities, quotas and history/export through a service-account worker. Pending public keys become usable only after the intended client proves possession; adding one never revokes another.
+On a managed host with the console installed, `sudo python3 /home/elt/paperang/manage.py` opens the [local terminal console](ADMIN-CONSOLE.md). It supports configuration, credential distribution and revocation, identities, quotas, history and export through a service-account worker. Pending public keys become usable after the intended client proves possession. Existing keys remain valid until separately revoked.
 
-The default job retention is seven days, pruned during normal API activity; active claims are retained. Audit retention is 90 days. Private exports and deployment backups are retained until explicitly removed by the operator.
+See [Relay data and retention](../doc/RELAY-DATA.md) for stored data, cleanup intervals and export handling.

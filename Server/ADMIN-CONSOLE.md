@@ -1,6 +1,6 @@
 # Local terminal administration
 
-`sudo python3 /home/elt/paperang/manage.py` opens the Python curses interface over an ordinary SSH terminal. No browser, X11, desktop, HTTP listener or extra administrator token is used. Arrow keys select, Enter confirms, Escape/Q returns; Page Up/Down scroll. Run SSH with a TTY (`ssh -t LA-VPS`).
+`sudo python3 /home/elt/paperang/manage.py` opens the Python curses interface on the managed deployment over an SSH terminal. The console has no separate HTTP listener. The Relay service serves the [submission page](README.md). Arrow keys select, Enter confirms, Escape/Q returns; Page Up/Down scroll. Run SSH with a TTY (`ssh -t your-relay-host`).
 
 The UI must start as root. It uses the installed venv, then delegates database operations through a private pipe to a worker under `paperang-relay`. This keeps SQLite/WAL ownership compatible with the live service. The local root actor is written to audit events, never inserted as a credential or user. The console creates no persistent daemon. Closing it stops the worker, not the relay.
 
@@ -12,7 +12,7 @@ The console does not print automatically, replay jobs or mark `sent` as physical
 
 ## Data-preserving upgrades
 
-Use [the v0.3.2 upgrade and rollback procedure](../doc/UPGRADE-v0.3.2.md). Upgrades preserve all users, credentials, configuration, history and templates. Never use a factory reset or owner cutover for a normal upgrade. The one-time opt1 reset implementation has been removed from the shipping tree; its history remains in Git.
+Use [the managed Relay upgrade and rollback procedure](../doc/UPGRADE-v0.3.2.md). Upgrades preserve all users, credentials, configuration, history and templates. Never use a factory reset or owner cutover for a normal upgrade.
 
 ## Service configuration
 

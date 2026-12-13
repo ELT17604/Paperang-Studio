@@ -479,6 +479,8 @@ import java.util.concurrent.Executors;
 			copyright.setTextColor(color(MUTED));
 			copyright.setPadding(0, dp(12), 0, 0);
 			details.addView(copyright);
+			details.addView(button("ELT Forma Design System", () -> startActivity(new Intent(Intent.ACTION_VIEW,
+			    android.net.Uri.parse("https://github.com/ELT17604/EFDS")))));
 			new StudioDialog(this)
 			    .setTitle(string("about_app"))
 			    .setView(details)

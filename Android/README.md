@@ -2,11 +2,11 @@
 
 **v0.3.4-androidclient** · Android 13 或以上 · Paperang P2 BLE。使用 MacClient 的 576 点工作台、raster1 schema 1 和传统 P2 打印协议。
 
-<img src="../assets/screenshots/androidclient-v0.3.3-workspace.png" width="240" alt="Android 打印工作台"> <img src="../assets/screenshots/androidclient-v0.3.3-drawing.png" width="240" alt="Android 全屏手绘"> <img src="../assets/screenshots/androidclient-v0.3.3-about.png" width="240" alt="Android 关于页">
+[当前源码与下载](../doc/CURRENT.zh-CN.md) · [历史截图](../assets/screenshots/README.md)
 
 ## 下载与安装
 
-从 [v0.3.3 统一发布](../doc/RELEASE-v0.3.3.md)下载 Android APK。以下为源码构建步骤。
+已发布 APK 的版本是 `0.3.3-androidclient-opt2`，可从 [v0.3.3 发行页](../doc/RELEASE-v0.3.3.md)下载。以下步骤构建当前源码。
 
 应用 ID 为 `com.elt.pprstudio.adc`。旧测试包 `studio.paperang.android` 与新版可同时安装，各自保有私有打印历史。
 
@@ -17,7 +17,7 @@
 adb install -r Android/build/PaperangStudio-Android-debug.apk
 ```
 
-调试密钥保存在 `Android/build/debug.keystore`，保留它可覆盖安装后续本地构建。版本变更见[发行说明](../doc/RELEASE-v0.3.3-androidclient.md)。
+调试密钥保存在 `Android/build/debug.keystore`，保留它可覆盖安装后续本地构建。已发布 APK 的变更见[历史发行说明](../doc/RELEASE-v0.3.3-androidclient.md)。
 
 ## 打印工作台
 
@@ -30,7 +30,7 @@ adb install -r Android/build/PaperangStudio-Android-debug.apk
 
 ### 工作台导航
 
-「文字」「图片」「排版」「位图」「手绘」可直接切换。工作台底部的「查看打印预览」跳到黑白预览，预览有效时可查看原始点阵或导出文件。底栏「历史」可浏览打印和送纸记录，包括参数、结果与时间。
+「文字」「图片」「排版」「位图」「手绘」可直接切换。工作台的「查看打印预览」跳到黑白预览，预览有效时可查看原始点阵或导出文件。窄屏使用底部导航，宽屏使用侧边导航，空间足够时编辑器和预览并排显示。「历史」可浏览打印和送纸记录，包括参数、结果与时间。
 
 ### 纸长尺标与触屏排版
 
@@ -45,22 +45,22 @@ adb install -r Android/build/PaperangStudio-Android-debug.apk
 
 ## 手绘与本地素材
 
-在工作台进入「手绘 → 全屏绘制」。可用单指或触控笔画线，切换笔宽，逐笔撤销或清空。顶部宽度尺与右侧长度尺采用独立的 Material 强调色底板，毫米刻度随纸面移动和缩放，双指同向拖动可平移，捏合可围绕两指中心缩放。点按「适合纸张」可恢复整张视图。点按「完成」回到工作台，继续绘制、打印预览、插入当前排版或导出 raster1 JSON。点按「存为素材」可命名并保留到本地素材库。
+在工作台进入「手绘 → 全屏绘制」。可用单指或触控笔画线，切换笔宽，逐笔撤销或清空。顶部和右侧的毫米刻度随纸面移动和缩放，双指同向拖动可平移，捏合可围绕两指中心缩放。点按「适合纸张」可恢复整张视图。点按「完成」回到工作台，继续绘制、打印预览、插入当前排版或导出 raster1 JSON。点按「存为素材」可命名并保留到本地素材库。
 
 在其他纸条的「排版 → 添加对象 → 本地手绘素材」选择「使用素材」，可将手绘作为透明背景图片图层插入，并调整坐标、尺寸与层级。底部「素材」汇总所有手动保存的素材，可查看、插入排版、导出和删除。
 
 ## 核对安装版本
 
-打开「打印机 → 关于与版本」，查看版本号、内部版本和源码构建号。构建脚本把同一个源码构建号写入 APK，并在 `Android/build/SHA256SUMS` 输出 APK 的 SHA-256。
+打开页头的「应用设置 → 关于与版本」，查看版本号、内部版本和源码构建号。构建脚本把同一个源码构建号写入 APK，并在 `Android/build/SHA256SUMS` 输出 APK 的 SHA-256。
 
 ## BLE 打印节奏
 
 连接时请求较大的 ATT MTU。单次写入上限为协商 MTU 减 3、打印机通告上限和 180 字节三者中的最小值。MTU 仍为默认值 23 时，每次最多发送 20 字节。打印位图沿用 MacClient 的 1008 字节协议帧，最多 14 行。每次写入按 10 ms 的起始间隔调度，同时等待 Android 写入回调和打印机流控额度；帧间没有额外暂停。连接后可在打印机页查看当前 BLE 写入上限。
 
-## 界面与版权
+## 应用设置
 
-应用内对话框使用统一的圆角浮层、动态色和过渡。支持窗口模糊的设备会模糊背后页面，其他设备使用加深的背景遮罩。手绘使用深色托盘和白色纸面。
+当前界面使用 EFDS 1.0.2-fix1 的石墨配色。「应用设置」可切换跟随系统、浅色或深色外观，也可打开 Android 的应用语言设置。连接打印机或准备打印期间暂时禁用外观和语言切换。主界面与常用控件支持简体中文、英语、日语和瑞典语，部分高级控件仍使用中文。[界面设计](DESIGN.md)
 
-按键触感反馈默认开启，可在「打印机 → 应用设置」关闭。反馈遵循系统触感设置。
+按键触感反馈默认开启，可在「应用设置」关闭。反馈遵循系统触感设置。
 
 © 2026 ELT Group

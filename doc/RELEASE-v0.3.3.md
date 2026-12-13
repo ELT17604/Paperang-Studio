@@ -9,10 +9,10 @@
 | `PaperangStudio-0.3.3-androidclient-android.apk` | Android 13+；本地 debug 签名 APK | `0.3.3-androidclient-opt2`，versionCode 12 |
 | `PaperangStudio-0.3.3-winclient-windows-x64-setup.exe` | Windows 10 2004+ / Windows 11，x64 | `0.3.3-winclient-dev5` |
 | `PaperangStudio-0.3.3-macclient-macos-arm64.zip` | macOS 14+，Apple Silicon；本地 ad-hoc 签名 | `0.3.3-macclient-opt2`，build 3303 |
-| `PaperangStudio-0.3.3-relay-linux-source.tar.gz` | Linux，Python 3.10+、systemd | `0.3.2-linuxrelayserver-opt1`，当前主线源码 |
+| `PaperangStudio-0.3.3-relay-linux-source.tar.gz` | Linux，Python 3.10+、systemd | `0.3.2-linuxrelayserver-opt1`，发布时的源码快照 |
 | `SHA256SUMS` | 所有发布文件的 SHA-256 | — |
 
-Relay 本次发布的是当前主线的可部署源码快照，内部版本仍为 0.3.2，不代表新增 Relay 0.3.3 功能。Windows 安装包采用用户提供的 dev5 构建，仍带开发版本后缀。
+本页记录当时发布的附件和验证结果。现在 `main` 上的运行时版本见[当前源码与下载](CURRENT.zh-CN.md)。
 
 ## 更新内容
 

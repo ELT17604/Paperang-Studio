@@ -1,14 +1,6 @@
-# User guide
+# MacClient user guide
 
-Download the macOS arm64 package from the [unified v0.3.3 release](RELEASE-v0.3.3.md).
-
-For Android, see the [AndroidClient workspace and printer guide](../Android/README.md).
-
-[MacClient 0.3.3 upgrade](RELEASE-v0.3.3-macclient.md) · [QR, freeform layout and local bitmap import](MACCLIENT-WORKSPACE.zh-CN.md)
-
-[MacClient 0.3.1 fix3 upgrade / 升级与验证](MACCLIENT-v0.3.1.md)
-
-[Documentation](README.md) · [简体中文](USER-GUIDE.zh-CN.md)
+[简体中文](USER-GUIDE.zh-CN.md) · [Current source and downloads](CURRENT.md) · [Build](ARCHITECTURE.md#build) · [Documentation](README.md)
 
 ## First connection
 
@@ -30,6 +22,8 @@ The left pane edits settings; the right pane shows the **final one-bit raster se
 | Monochrome | Threshold, Floyd–Steinberg, or ordered dithering; brightness, contrast, gamma, and inversion |
 
 GUI image import allows up to 64 MB and 40 million source pixels; decoded previews have a maximum edge of 4096 pixels. Text is limited to 10,000 characters and one rendered batch to 1400 rows. Invalid geometry blocks preview/printing with an explanation. These are application limits, not measured firmware limits.
+
+Use [the layout guide](MACCLIENT-WORKSPACE.zh-CN.md) for layers, QR codes and bitmap import. Preferences offers system, light and dark appearance and language for navigation and common settings.
 
 ## Printing and feed
 
@@ -62,14 +56,12 @@ Enable **Show engineering tools** (`显示工程界面`) in the sidebar.
 
 The tested P2 uses 576 dots/72 bytes per row and nominal 300 DPI. Cover-open is `0x0010`; paper-absent is `0x0001` only when closed. Charging flags, LED control, compression, and factory-mode semantics remain research topics documented in the [protocol reference](PROTOCOL.md).
 
-## Build and additional features
-
-The build script packages and ad-hoc signs the app, with all outputs outside the source directory. Validation programs and historical evidence are also external; they are not run by the current build script. See [architecture](ARCHITECTURE.md), [paper terminal](TERMINAL.md), and [HTTP API](API.md).
-
 ## Refreshing Bluetooth discovery
 
-A scan runs for12 seconds, shows the number of actual broadcasts, and cancels its previous timer so it cannot stop a later scan. Results distinguish live BLE advertising from recalled device identifiers and system-connected peripherals. History is not proof of online status; connection still performs the normal model/handshake checks. If all broadcasts are missing, disconnect any session and use Reinitialize scanning (`重新初始化扫描`). This recreates only the app's central manager, without resetting system Bluetooth. Avoid simultaneously running old copies of the app.
+A scan runs for 12 seconds, shows the number of actual broadcasts, and cancels its previous timer so it cannot stop a later scan. Results distinguish live BLE advertising from recalled device identifiers and system-connected peripherals. History is not proof of online status; connection still performs the normal model/handshake checks. If all broadcasts are missing, disconnect any session and use Reinitialize scanning (`重新初始化扫描`). This recreates only the app's central manager, without resetting system Bluetooth. Avoid simultaneously running old copies of the app.
 
-## Menu bar mode (v0.2.3)
+## Menu bar mode
 
 Use **进入托盘模式** in the sidebar/File menu for background network printing. [Lifecycle, consent and restoration](TRAY-MODE.md).
+
+[Paper terminal](TERMINAL.md) · [Local API](API.md) · [Remote printing](REMOTE-PRINTING.md)

@@ -5,11 +5,12 @@ const doc = (name, en, zh) => [name.toLowerCase(), en, zh, `doc/${name}.md`];
 export const groups = [
 	['start', 'Start here', '开始使用', [
 		['first-print', 'Your first print', '第一次打印'],
+		doc('CURRENT', 'Current source and downloads', '当前源码与下载'),
 		doc('FEATURE-MATRIX', 'Feature matrix', '功能矩阵'),
 		doc('VERSIONING', 'Versions and compatibility', '版本与兼容性'),
 		['project', 'Project README', '项目介绍', 'README.md', 'doc/README.zh-CN.md'],
 		['source-index', 'Repository documentation index', '仓库文档目录', 'doc/README.md', 'doc/INDEX.zh-CN.md'],
-		['screenshots', 'Screenshots', '界面截图', 'assets/screenshots/README.md'],
+		['screenshots', 'Historical screenshots', '历史界面截图', 'assets/screenshots/README.md'],
 	]],
 	['clients', 'Client guides', '客户端指南', [
 		doc('USER-GUIDE', 'MacClient', 'MacClient 使用指南'),
@@ -50,6 +51,9 @@ export const groups = [
 	]],
 	['develop', 'Development', '开发与维护', [
 		doc('ARCHITECTURE', 'Architecture and packaging', '架构与打包'),
+		doc('DESIGN', 'Paperang interface design', '界面设计'),
+		['android-design', 'Android design profile', 'Android 界面设计', 'Android/DESIGN.md'],
+		['web-design', 'WebPrint design profile', 'WebPrint 界面设计', 'Web/DESIGN.md'],
 		doc('SWIFT-API', 'Swift modules', 'Swift 模块'),
 		['windows-build', 'Build WinClient', 'WinClient 源码构建', 'Windows/README.md'],
 		['mac-winclient-controls', 'Mac/WinClient control inventory', 'Mac/WinClient 控件对照', 'doc/MAC-WINCLIENT-CONTROLS.zh-CN.md', null, 'zh-CN'],
@@ -63,7 +67,7 @@ export const groups = [
 		['changelog', 'Changelog', '变更记录', 'CHANGELOG.md', 'doc/CHANGELOG.zh-CN.md'],
 		['release-v0.3.3-androidclient', 'AndroidClient 0.3.3', 'AndroidClient 0.3.3', 'doc/RELEASE-v0.3.3-androidclient.md', null, 'zh-CN'],
 		doc('RELEASE-v0.3.3-macclient', 'MacClient 0.3.3', 'MacClient 0.3.3'),
-		doc('UPGRADE-v0.3.2', 'Upgrade and rollback (0.3.2)', '升级与回滚（0.3.2）'),
+		doc('UPGRADE-v0.3.2', 'Managed Relay upgrade and rollback', '中转服务升级与回滚'),
 	]],
 	['archive', 'History and maintenance status', '历史与维护状态', [
 		doc('PAUSED-BRANCHES', 'Maintenance notice', '暂停维护声明'),
@@ -100,8 +104,8 @@ export const notices = {
 	historical: {
 		label: ['Historical record', '历史记录'],
 		topics: ['release-v0.3.2', 'macclient-v0.3.1', 'owner-cutover-v0.3.1', 'upgrade-v0.3.0', 'release-v0.3.3-macclient', 'release-v0.3.3-androidclient'],
-		message: ['This page describes an earlier distribution or procedure. Use the unified release for current downloads and guides.', '本页记录早期发行版或操作流程。当前下载和使用指南见统一发布。'],
-		target: 'release-v0.3.3',
+		message: ['This page describes an earlier distribution or procedure. See the current source and downloads for supported versions.', '本页记录早期发行版或操作流程。当前版本和下载方式见当前源码与下载。'],
+		target: 'current',
 	},
 	research: {
 		label: ['Research reference', '研究参考'],

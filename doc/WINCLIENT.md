@@ -1,6 +1,8 @@
-# Windows Client · 0.3.3-winclient-dev5
+# WinClient implementation and validation
 
 [简体中文](WINCLIENT.zh-CN.md) · [User guide](WINDOWS.md) · [Build](../Windows/README.md)
+
+Current source is `0.3.4-winclient-dev1`. The published x64 installer uses `0.3.3-winclient-dev5`. See [current source and downloads](CURRENT.md).
 
 WinClient is the active Windows development target. WinLite feature development is paused. The desktop application uses WinUI 3, Windows App SDK 2.7.0 and .NET 10, with separate Core and Windows libraries. It does not reference or ship the WinLite executable project. Native printer, templates, administration, Relay, API, engineering and terminal pages replace the old settings windows.
 
@@ -15,7 +17,7 @@ From the repository root:
 ./Windows/scripts/build-client-installer.ps1
 ```
 
-The installer script requires Inno Setup 6. Both scripts use `PAPERANG_WIN_WORK_DIR` when set; otherwise output goes to the sibling `PaperangStudio-Windows-Development/Release` directory. The portable directory is `v0.3.3-winclient-dev5-win-x64`; the installer is `PaperangStudio-0.3.3-winclient-dev5-win-x64-setup.exe`. ARM64 portable builds use `build-client.ps1 -Runtime win-arm64`; ARM64 packaging and execution are not validated here.
+The installer script requires Inno Setup 6. Both scripts use `PAPERANG_WIN_WORK_DIR` when set; otherwise output goes to the sibling `PaperangStudio-Windows-Development/Release` directory. The portable directory is `v0.3.4-winclient-dev1-win-x64`; the installer is `PaperangStudio-0.3.4-winclient-dev1-win-x64-setup.exe`. ARM64 portable builds use `build-client.ps1 -Runtime win-arm64`; ARM64 packaging and execution are not validated here.
 
 The per-user installer installs WinClient into `Programs/Paperang Studio`, separately from legacy WinLite. It preserves encrypted configuration and pending results during update/uninstall. It requests a graceful shutdown before replacing an existing WinClient. The published app implements `--version`, `--background` and `--shutdown`; opening it again restores the existing workspace. WinClient and WinLite share a printer-owner mutex and compatible encrypted storage identifiers to avoid two simultaneous printer owners. A running WinLite must be exited before installation/launch.
 
@@ -27,7 +29,9 @@ The workspace places editing and print settings in the main column, with an auxi
 
 Bluetooth scanning runs independently from the application operation lock. Rows appear during discovery, retain selection while signal values update, and can be selected/connected before the scan finishes. Stop/restart and window closure cancel scanning. The connection card distinguishes selected, connecting, connected, cancelled, disconnected and failed states. Scan UI tests use an injected discovery stream and real WinUI row bindings; physical Bluetooth discovery still requires hardware acceptance.
 
-| Area | Windows implementation | Verification |
+The Windows desktop results below describe the `0.3.3-winclient-dev5` baseline. The EFDS update changed source appearance controls and WinUI theme resources. It has not completed a Windows XAML build or desktop acceptance.
+
+| Area | Windows implementation | Baseline verification |
 |---|---|---|
 | Workspace | NavigationView, command bar, paper canvas, adaptive properties pane, zoom, Ctrl+O/S/P, file drop, automatic preview, PNG/RAW/raster1 import/export | Real WinUI layout and navigation; Chinese raster generation and exact export round-trips |
 | Text and image | Installed fonts, alignment, margins, width, fit/native/crop, rotation, threshold/Floyd/Bayer, brightness/contrast/Gamma/inversion, Mac schema 1 presets | Synthetic image geometry, alpha-on-white, tone golden vectors and complete control/preset round-trips |
@@ -41,7 +45,7 @@ Bluetooth scanning runs independently from the application operation lock. Rows 
 | Engineering | 37-command Mac research catalog, 17 known GET commands, sample fields, bounded TX/RX logs, session JSON, actual transfer knobs, default-locked single-frame writes using the Mac whitelist | Query/response mapping, framing, rejection before transmission, custom packet sizes, density readback and trace tests |
 | Local API v2 | Explicit loopback listener, token/CORS/Host checks, status/devices/protocol/settings/logs/OpenAPI, scan/connect/query/render/jobs/feed/cancel | Real loopback HTTP authentication, routing, consent and render checks; no physical printing |
 | Paper terminal | Manual text buffer; real cmd/PowerShell ConPTY; profile/workdir/rows/columns, private input, control keys, bounded print buffer, idle batching, export/discard/flush | Real cmd input/output and shutdown; split ANSI/CR parsing, privacy, buffer commit and shared stop completion |
-| Preferences | Native sign-in startup control, sanitized configuration export, version/source/release links, background receiver | Compiled/native navigation; startup registry writes and installed-app lifecycle not exercised automatically |
+| Preferences | System/light/dark appearance, sign-in startup control, sanitized configuration export, version/source/release links, background receiver | Compiled/native navigation; startup registry writes and installed-app lifecycle not exercised automatically |
 
 The [455-declaration Mac control inventory](MAC-WINCLIENT-CONTROLS.zh-CN.md) links each source element to its migration area or known difference. Module mapping and passing tests do not establish that every button, label, dynamic menu entry and accessibility behavior has received manual acceptance.
 

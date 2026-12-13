@@ -2,7 +2,7 @@
 
 AndroidClient prints directly to the Paperang P2 over BLE on Android 13 or later. The package ID is `com.elt.pprstudio.adc`.
 
-Download the Android APK from the [unified v0.3.3 release](/en/release-v0.3.3/). The build instructions below are for building from source.
+Download the Android APK from the [unified v0.3.3 release](/en/release-v0.3.3/). See [current source and downloads](/en/current/) for the source version and build number.
 
 ## Build and install
 
@@ -13,7 +13,7 @@ Use JDK 21, Android SDK Platform 36 and Build Tools 36.1.0. The build script use
 adb install -r Android/build/PaperangStudio-Android-debug.apk
 ```
 
-Keep `Android/build/debug.keystore` to update an existing installation signed with that key. In the app, open **Printer**, grant Nearby Devices access, and scan for the P2. **About & version** shows the installed version, internal build number, and source build fingerprint.
+Keep `Android/build/debug.keystore` to update an existing installation signed with that key. In the app, open **Printer**, grant Nearby Devices access, and scan for the P2. In the current source, **Preferences → About** shows the installed version, internal build number, and source build fingerprint.
 
 ## Compose and print
 

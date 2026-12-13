@@ -6,6 +6,8 @@ Download **PaperangStudio-0.3.3-winclient-windows-x64-setup.exe** from [v0.3.3](
 
 Paperang Studio WinClient runs on Windows 10 2004+ and Windows 11. It supports the legacy Paperang P2 over USB or Bluetooth. The installer includes the application runtimes; keep adjacent files together when using a portable build.
 
+The current source is `0.3.4-winclient-dev1`. The installer above contains `0.3.3-winclient-dev5`. See [current source and downloads](CURRENT.md).
+
 ## Connect
 
 1. Open **Printer**. Choose automatic USB selection or Bluetooth.
@@ -30,7 +32,7 @@ Enable the global paper switch, review copies/feed and choose **Print**. An inte
 - **Management:** independently enter the server and C credential, or use a paired owner file. Sessions expire; signing out clears the credential/detail view. Pairing never uploads private keys.
 - **Local API:** explicitly start the loopback service; Windows defaults to port 8766. Requests require its token, and paper operations also require the global switch and `allowPaper:true`. See [API platform differences](API.md).
 - **Paper terminal:** manual text or a Windows ConPTY shell; preview/export/discard/flush buffered output. Automatic paper output is opt-in.
-- **Settings:** sign-in startup, credential-free configuration export, version and project links.
+- **Settings:** appearance, sign-in startup, credential-free configuration export, version and project links.
 
 Closing the workspace leaves the receiver in the tray, but closes its window-owned API/Shell. Use Quit to exit. Saved configuration uses current-user Windows encryption; library content is saved only when explicitly requested. Compatible historical storage identifiers preserve existing preferences and pending results.
 

@@ -1,6 +1,6 @@
 # WebPrint design profile
 
-WebPrint uses ELT Forma Design System 1.0.2 and the existing Paperang Studio
+WebPrint uses ELT Forma Design System 1.0.2-fix1 and the existing Paperang Studio
 identity. The workspace uses Graphite, with Cool Slate as an optional palette.
 System appearance and browser language are the defaults. Preferences persist,
 including the settings saved by earlier WebPrint versions.

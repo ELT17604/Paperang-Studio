@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { groups, notices } from './catalog.mjs';
+import { languages } from './locale.mjs';
 
 const dist = fileURLToPath(new URL('./dist/', import.meta.url));
 const files = new Set(readdirSync(dist, { recursive: true })
@@ -35,13 +36,12 @@ for (const [file, $] of pages) {
 	});
 }
 
-for (const lang of ['en', 'zh-CN']) {
+for (const lang of Object.keys(languages)) {
 	const index = JSON.parse(readFileSync(path.join(dist, lang, 'search.json'), 'utf8'));
 	const topics = groups.flatMap(group => group[3]);
 	assert.equal(index.length, topics.length);
 	for (const [slug] of topics) {
 		const article = pages.get(`${lang}/${slug}/index.html`);
-		const other = lang === 'en' ? 'zh-CN' : 'en';
 		assert.equal(article('html').attr('lang'), lang);
 		const status = Object.values(notices).find(item => item.topics.includes(slug));
 		if (status) {
@@ -51,10 +51,11 @@ for (const lang of ['en', 'zh-CN']) {
 		const selectedGroup = article('.topic-group:has(a[aria-current="page"])');
 		if (selectedGroup.length)
 			assert.ok(selectedGroup.is('[open]'), slug);
-		assert.equal(article('a[hreflang]').attr('href'), `/${other}/${slug}/`);
+		for (const other of Object.keys(languages).filter(code => code !== lang))
+			assert.equal(article(`link[hreflang="${other}"]`).attr('href'), `/${other}/${slug}/`);
 		assert.ok(index.some(entry => entry.url === `/${lang}/${slug}/` && entry.text.length > 60));
 	}
 }
 
 assert.equal(errors.size, 0, [...errors].join('\n'));
-console.log(`Checked ${pages.size} pages, internal routes, section anchors and bilingual search indexes.`);
+console.log(`Checked ${pages.size} pages, internal routes, section anchors and localized search indexes.`);

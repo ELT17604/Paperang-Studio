@@ -1,15 +1,6 @@
-# Paperang Studio 使用说明
+# MacClient 使用指南
 
-从 [v0.3.3 统一发布](RELEASE-v0.3.3.md)下载 macOS arm64 包。
-
-安卓端参阅 [AndroidClient 工作台与打印指南](../Android/README.md)。
-
-[MacClient 0.3.3 升级](RELEASE-v0.3.3-macclient.zh-CN.md) · [二维码、自由排版和本地位图导入](MACCLIENT-WORKSPACE.zh-CN.md)
-
-[MacClient 0.3.1 fix3 upgrade / 升级与验证](MACCLIENT-v0.3.1.zh-CN.md)
-> v0.3.0：本文原有截图/观测和旧版行为保留为历史；当前中转鉴权、历史权限、依赖、版本及验证状态以 [AUTH v2](AUTH-v2.zh-CN.md)、[升级记录](UPGRADE-v0.3.0.zh-CN.md) 与[矩阵](FEATURE-MATRIX.md)为准。本机 API v2 和 BLE/模板记录仍独立有效。
-
-[English](USER-GUIDE.md) · [中文文档目录](INDEX.zh-CN.md)
+[English](USER-GUIDE.md) · [当前源码与下载](CURRENT.zh-CN.md) · [构建](ARCHITECTURE.zh-CN.md#构建) · [文档目录](INDEX.zh-CN.md)
 
 ## 第一次使用
 
@@ -28,6 +19,8 @@
 - **图片适配**：适配宽度、保持像素（超宽仍缩到内容区）、裁切填满（可指定目标高度）；旋转0/90/180/270度。
 - **尺寸**：左右/上下边距与内容区宽度。固定输出576点，左右边距×2+内容宽度不能超过576；无效参数会暂停预览/打印，显示明确原因。
 - **高度**：当前单批最多1400像素，这是本软件护栏，不是打印机固件极限。过长内容需缩放或拆批。
+
+图层、二维码和位图导入见[排版工作台](MACCLIENT-WORKSPACE.zh-CN.md)。在「设置」中可切换系统、浅色或深色外观，并选择导航与常用设置的界面语言。
 
 ### 黑白处理
 
@@ -71,28 +64,12 @@
 - 工厂模式写入不是日常图片打印的前置条件，不应为探索新功能随意更改。
 - 工程原始发送仅是封包/确认工具，ACK不验证设置的物理效果，也不会自动恢复持久参数。
 
-## 源码与构建
-
-`./scripts/build.sh` 在项目外的同级开发目录构建、打包并验证临时签名；当前构建脚本不运行外部验证程序。需要macOS14+及本机Swift工具链，无Python或网络运行依赖。
-
-- `Sources/ProtocolCore`：CRC、帧重组、命令目录、P2状态解释。
-- `Sources/PrintCore`：可编码参数、图片解码、排版、黑白处理和位图输出。
-- `Sources/PaperangLab`：SwiftUI界面、CoreBluetooth、打印流程、预设与会话导出。
-
-构建步骤见 [架构与构建](ARCHITECTURE.zh-CN.md)。
-
-## 0.2.1新增功能
-
-所有耗纸统一由左侧“全局允许耗纸”控制，开启一次即在本次App运行中生效；默认关闭。终端、API和工作台无需重复开启。关闭时暂停自动纸带输出，并停止正在发送的任务，已缓存数据不可撤回。
-
-设备列表默认仅系列候选，勾选“展示全部蓝牙设备”查看所有扫描结果；改名设备可在全部列表中寻找。工程日志最新在前，导出仍按时间正序。
-
-[纸带终端](TERMINAL.zh-CN.md)、[本地API](API.zh-CN.md)有独立操作指南；两者默认关闭。
-
 ## 蓝牙刷新恢复
 
 扫描持续12秒，显示实际广播数量，旧计时器会取消，避免提前停止新扫描。列表区分实时BLE广播、历史标识和本机已有连接；历史不等于在线，连接仍要型号/握手校验。若全部广播都消失，先断开会话，再用“重新初始化扫描”，仅重建本App的CoreBluetooth中心，不重置系统蓝牙。避免同时运行多个旧副本。
 
-## 菜单栏模式（v0.2.3）
+## 菜单栏模式
 
 侧栏/文件菜单进入托盘，后台维持网络打印。[授权、暂停和恢复规则](TRAY-MODE.zh-CN.md)。
+
+[纸带终端](TERMINAL.zh-CN.md) · [本机 API](API.zh-CN.md) · [远程打印](REMOTE-PRINTING.zh-CN.md)

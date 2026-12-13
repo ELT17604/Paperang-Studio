@@ -1,6 +1,6 @@
 # AndroidClient design profile
 
-AndroidClient uses ELT Forma Design System 1.0.2 on Android 13+ native Views.
+AndroidClient uses ELT Forma Design System 1.0.2-fix1 on Android 13+ native Views.
 The Graphite light and dark resources supply semantic colors. StudioDesign
 maps them to controls, rounded sections and focus states. The white paper
 surface represents the physical print output.

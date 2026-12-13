@@ -1,5 +1,7 @@
 # Screenshots
 
+These images show their named builds. See the [current source and downloads](../../doc/CURRENT.md) for the EFDS interface update.
+
 ## 0.3.x
 
 - **WinClient** — [Editing-first desktop workspace](winclient-v0.3.3-workspace.png)

@@ -9,6 +9,7 @@ Connect your Paperang P2 to a client, compose a short note, and check the previe
 | macOS 14+ on Apple Silicon | Download MacClient from [GitHub Releases](https://github.com/ELT17604/Paperang-Studio/releases/tag/v0.3.3) | Open Printer and scan for the P2 over Bluetooth |
 | Android 13+ | [Install AndroidClient](/en/android/) | Open Printer, allow Nearby Devices access, and scan for the P2 |
 | Windows 10 2004+ or Windows 11 | [Install WinClient](/en/windows/) | Open Printer in the workspace and connect over USB or Bluetooth |
+| Browser with Web Bluetooth | [Open WebPrint](/en/web/) | Select the P2 in the browser device picker |
 
 ## 2. Compose and preview
 
@@ -23,8 +24,4 @@ Select the connected P2 and send the preview. If it does not appear during a sca
 - [Compare client features](/en/feature-matrix/) to choose a workflow for images, layouts, or templates.
 - [Set up remote printing](/en/remote-printing/) to accept browser submissions through a self-hosted Relay.
 - [Use the API v2 contract](/en/api-v2-032/) to integrate an application with the Local API or Relay.
-
-
-## v0.3.3 downloads
-
-Download the Android APK, Windows x64 installer or macOS arm64 package from the [unified release](https://github.com/ELT17604/Paperang-Studio/releases/tag/v0.3.3). See [paused branches](/en/paused-branches/) before using historical integrations.
+- [Compare current source and published downloads](/en/current/) and verify the download checksum.

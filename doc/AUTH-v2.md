@@ -1,8 +1,8 @@
-# Relay API v2 — v0.3.2
+# Relay API v2 authentication
 
 [简体中文](AUTH-v2.zh-CN.md) · [Upgrade and rollback](UPGRADE-v0.3.2.md) · [Final contract](API-v2-032.md)
 
-Relay and Mac local HTTP APIs use v2 with separate responsibilities. Relay v1 was retired during the historical v0.3.0 migration; raster1 schema 1, template schema 1 and BLE framing remain separate contracts. Upgrade the relay, receivers and senders together; all `/v1/*` relay routes return HTTP 410. Never restore old receipt/content routes for compatibility.
+Relay and Mac local HTTP APIs use v2 with separate responsibilities. Relay v1 was retired during the historical v0.3.0 migration; raster1 schema 1, template schema 1 and BLE framing remain separate contracts. Relay `/v1` and `/v1/*` return HTTP 410. See [current source and downloads](CURRENT.md) for packaged and source versions.
 
 | Role | Submit | Read status | Read historical body/delivery metadata | Manage |
 |---|---|---|---|---|
@@ -47,11 +47,11 @@ First trust: `python Server/relay.py --config CONFIG trust-public-key --name Own
 
 Limits include IP, stable identity, credential and aggregate hourly buckets, plus bounded queue/HTTP workers/bodies/responses. These are abuse controls, not proof of a unique physical person. SQLite content remains plaintext at rest; use OS/disk encryption. Optional application-level content encryption and CSV/attachment-folder export are not implemented in this release. HTTPS protects transport; the relay necessarily sees plaintext.
 
-## v0.3.1 correction
+## Device execution and historical cutover
 
-Anonymous browser identities may read only their own fixed state/progress responses. Explicit A tokens remain mailbox-only. The active payload rendering whitelist includes IP and User-Agent for local template fields; customer-facing routes still never return body/content/metadata. WinLite defaults to a paired RSA owner file for both management and execution, automatically renewing short-lived native proof sessions. C bearer/passphrase credentials alone cannot enter device execution routes; only a proven public-key C session can, still scoped to its registered device. Existing M execution routes remain for other compatible receivers. An owner-only retire-others action refuses active claims, preserves the current proven owner, invalidates other credentials/sessions and audits the cutover.
+Anonymous browser identities may read only their own fixed state/progress responses. Explicit A tokens remain mailbox-only. The active payload rendering whitelist includes IP and User-Agent for local template fields; customer-facing routes still never return body/content/metadata. MacClient and WinClient can use a paired RSA owner file and short-lived native proof sessions. C bearer/passphrase credentials alone cannot enter device execution routes; only a proven public-key C session can, still scoped to its registered device. Existing M execution routes remain for other compatible receivers. An owner-only retire-others action refuses active claims, preserves the current proven owner, invalidates other credentials/sessions and audits the cutover.
 
-## Per-identity quotas (relay fix1)
+## Per-identity quotas
 
 C-only `POST /v2/admin/quotas/get {scope}` and `/set {scope,limits}` accept scopes `anonymous`, `authenticated`, `user:<UUID>`. Fields: `hourly_limit` jobs, `hourly_chars` text characters + raster rows, `max_length` units/submission (hard maximum 10000). Null inherits; zero blocks. Config defaults → class defaults → individual identity. SQLite persistence and transactional acceptance counters; stable identity usage survives rotation/additional credentials. Idempotent retries do not consume quota twice. Independent credential, IP and global limits still apply. Class usage is aggregate information; class limits apply separately per identity. Counters reset at the next epoch-hour boundary (`resetAt`). `auth/me` returns only the caller's effective quota/usage.
 

@@ -1,10 +1,10 @@
 # Changelog
 
-## v0.3.4 · EFDS interface development
+## Current source · EFDS 1.0.2-fix1
 
-- Adopt the EFDS 1.0.2 Graphite palette across the Web, MacClient, AndroidClient, Windows and Relay interfaces.
+- Adopt the EFDS 1.0.2-fix1 Graphite palette across the Web, MacClient, AndroidClient, Windows and Relay interfaces.
 - Add native MacClient and AndroidClient appearance settings and reorganize workspace, preview and About surfaces.
-- Increment each changed distribution independently. Runtime versions are tracked in [VERSIONS.json](VERSIONS.json).
+- The Relay runtime increments from `0.3.2-linuxrelayserver-opt1` to `0.3.3-linuxrelayserver` for changes to its bundled submission page. The standalone clients in this update use the 0.3.4 patch. See [source and packaged versions](doc/CURRENT.md).
 
 ## v0.3.3-web
 

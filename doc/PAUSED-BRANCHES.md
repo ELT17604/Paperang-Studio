@@ -1,6 +1,6 @@
 # Maintenance notice
 
-As of v0.3.3, MacClient, AndroidClient, WinClient and LinuxRelayServer are the active release lines. Maintenance or support for the following components is paused. A resumption date has not been announced.
+MacClient, AndroidClient, WinClient, WebPrint and LinuxRelayServer are the active source distributions. Maintenance or support for the following components is paused. A resumption date has not been announced.
 
 ## Paused components
 
@@ -22,4 +22,4 @@ Relay HTTP API v1 and Mac Local HTTP API v1 are retired. Old routes return HTTP 
 - The [temporary macOS Relay](../Server/macOS-Temporary/README.md) is for local development. Use [LinuxRelayServer](../Server/README.md) for persistent deployments.
 - USB research, the ESP32 emulator and third-party implementations remain indexed as reference material. Use WinClient for current Windows USB printing.
 
-[Current release and downloads](RELEASE-v0.3.3.md) · [Historical WinLite guide](WINLITE-LEGACY.md) · [Version registry](../VERSIONS.json)
+[Current source and downloads](CURRENT.md) · [Historical WinLite guide](WINLITE-LEGACY.md) · [Version registry](../VERSIONS.json)

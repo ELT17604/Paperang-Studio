@@ -4,6 +4,7 @@
 
 | Topic | Guide |
 |---|---|
+| Current source and downloads | [Build versions and packaged release](CURRENT.md), [interface changes](DESIGN.md) |
 | Platforms and versions | [Feature matrix](FEATURE-MATRIX.md), [versioning](VERSIONING.md), [changelog](../CHANGELOG.md) |
 | MacClient | [User guide](USER-GUIDE.md), [workspace](MACCLIENT-WORKSPACE.zh-CN.md), [paper terminal](TERMINAL.md), [tray mode](TRAY-MODE.md) |
 | WinClient | [User guide](WINDOWS.md), [implementation/validation](WINCLIENT.md), [build](../Windows/README.md) |

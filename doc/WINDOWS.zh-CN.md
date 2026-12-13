@@ -6,6 +6,8 @@
 
 Paperang Studio WinClient 支持 Windows 10 2004+ / Windows 11，通过 USB 或蓝牙连接传统 Paperang P2。安装包包含运行时；使用便携目录时，应保留 exe 旁的文件。
 
+当前源码为 `0.3.4-winclient-dev1`，上述安装包内的版本为 `0.3.3-winclient-dev5`。详见[当前源码与下载](CURRENT.zh-CN.md)。
+
 ## 连接打印机
 
 1. 打开「打印机」，选择 USB 自动连接或蓝牙。
@@ -30,7 +32,7 @@ Paperang Studio WinClient 支持 Windows 10 2004+ / Windows 11，通过 USB 或�
 - **访问管理：** 可独立填写服务器并使用 C 凭证登录，或使用已配对私钥。会话到期锁定，退出清除凭证和详情；配对不上传私钥。
 - **本地 API：** 手动启用环回服务，Windows 默认端口 8766。请求需要令牌；耗纸另需全局开关和 `allowPaper:true`。见 [API 平台差异](API.zh-CN.md)。
 - **纸带终端：** 手动文本或 Windows ConPTY Shell，支持缓冲导出、丢弃和打印；自动打印默认关闭。
-- **设置与关于：** Windows 登录自启、无凭证正文的配置导出、版本和项目链接。
+- **设置与关于：** 外观、Windows 登录自启、无凭证正文的配置导出、版本和项目链接。
 
 关闭窗口后接收器继续驻留托盘，本窗口的 API 和 Shell 停止；通过托盘「退出」结束程序。配置使用当前 Windows 用户加密，素材/正文只在明确保存时记录。为兼容旧配置和待回报任务，历史存储标识继续保留。
 

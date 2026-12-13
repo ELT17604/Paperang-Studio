@@ -1,6 +1,6 @@
 # 暂停维护声明
 
-截至 v0.3.3，MacClient、AndroidClient、WinClient 和 LinuxRelayServer 为当前发布主线。以下组件已暂停维护或支持，恢复时间尚未公布。
+MacClient、AndroidClient、WinClient、WebPrint 和 LinuxRelayServer 为当前源码发行版。以下组件已暂停维护或支持，恢复时间尚未公布。
 
 ## 已暂停维护
 
@@ -22,4 +22,4 @@ Relay HTTP API v1 与 Mac 本机 HTTP API v1 已退役，旧路由返回 HTTP 41
 - [macOS 临时 Relay](MACOS-TEMPORARY.zh-CN.md) 用于本地开发。持久部署使用 [LinuxRelayServer](../Server/README.md)。
 - USB 研究、ESP32 模拟器和第三方实现保留在研究索引。当前 Windows USB 打印请使用 WinClient。
 
-[当前发行与下载](RELEASE-v0.3.3.md) · [WinLite 历史指南](WINLITE-LEGACY.zh-CN.md) · [版本登记](../VERSIONS.json)
+[当前源码与下载](CURRENT.zh-CN.md) · [WinLite 历史指南](WINLITE-LEGACY.zh-CN.md) · [版本登记](../VERSIONS.json)

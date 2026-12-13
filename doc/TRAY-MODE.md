@@ -24,12 +24,8 @@ Bearer authentication, allowed origins and 127.0.0.1 binding still apply. Raw fe
 
 Restoring the main interface exits tray mode, removes the menu icon, restores the pre-entry relay automatic-print preference, and stops the local API only if tray mode started it. An API that was already active stays active. The workspace paper switch is never automatically changed. PTY shells are not restarted. Tray mode/consent is not persisted across launches.
 
-## Version and rollout
-
-v0.2.3 synchronizes the bundle/About/sidebar/menu, repository VERSION, server version/status, website title/footer/meta, SDK package and OpenAPI/current documentation. Historical changelog entries and third-party dependency versions retain their original values. Restart the app and updated server; static web files must be deployed together. Public relay status returns `version:"0.2.3"` and `status.automaticPrinting` based on fresh device telemetry; the website identifies automatic mode when this flag is true.
+## Restoring the window
 
 Reopening/activating the app while in tray mode does not end its background session. Use the explicit Restore action in the menu bar to restore the window and prior permissions.
-
-`relayAutomaticPrinting` reports whether the relay consumer is actually enabled. The webpage uses this when available; network API consent alone does not imply that a relay paused after a print error is automatically consuming tasks.
 
 Python/JavaScript SDK print helpers omit per-request consent by default so tray mode can authorize the request. Explicit false is retained as a veto; normal mode still requires explicit true.
