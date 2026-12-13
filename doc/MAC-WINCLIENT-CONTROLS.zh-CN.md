@@ -33,181 +33,181 @@ Windows 页面位于 Windows/src/Paperang.WinClient；Core/Windows 库同名文�
 | App-004 | [App.swift:61](../Sources/PaperangLab/App.swift#L61) | App | Button | 打印工作台 | 模块已定位，逐项行为待核对 | PreferencesPage.cs / WorkspaceWindow.cs |
 | App-005 | [App.swift:63](../Sources/PaperangLab/App.swift#L63) | App | Button | 打印机 | 模块已定位，逐项行为待核对 | PreferencesPage.cs / WorkspaceWindow.cs |
 | App-006 | [App.swift:65](../Sources/PaperangLab/App.swift#L65) | App | Button | 打印记录 | 模块已定位，逐项行为待核对 | PreferencesPage.cs / WorkspaceWindow.cs |
-| App-007 | [App.swift:100](../Sources/PaperangLab/App.swift#L100) | body | Label | Label { | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-008 | [App.swift:101](../Sources/PaperangLab/App.swift#L101) | body | Text | Paperang Studio | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-009 | [App.swift:106](../Sources/PaperangLab/App.swift#L106) | body | List | List(selection: $lab.page) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-010 | [App.swift:108](../Sources/PaperangLab/App.swift#L108) | body | Label | Print workspace | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-011 | [App.swift:109](../Sources/PaperangLab/App.swift#L109) | body | Label | Printer | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-012 | [App.swift:110](../Sources/PaperangLab/App.swift#L110) | body | Label | Print history | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-013 | [App.swift:111](../Sources/PaperangLab/App.swift#L111) | body | Label | Paper terminal | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-014 | [App.swift:112](../Sources/PaperangLab/App.swift#L112) | body | Label | Local API | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-015 | [App.swift:113](../Sources/PaperangLab/App.swift#L113) | body | Label | Remote printing | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-016 | [App.swift:116](../Sources/PaperangLab/App.swift#L116) | body | Label | Engineering | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-017 | [App.swift:121](../Sources/PaperangLab/App.swift#L121) | body | Label | Preferences | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-018 | [App.swift:122](../Sources/PaperangLab/App.swift#L122) | body | Toggle | 显示工程界面 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-019 | [App.swift:131](../Sources/PaperangLab/App.swift#L131) | body | Toggle | 全局允许耗纸 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-020 | [App.swift:144](../Sources/PaperangLab/App.swift#L144) | body | Text | 工作台 · 终端 · 远程 · API · 送纸已允许 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-021 | [App.swift:147](../Sources/PaperangLab/App.swift#L147) | body | Label | Disconnected | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-022 | [App.swift:151](../Sources/PaperangLab/App.swift#L151) | body | Text | Text(lab.state).font(.caption).textSelection(.enabled) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-023 | [App.swift:152](../Sources/PaperangLab/App.swift#L152) | body | Text | Text(lab.batterySummary).font(.caption) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-024 | [App.swift:155](../Sources/PaperangLab/App.swift#L155) | body | Button | 刷新状态 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / BuildPrinter + RefreshSession |
-| App-025 | [App.swift:156](../Sources/PaperangLab/App.swift#L156) | body | Button | 断开连接 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / BuildPrinter + ClientHost.DisconnectAsync |
-| App-026 | [App.swift:159](../Sources/PaperangLab/App.swift#L159) | body | Button | Connect printer | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-027 | [App.swift:165](../Sources/PaperangLab/App.swift#L165) | body | Button | 进入托盘模式 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-028 | [App.swift:166](../Sources/PaperangLab/App.swift#L166) | body | Text | v | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-029 | [App.swift:167](../Sources/PaperangLab/App.swift#L167) | body | Text | Text(AppIdentity.copyright).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-030 | [App.swift:177](../Sources/PaperangLab/App.swift#L177) | body | Label | exclamationmark.triangle.fill | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-031 | [App.swift:184](../Sources/PaperangLab/App.swift#L184) | body | Text | Text(lab.notice).font(.callout).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
-| App-032 | [App.swift:216](../Sources/PaperangLab/App.swift#L216) | header | Text | Text(language.label(pageTitle)).font(.system(.largeTitle, design: .serif).weight(.medium)).accessibilityAddTraits(.isHea | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / ClientHost.cs |
-| App-033 | [App.swift:217](../Sources/PaperangLab/App.swift#L217) | header | Text | Text(pageSubtitle).font(.callout).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / ClientHost.cs |
-| App-034 | [App.swift:222](../Sources/PaperangLab/App.swift#L222) | header | ProgressView | 正在处理打印机操作 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / ClientHost.cs |
-| App-035 | [App.swift:276](../Sources/PaperangLab/App.swift#L276) | workspace | Menu | 快捷预设 | 有对应实现，未逐控件验收 | WorkspaceDesk.cs / quickPreset |
-| App-036 | [App.swift:279](../Sources/PaperangLab/App.swift#L279) | workspace | Button | Button(name) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
-| App-037 | [App.swift:284](../Sources/PaperangLab/App.swift#L284) | workspace | Button | 导入预设 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / PresetFile |
-| App-038 | [App.swift:285](../Sources/PaperangLab/App.swift#L285) | workspace | Button | 保存预设 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / PresetFile |
-| App-039 | [App.swift:287](../Sources/PaperangLab/App.swift#L287) | workspace | Text | Text(lab.mediaSummary).font(.caption).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
-| App-040 | [App.swift:311](../Sources/PaperangLab/App.swift#L311) | workspace | Label | Print preview | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
-| App-041 | [App.swift:315](../Sources/PaperangLab/App.swift#L315) | workspace | ProgressView | ProgressView().controlSize(.small) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
-| App-042 | [App.swift:318](../Sources/PaperangLab/App.swift#L318) | workspace | Text | Text(lab.previewSummary).font(.caption.monospaced()).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
-| App-043 | [App.swift:321](../Sources/PaperangLab/App.swift#L321) | workspace | Text | Text(lab.previewError).foregroundStyle(StudioDesign.warning).textSelection(.enabled) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
-| App-044 | [App.swift:341](../Sources/PaperangLab/App.swift#L341) | workspace | Text | 输入文字或导入图片，调整参数后自动更新 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
-| App-045 | [App.swift:346](../Sources/PaperangLab/App.swift#L346) | workspace | Button | 导出PNG | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / Export |
-| App-046 | [App.swift:350](../Sources/PaperangLab/App.swift#L350) | workspace | Button | 导出位图数据 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / Export |
-| App-047 | [App.swift:355](../Sources/PaperangLab/App.swift#L355) | workspace | Text | 1黑0白 · 72字节/行 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
-| App-048 | [App.swift:393](../Sources/PaperangLab/App.swift#L393) | input | Picker | 内容 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-049 | [App.swift:395](../Sources/PaperangLab/App.swift#L395) | input | Text | 文字 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-050 | [App.swift:396](../Sources/PaperangLab/App.swift#L396) | input | Text | 图片 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-051 | [App.swift:399](../Sources/PaperangLab/App.swift#L399) | input | Text | 高级排版 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-052 | [App.swift:403](../Sources/PaperangLab/App.swift#L403) | input | Text | 位图 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-053 | [App.swift:408](../Sources/PaperangLab/App.swift#L408) | input | Button | 高级排版… | 有对应实现，未逐控件验收 | WorkspaceDesk.cs / BuildFreeLayout + LayerEditing.cs：可编辑文字、标签、QR、图片；确认/取消草稿 |
-| App-054 | [App.swift:412](../Sources/PaperangLab/App.swift#L412) | input | Button | 插入二维码… | 有对应实现，未逐控件验收 | WorkspaceFiles.cs / Qr：内容格式、纠错、模块形态与外框；18 种组合经独立 ZXing 解码 |
-| App-055 | [App.swift:417](../Sources/PaperangLab/App.swift#L417) | input | Button | 导入位图… | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / Import |
-| App-056 | [App.swift:420](../Sources/PaperangLab/App.swift#L420) | input | Text | Text(lab.importedRasterName).lineLimit(2).textSelection(.enabled) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-057 | [App.swift:421](../Sources/PaperangLab/App.swift#L421) | input | Text | 直接使用原始黑白点阵。请核对右侧预览后打印。 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-058 | [App.swift:425](../Sources/PaperangLab/App.swift#L425) | input | TextEditor | 支持中文、换行和自动折行；最多10000字符，最终高度不超过1400像素。 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-059 | [App.swift:427](../Sources/PaperangLab/App.swift#L427) | input | Text | 支持中文、换行和自动折行；最多10000字符，最终高度不超过1400像素。 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-060 | [App.swift:430](../Sources/PaperangLab/App.swift#L430) | input | Button | 选择图片… | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / Import |
-| App-061 | [App.swift:431](../Sources/PaperangLab/App.swift#L431) | input | Text | Text(lab.imageName).lineLimit(2).textSelection(.enabled) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-062 | [App.swift:432](../Sources/PaperangLab/App.swift#L432) | input | Text | PNG / JPEG / HEIC / TIFF / BMP / GIF首帧，透明区域先合成白底，自动处理照片方向。 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-063 | [App.swift:438](../Sources/PaperangLab/App.swift#L438) | input | Label | 打印内容 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
-| App-064 | [App.swift:449](../Sources/PaperangLab/App.swift#L449) | layout | SystemFontPicker | SystemFontPicker(selection: $lab.settings.fontName) | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
-| App-065 | [App.swift:450](../Sources/PaperangLab/App.swift#L450) | layout | slider | 字号 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / font |
-| App-066 | [App.swift:451](../Sources/PaperangLab/App.swift#L451) | layout | Toggle | 粗体 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / bold |
-| App-067 | [App.swift:452](../Sources/PaperangLab/App.swift#L452) | layout | slider | 行间距 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / spacing |
-| App-068 | [App.swift:455](../Sources/PaperangLab/App.swift#L455) | layout | Picker | 缩放方式 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / imageFit |
-| App-069 | [App.swift:459](../Sources/PaperangLab/App.swift#L459) | layout | Text | Text($0) | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
-| App-070 | [App.swift:462](../Sources/PaperangLab/App.swift#L462) | layout | Picker | 旋转 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / rotation |
-| App-071 | [App.swift:466](../Sources/PaperangLab/App.swift#L466) | layout | Text | \($0)° | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
-| App-072 | [App.swift:471](../Sources/PaperangLab/App.swift#L471) | layout | integer | 裁切高度 px | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / cropHeight |
-| App-073 | [App.swift:474](../Sources/PaperangLab/App.swift#L474) | layout | Picker | 对齐 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / alignment |
-| App-074 | [App.swift:478](../Sources/PaperangLab/App.swift#L478) | layout | Text | Text($0) | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
-| App-075 | [App.swift:481](../Sources/PaperangLab/App.swift#L481) | layout | integer | 左右最小边距 px | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / margin |
-| App-076 | [App.swift:482](../Sources/PaperangLab/App.swift#L482) | layout | integer | 上下边距 px | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / marginY |
-| App-077 | [App.swift:483](../Sources/PaperangLab/App.swift#L483) | layout | integer | 内容宽度 px | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / contentWidth |
-| App-078 | [App.swift:484](../Sources/PaperangLab/App.swift#L484) | layout | Text | 左右边距×2 + 内容宽度 ≤ 576。超出时暂停打印并显示原因，不会静默改变宽度。 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
-| App-079 | [App.swift:488](../Sources/PaperangLab/App.swift#L488) | layout | Label | 排版与尺寸 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
-| App-080 | [App.swift:497](../Sources/PaperangLab/App.swift#L497) | imageProcessing | Picker | 黑白方式 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / conversion |
-| App-081 | [App.swift:501](../Sources/PaperangLab/App.swift#L501) | imageProcessing | Text | Text($0) | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceImage.cs |
-| App-082 | [App.swift:504](../Sources/PaperangLab/App.swift#L504) | imageProcessing | slider | 黑白阈值 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / threshold |
-| App-083 | [App.swift:505](../Sources/PaperangLab/App.swift#L505) | imageProcessing | slider | 亮度 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / brightness |
-| App-084 | [App.swift:506](../Sources/PaperangLab/App.swift#L506) | imageProcessing | slider | 对比度 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / contrast |
-| App-085 | [App.swift:507](../Sources/PaperangLab/App.swift#L507) | imageProcessing | slider | Gamma | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / gamma |
-| App-086 | [App.swift:508](../Sources/PaperangLab/App.swift#L508) | imageProcessing | Toggle | 黑白反相 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / invert |
-| App-087 | [App.swift:509](../Sources/PaperangLab/App.swift#L509) | imageProcessing | Text | 文字、线稿适合阈值；照片可尝试抖动。预览和实际发送共用同一份最终位图。 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceImage.cs |
-| App-088 | [App.swift:513](../Sources/PaperangLab/App.swift#L513) | imageProcessing | Label | 黑白处理 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceImage.cs |
-| App-089 | [App.swift:522](../Sources/PaperangLab/App.swift#L522) | output | integer | 打印浓度 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / density |
-| App-090 | [App.swift:523](../Sources/PaperangLab/App.swift#L523) | output | integer | 份数 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / copies |
-| App-091 | [App.swift:524](../Sources/PaperangLab/App.swift#L524) | output | integer | 打印前送纸 行 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / before |
-| App-092 | [App.swift:525](../Sources/PaperangLab/App.swift#L525) | output | integer | 打印后送纸 行 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / feed |
-| App-093 | [App.swift:526](../Sources/PaperangLab/App.swift#L526) | output | Toggle | 每份后都送纸 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / between |
-| App-094 | [App.swift:527](../Sources/PaperangLab/App.swift#L527) | output | Text | 关闭时仅在整批末尾送纸。推荐浓度100、批后送纸160行。 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / LocalPrintOptions.cs |
-| App-095 | [App.swift:528](../Sources/PaperangLab/App.swift#L528) | output | Button | 仅应用浓度并回读 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / LocalPrintOptions.cs |
-| App-096 | [App.swift:532](../Sources/PaperangLab/App.swift#L532) | output | Label | 打印与送纸 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / LocalPrintOptions.cs |
-| App-097 | [App.swift:541](../Sources/PaperangLab/App.swift#L541) | footer | ProgressView | ProgressView(value: lab.progress) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
-| App-098 | [App.swift:542](../Sources/PaperangLab/App.swift#L542) | footer | Text | Text(lab.jobStatus).font(.caption) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
-| App-099 | [App.swift:545](../Sources/PaperangLab/App.swift#L545) | footer | Label | checkmark.circle | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
-| App-100 | [App.swift:550](../Sources/PaperangLab/App.swift#L550) | footer | Button | 仅送纸 \(lab.settings.feedAfter)行 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
-| App-101 | [App.swift:554](../Sources/PaperangLab/App.swift#L554) | footer | Button | 停止并断开 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
-| App-102 | [App.swift:556](../Sources/PaperangLab/App.swift#L556) | footer | Button | 打印 \(lab.settings.copies)份 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
-| App-103 | [App.swift:559](../Sources/PaperangLab/App.swift#L559) | footer | Text | 停止会阻止后续发送，无法撤回已进入打印机的内容。 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
-| App-104 | [App.swift:569](../Sources/PaperangLab/App.swift#L569) | devices | Button | 扫描中… | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-105 | [App.swift:570](../Sources/PaperangLab/App.swift#L570) | devices | Button | 重新初始化扫描 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-106 | [App.swift:571](../Sources/PaperangLab/App.swift#L571) | devices | Button | 刷新电量与纸仓 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / BuildPrinter：独立刷新与实时状态 |
-| App-107 | [App.swift:572](../Sources/PaperangLab/App.swift#L572) | devices | Toggle | 展示全部蓝牙设备 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-108 | [App.swift:574](../Sources/PaperangLab/App.swift#L574) | devices | Text | Text(lab.scanSummary).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-109 | [App.swift:575](../Sources/PaperangLab/App.swift#L575) | devices | List | List(lab.visibleDevices) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-110 | [App.swift:583](../Sources/PaperangLab/App.swift#L583) | devices | Text | Text(d.name).font(.headline) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-111 | [App.swift:584](../Sources/PaperangLab/App.swift#L584) | devices | Text |  · 信号 \(d.rssi) dBm | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-112 | [App.swift:586](../Sources/PaperangLab/App.swift#L586) | devices | Text | Text(d.id.uuidString).font(.caption.monospaced()).textSelection(.enabled) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-113 | [App.swift:589](../Sources/PaperangLab/App.swift#L589) | devices | Button | 连接 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-114 | [App.swift:595](../Sources/PaperangLab/App.swift#L595) | devices | GroupBox | 当前设备 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-115 | [App.swift:599](../Sources/PaperangLab/App.swift#L599) | devices | Text | Text(lab.connectedName).font(.headline) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-116 | [App.swift:600](../Sources/PaperangLab/App.swift#L600) | devices | Text | Text(lab.mediaSummary) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-117 | [App.swift:601](../Sources/PaperangLab/App.swift#L601) | devices | Text | Text(lab.batterySummary) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-118 | [App.swift:602](../Sources/PaperangLab/App.swift#L602) | devices | Text | 充电：暂无独立实时字段 · LED控制：当前协议未确认 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-119 | [App.swift:603](../Sources/PaperangLab/App.swift#L603) | devices | Text | 更多原始字段与GATT信息可在左侧开启工程界面查看。 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
-| App-120 | [App.swift:612](../Sources/PaperangLab/App.swift#L612) | history | Text | 仅保存当前会话最近30项，不会自动重打失败任务。 | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
-| App-121 | [App.swift:615](../Sources/PaperangLab/App.swift#L615) | history | Text | 在工作台完成预览后发送一批打印 | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
-| App-122 | [App.swift:619](../Sources/PaperangLab/App.swift#L619) | history | List | List(lab.jobs.reversed()) | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
-| App-123 | [App.swift:626](../Sources/PaperangLab/App.swift#L626) | history | Text | Text(j.title).bold() | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
-| App-124 | [App.swift:628](../Sources/PaperangLab/App.swift#L628) | history | Text | Text(j.date, style: .time) | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
-| App-125 | [App.swift:630](../Sources/PaperangLab/App.swift#L630) | history | Text | Text(j.detail) | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
-| App-126 | [App.swift:631](../Sources/PaperangLab/App.swift#L631) | history | Text | Text(j.status).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
-| App-127 | [App.swift:641](../Sources/PaperangLab/App.swift#L641) | engineering | Picker | 工程页面 | 模块已定位，逐项行为待核对 | EngineeringPage.cs |
-| App-128 | [App.swift:645](../Sources/PaperangLab/App.swift#L645) | engineering | Text | Text($0) | 模块已定位，逐项行为待核对 | EngineeringPage.cs |
-| App-129 | [App.swift:664](../Sources/PaperangLab/App.swift#L664) | fields | Button | 读取全部已知GET | 有对应实现，未逐控件验收 | EngineeringPage.cs / BuildEngineering |
-| App-130 | [App.swift:665](../Sources/PaperangLab/App.swift#L665) | fields | Button | 导出会话JSON | 有对应实现，未逐控件验收 | EngineeringPage.cs：字段、任务、传输参数与收发帧记录 |
-| App-131 | [App.swift:670](../Sources/PaperangLab/App.swift#L670) | fields | TableColumn | 字段 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
-| App-132 | [App.swift:672](../Sources/PaperangLab/App.swift#L672) | fields | Text | Text($0.title) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
-| App-133 | [App.swift:674](../Sources/PaperangLab/App.swift#L674) | fields | TableColumn | 值 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
-| App-134 | [App.swift:676](../Sources/PaperangLab/App.swift#L676) | fields | Text | Text($0.value).textSelection(.enabled) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
-| App-135 | [App.swift:678](../Sources/PaperangLab/App.swift#L678) | fields | TableColumn | 原始载荷 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
-| App-136 | [App.swift:680](../Sources/PaperangLab/App.swift#L680) | fields | Text | Text($0.raw).font(.caption.monospaced()).textSelection(.enabled) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
-| App-137 | [App.swift:682](../Sources/PaperangLab/App.swift#L682) | fields | TableColumn | 采样时间 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
-| App-138 | [App.swift:684](../Sources/PaperangLab/App.swift#L684) | fields | Text | Text($0.time, style: .time) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
-| App-139 | [App.swift:691](../Sources/PaperangLab/App.swift#L691) | fields | Text | \n | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
-| App-140 | [App.swift:695](../Sources/PaperangLab/App.swift#L695) | fields | Text | ACK不是测量值。开盖位0010、合盖时缺纸位0001已在本机对照确认；其他位不猜测。ISSC/BT5050为蓝牙模块信息。 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
-| App-141 | [App.swift:703](../Sources/PaperangLab/App.swift#L703) | catalog | TextField | 搜索命令、说明、验证等级 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
-| App-142 | [App.swift:704](../Sources/PaperangLab/App.swift#L704) | catalog | List | List( Command.all.filter { lab.search.isEmpty | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
-| App-143 | [App.swift:717](../Sources/PaperangLab/App.swift#L717) | catalog | Text | Text(c.label).font(.headline.monospaced()) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
-| App-144 | [App.swift:719](../Sources/PaperangLab/App.swift#L719) | catalog | Text | Text(c.kind) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
-| App-145 | [App.swift:720](../Sources/PaperangLab/App.swift#L720) | catalog | Text | Text(c.evidence).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
-| App-146 | [App.swift:722](../Sources/PaperangLab/App.swift#L722) | catalog | Text | Text(c.detail).textSelection(.enabled) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
-| App-147 | [App.swift:725](../Sources/PaperangLab/App.swift#L725) | catalog | Button | 查询 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
-| App-148 | [App.swift:733](../Sources/PaperangLab/App.swift#L733) | catalog | Text | 02 cmd index lengthLE payload CRC32LE 03 · CRC会话seed=0 · FF03是额度流控 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
-| App-149 | [App.swift:740](../Sources/PaperangLab/App.swift#L740) | raw | Text | 协议指令工作台 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
-| App-150 | [App.swift:741](../Sources/PaperangLab/App.swift#L741) | raw | Picker | 只读目录 | 有对应实现，未逐控件验收 | EngineeringPage.cs：37 条命令与证据说明，GET 白名单独立限制 |
-| App-151 | [App.swift:748](../Sources/PaperangLab/App.swift#L748) | raw | Text | Text($0.label).tag($0.code) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
-| App-152 | [App.swift:751](../Sources/PaperangLab/App.swift#L751) | raw | Button | 发送GET查询 | 有对应实现，未逐控件验收 | EngineeringPage.cs / ReadDevice |
-| App-153 | [App.swift:754](../Sources/PaperangLab/App.swift#L754) | raw | TextField | 命令，例如04 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
-| App-154 | [App.swift:755](../Sources/PaperangLab/App.swift#L755) | raw | TextField | 载荷，例如01 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
-| App-155 | [App.swift:757](../Sources/PaperangLab/App.swift#L757) | raw | Toggle | 解锁工程参数写入（每次发送前仍确认） | 有对应实现，未逐控件验收 | EngineeringPage.cs + P2Engineering.cs：相同 8 类写命令及载荷限制 |
-| App-156 | [App.swift:758](../Sources/PaperangLab/App.swift#L758) | raw | Text | GET固定载荷01。已开放19浓度、1A送纸、1E关机时间、27间隙、2C纸张类型、14工厂模式、1B/22测试页的格式校验。工厂模式/间隙语义未验证，可能改变持久参数。固件更新、压缩位图及未知指令不开放。 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
-| App-157 | [App.swift:761](../Sources/PaperangLab/App.swift#L761) | raw | Button | 构造帧并发送一次 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
-| App-158 | [App.swift:771](../Sources/PaperangLab/App.swift#L771) | transport | Text | 这些参数影响实际分包与等待，不改变576点打印头宽度。默认值来自本机已成功路径。 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / EngineeringPage.cs / P2Session.cs / UsbP2Session.cs |
-| App-159 | [App.swift:772](../Sources/PaperangLab/App.swift#L772) | transport | integer | 图像载荷 bytes（72的倍数） | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferFrame + P2Session/UsbP2Session |
-| App-160 | [App.swift:773](../Sources/PaperangLab/App.swift#L773) | transport | integer | BLE分段上限 bytes | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferChunk + P2Session |
-| App-161 | [App.swift:774](../Sources/PaperangLab/App.swift#L774) | transport | integer | BLE写入间隔 ms | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferWrite + P2Session |
-| App-162 | [App.swift:775](../Sources/PaperangLab/App.swift#L775) | transport | integer | 图像帧间隔 ms | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferPause |
-| App-163 | [App.swift:776](../Sources/PaperangLab/App.swift#L776) | transport | integer | 单命令超时 秒 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferTimeout |
-| App-164 | [App.swift:777](../Sources/PaperangLab/App.swift#L777) | transport | integer | 每份数据后等待 秒 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferFinish |
-| App-165 | [App.swift:778](../Sources/PaperangLab/App.swift#L778) | transport | Text | 设备报告最大写入 \(lab.packetLimit) bytes；实际取设备与用户上限中的较小值。协议握手和CRC固定使用已验证参数，不接受无依据的宽度/固件修改。 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / EngineeringPage.cs / P2Session.cs / UsbP2Session.cs |
-| App-166 | [App.swift:779](../Sources/PaperangLab/App.swift#L779) | transport | Button | 导出完整参数预设 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / EngineeringPage.cs / P2Session.cs / UsbP2Session.cs |
-| App-167 | [App.swift:789](../Sources/PaperangLab/App.swift#L789) | logView | TextField | 过滤日志 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-168 | [App.swift:790](../Sources/PaperangLab/App.swift#L790) | logView | Button | 导出JSON | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-169 | [App.swift:791](../Sources/PaperangLab/App.swift#L791) | logView | Button | 清空显示 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-170 | [App.swift:810](../Sources/PaperangLab/App.swift#L810) | logView | Text | Text(r.time, style: .time).frame(width: 75, alignment: .leading) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-171 | [App.swift:811](../Sources/PaperangLab/App.swift#L811) | logView | Text | ERROR | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-172 | [App.swift:813](../Sources/PaperangLab/App.swift#L813) | logView | Text | Text(r.text).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-173 | [App.swift:818](../Sources/PaperangLab/App.swift#L818) | logView | Text | 最新日志在上 · 最近4000条 · 完整帧、BLE分段、原始通知、CRC与错误 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-174 | [App.swift:821](../Sources/PaperangLab/App.swift#L821) | logView | slider | slider(_ title: String, value: Binding<Double>, range: ClosedRange<Double>, step: Double) -> some View | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-175 | [App.swift:827](../Sources/PaperangLab/App.swift#L827) | logView | Text | Text(title) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-176 | [App.swift:829](../Sources/PaperangLab/App.swift#L829) | logView | Text | Text(value.wrappedValue.formatted(.number.precision(.fractionLength(step < 1 ? 1 : 0)))) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-177 | [App.swift:832](../Sources/PaperangLab/App.swift#L832) | logView | Slider | Slider(value: value, in: range, step: step) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-178 | [App.swift:835](../Sources/PaperangLab/App.swift#L835) | logView | integer | integer(_ title: String, value: Binding<Int>, range: ClosedRange<Int>, step: Int = 1) -> some View | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-179 | [App.swift:839](../Sources/PaperangLab/App.swift#L839) | logView | Text | Text(title) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-180 | [App.swift:841](../Sources/PaperangLab/App.swift#L841) | logView | TextField |  | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
-| App-181 | [App.swift:843](../Sources/PaperangLab/App.swift#L843) | logView | Stepper |  | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-007 | [App.swift:101](../Sources/PaperangLab/App.swift#L101) | body | Label | Label { | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-008 | [App.swift:102](../Sources/PaperangLab/App.swift#L102) | body | Text | Paperang Studio | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-009 | [App.swift:107](../Sources/PaperangLab/App.swift#L107) | body | List | List(selection: $lab.page) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-010 | [App.swift:109](../Sources/PaperangLab/App.swift#L109) | body | Label | Print workspace | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-011 | [App.swift:110](../Sources/PaperangLab/App.swift#L110) | body | Label | Printer | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-012 | [App.swift:111](../Sources/PaperangLab/App.swift#L111) | body | Label | Print history | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-013 | [App.swift:112](../Sources/PaperangLab/App.swift#L112) | body | Label | Paper terminal | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-014 | [App.swift:113](../Sources/PaperangLab/App.swift#L113) | body | Label | Local API | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-015 | [App.swift:114](../Sources/PaperangLab/App.swift#L114) | body | Label | Remote printing | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-016 | [App.swift:117](../Sources/PaperangLab/App.swift#L117) | body | Label | Engineering | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-017 | [App.swift:123](../Sources/PaperangLab/App.swift#L123) | body | Label | Preferences | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-018 | [App.swift:124](../Sources/PaperangLab/App.swift#L124) | body | Toggle | 显示工程界面 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-019 | [App.swift:133](../Sources/PaperangLab/App.swift#L133) | body | Toggle | 全局允许耗纸 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-020 | [App.swift:146](../Sources/PaperangLab/App.swift#L146) | body | Text | 工作台 · 终端 · 远程 · API · 送纸已允许 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-021 | [App.swift:149](../Sources/PaperangLab/App.swift#L149) | body | Label | Disconnected | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-022 | [App.swift:153](../Sources/PaperangLab/App.swift#L153) | body | Text | Text(lab.state).font(.caption).textSelection(.enabled) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-023 | [App.swift:154](../Sources/PaperangLab/App.swift#L154) | body | Text | Text(lab.batterySummary).font(.caption) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-024 | [App.swift:157](../Sources/PaperangLab/App.swift#L157) | body | Button | 刷新状态 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / BuildPrinter + RefreshSession |
+| App-025 | [App.swift:158](../Sources/PaperangLab/App.swift#L158) | body | Button | 断开连接 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / BuildPrinter + ClientHost.DisconnectAsync |
+| App-026 | [App.swift:161](../Sources/PaperangLab/App.swift#L161) | body | Button | Connect printer | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-027 | [App.swift:167](../Sources/PaperangLab/App.swift#L167) | body | Button | 进入托盘模式 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-028 | [App.swift:168](../Sources/PaperangLab/App.swift#L168) | body | Text | v | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-029 | [App.swift:169](../Sources/PaperangLab/App.swift#L169) | body | Text | Text(AppIdentity.copyright).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-030 | [App.swift:179](../Sources/PaperangLab/App.swift#L179) | body | Label | exclamationmark.triangle.fill | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-031 | [App.swift:186](../Sources/PaperangLab/App.swift#L186) | body | Text | Text(lab.notice).font(.callout).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceDesk.cs / PreferencesPage.cs |
+| App-032 | [App.swift:218](../Sources/PaperangLab/App.swift#L218) | header | Text | Text(language.label(pageTitle)).font(.system(.largeTitle, design: .serif).weight(.medium)).accessibilityAddTraits(.isHea | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / ClientHost.cs |
+| App-033 | [App.swift:219](../Sources/PaperangLab/App.swift#L219) | header | Text | Text(pageSubtitle).font(.callout).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / ClientHost.cs |
+| App-034 | [App.swift:224](../Sources/PaperangLab/App.swift#L224) | header | ProgressView | 正在处理打印机操作 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / ClientHost.cs |
+| App-035 | [App.swift:278](../Sources/PaperangLab/App.swift#L278) | workspace | Menu | 快捷预设 | 有对应实现，未逐控件验收 | WorkspaceDesk.cs / quickPreset |
+| App-036 | [App.swift:281](../Sources/PaperangLab/App.swift#L281) | workspace | Button | Button(name) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
+| App-037 | [App.swift:286](../Sources/PaperangLab/App.swift#L286) | workspace | Button | 导入预设 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / PresetFile |
+| App-038 | [App.swift:287](../Sources/PaperangLab/App.swift#L287) | workspace | Button | 保存预设 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / PresetFile |
+| App-039 | [App.swift:289](../Sources/PaperangLab/App.swift#L289) | workspace | Text | Text(lab.mediaSummary).font(.caption).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
+| App-040 | [App.swift:313](../Sources/PaperangLab/App.swift#L313) | workspace | Label | Print preview | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
+| App-041 | [App.swift:317](../Sources/PaperangLab/App.swift#L317) | workspace | ProgressView | ProgressView().controlSize(.small) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
+| App-042 | [App.swift:320](../Sources/PaperangLab/App.swift#L320) | workspace | Text | Text(lab.previewSummary).font(.caption.monospaced()).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
+| App-043 | [App.swift:323](../Sources/PaperangLab/App.swift#L323) | workspace | Text | Text(lab.previewError).foregroundStyle(StudioDesign.warning).textSelection(.enabled) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
+| App-044 | [App.swift:343](../Sources/PaperangLab/App.swift#L343) | workspace | Text | 输入文字或导入图片，调整参数后自动更新 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
+| App-045 | [App.swift:348](../Sources/PaperangLab/App.swift#L348) | workspace | Button | 导出PNG | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / Export |
+| App-046 | [App.swift:352](../Sources/PaperangLab/App.swift#L352) | workspace | Button | 导出位图数据 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / Export |
+| App-047 | [App.swift:357](../Sources/PaperangLab/App.swift#L357) | workspace | Text | 1黑0白 · 72字节/行 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceEditing.cs |
+| App-048 | [App.swift:395](../Sources/PaperangLab/App.swift#L395) | input | Picker | 内容 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-049 | [App.swift:397](../Sources/PaperangLab/App.swift#L397) | input | Text | 文字 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-050 | [App.swift:398](../Sources/PaperangLab/App.swift#L398) | input | Text | 图片 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-051 | [App.swift:401](../Sources/PaperangLab/App.swift#L401) | input | Text | 高级排版 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-052 | [App.swift:405](../Sources/PaperangLab/App.swift#L405) | input | Text | 位图 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-053 | [App.swift:410](../Sources/PaperangLab/App.swift#L410) | input | Button | 高级排版… | 有对应实现，未逐控件验收 | WorkspaceDesk.cs / BuildFreeLayout + LayerEditing.cs：可编辑文字、标签、QR、图片；确认/取消草稿 |
+| App-054 | [App.swift:414](../Sources/PaperangLab/App.swift#L414) | input | Button | 插入二维码… | 有对应实现，未逐控件验收 | WorkspaceFiles.cs / Qr：内容格式、纠错、模块形态与外框；18 种组合经独立 ZXing 解码 |
+| App-055 | [App.swift:419](../Sources/PaperangLab/App.swift#L419) | input | Button | 导入位图… | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / Import |
+| App-056 | [App.swift:422](../Sources/PaperangLab/App.swift#L422) | input | Text | Text(lab.importedRasterName).lineLimit(2).textSelection(.enabled) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-057 | [App.swift:423](../Sources/PaperangLab/App.swift#L423) | input | Text | 直接使用原始黑白点阵。请核对右侧预览后打印。 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-058 | [App.swift:427](../Sources/PaperangLab/App.swift#L427) | input | TextEditor | 支持中文、换行和自动折行；最多10000字符，最终高度不超过1400像素。 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-059 | [App.swift:429](../Sources/PaperangLab/App.swift#L429) | input | Text | 支持中文、换行和自动折行；最多10000字符，最终高度不超过1400像素。 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-060 | [App.swift:432](../Sources/PaperangLab/App.swift#L432) | input | Button | 选择图片… | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / Import |
+| App-061 | [App.swift:433](../Sources/PaperangLab/App.swift#L433) | input | Text | Text(lab.imageName).lineLimit(2).textSelection(.enabled) | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-062 | [App.swift:434](../Sources/PaperangLab/App.swift#L434) | input | Text | PNG / JPEG / HEIC / TIFF / BMP / GIF首帧，透明区域先合成白底，自动处理照片方向。 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-063 | [App.swift:440](../Sources/PaperangLab/App.swift#L440) | input | Label | 打印内容 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / WorkspaceFiles.cs / LayerEditing.cs |
+| App-064 | [App.swift:451](../Sources/PaperangLab/App.swift#L451) | layout | SystemFontPicker | SystemFontPicker(selection: $lab.settings.fontName) | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
+| App-065 | [App.swift:452](../Sources/PaperangLab/App.swift#L452) | layout | slider | 字号 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / font |
+| App-066 | [App.swift:453](../Sources/PaperangLab/App.swift#L453) | layout | Toggle | 粗体 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / bold |
+| App-067 | [App.swift:454](../Sources/PaperangLab/App.swift#L454) | layout | slider | 行间距 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / spacing |
+| App-068 | [App.swift:457](../Sources/PaperangLab/App.swift#L457) | layout | Picker | 缩放方式 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / imageFit |
+| App-069 | [App.swift:461](../Sources/PaperangLab/App.swift#L461) | layout | Text | Text($0) | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
+| App-070 | [App.swift:464](../Sources/PaperangLab/App.swift#L464) | layout | Picker | 旋转 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / rotation |
+| App-071 | [App.swift:468](../Sources/PaperangLab/App.swift#L468) | layout | Text | \($0)° | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
+| App-072 | [App.swift:473](../Sources/PaperangLab/App.swift#L473) | layout | integer | 裁切高度 px | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / cropHeight |
+| App-073 | [App.swift:476](../Sources/PaperangLab/App.swift#L476) | layout | Picker | 对齐 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / alignment |
+| App-074 | [App.swift:480](../Sources/PaperangLab/App.swift#L480) | layout | Text | Text($0) | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
+| App-075 | [App.swift:483](../Sources/PaperangLab/App.swift#L483) | layout | integer | 左右最小边距 px | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / margin |
+| App-076 | [App.swift:484](../Sources/PaperangLab/App.swift#L484) | layout | integer | 上下边距 px | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / marginY |
+| App-077 | [App.swift:485](../Sources/PaperangLab/App.swift#L485) | layout | integer | 内容宽度 px | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / contentWidth |
+| App-078 | [App.swift:486](../Sources/PaperangLab/App.swift#L486) | layout | Text | 左右边距×2 + 内容宽度 ≤ 576。超出时暂停打印并显示原因，不会静默改变宽度。 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
+| App-079 | [App.swift:490](../Sources/PaperangLab/App.swift#L490) | layout | Label | 排版与尺寸 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceDesk.cs |
+| App-080 | [App.swift:499](../Sources/PaperangLab/App.swift#L499) | imageProcessing | Picker | 黑白方式 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / conversion |
+| App-081 | [App.swift:503](../Sources/PaperangLab/App.swift#L503) | imageProcessing | Text | Text($0) | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceImage.cs |
+| App-082 | [App.swift:506](../Sources/PaperangLab/App.swift#L506) | imageProcessing | slider | 黑白阈值 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / threshold |
+| App-083 | [App.swift:507](../Sources/PaperangLab/App.swift#L507) | imageProcessing | slider | 亮度 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / brightness |
+| App-084 | [App.swift:508](../Sources/PaperangLab/App.swift#L508) | imageProcessing | slider | 对比度 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / contrast |
+| App-085 | [App.swift:509](../Sources/PaperangLab/App.swift#L509) | imageProcessing | slider | Gamma | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / gamma |
+| App-086 | [App.swift:510](../Sources/PaperangLab/App.swift#L510) | imageProcessing | Toggle | 黑白反相 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / invert |
+| App-087 | [App.swift:511](../Sources/PaperangLab/App.swift#L511) | imageProcessing | Text | 文字、线稿适合阈值；照片可尝试抖动。预览和实际发送共用同一份最终位图。 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceImage.cs |
+| App-088 | [App.swift:515](../Sources/PaperangLab/App.swift#L515) | imageProcessing | Label | 黑白处理 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / WorkspaceImage.cs |
+| App-089 | [App.swift:524](../Sources/PaperangLab/App.swift#L524) | output | integer | 打印浓度 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / density |
+| App-090 | [App.swift:525](../Sources/PaperangLab/App.swift#L525) | output | integer | 份数 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / copies |
+| App-091 | [App.swift:526](../Sources/PaperangLab/App.swift#L526) | output | integer | 打印前送纸 行 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / before |
+| App-092 | [App.swift:527](../Sources/PaperangLab/App.swift#L527) | output | integer | 打印后送纸 行 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / feed |
+| App-093 | [App.swift:528](../Sources/PaperangLab/App.swift#L528) | output | Toggle | 每份后都送纸 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / between |
+| App-094 | [App.swift:529](../Sources/PaperangLab/App.swift#L529) | output | Text | 关闭时仅在整批末尾送纸。推荐浓度100、批后送纸160行。 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / LocalPrintOptions.cs |
+| App-095 | [App.swift:530](../Sources/PaperangLab/App.swift#L530) | output | Button | 仅应用浓度并回读 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / LocalPrintOptions.cs |
+| App-096 | [App.swift:534](../Sources/PaperangLab/App.swift#L534) | output | Label | 打印与送纸 | 模块已定位，逐项行为待核对 | WorkspaceWindow.cs / LocalPrintOptions.cs |
+| App-097 | [App.swift:543](../Sources/PaperangLab/App.swift#L543) | footer | ProgressView | ProgressView(value: lab.progress) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
+| App-098 | [App.swift:544](../Sources/PaperangLab/App.swift#L544) | footer | Text | Text(lab.jobStatus).font(.caption) | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
+| App-099 | [App.swift:547](../Sources/PaperangLab/App.swift#L547) | footer | Label | checkmark.circle | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
+| App-100 | [App.swift:552](../Sources/PaperangLab/App.swift#L552) | footer | Button | 仅送纸 \(lab.settings.feedAfter)行 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
+| App-101 | [App.swift:556](../Sources/PaperangLab/App.swift#L556) | footer | Button | 停止并断开 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
+| App-102 | [App.swift:558](../Sources/PaperangLab/App.swift#L558) | footer | Button | 打印 \(lab.settings.copies)份 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
+| App-103 | [App.swift:561](../Sources/PaperangLab/App.swift#L561) | footer | Text | 停止会阻止后续发送，无法撤回已进入打印机的内容。 | 模块已定位，逐项行为待核对 | WorkspaceDesk.cs / WorkspaceWindow.cs |
+| App-104 | [App.swift:571](../Sources/PaperangLab/App.swift#L571) | devices | Button | 扫描中… | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-105 | [App.swift:572](../Sources/PaperangLab/App.swift#L572) | devices | Button | 重新初始化扫描 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-106 | [App.swift:573](../Sources/PaperangLab/App.swift#L573) | devices | Button | 刷新电量与纸仓 | 有对应实现，未逐控件验收 | WorkspaceWindow.cs / BuildPrinter：独立刷新与实时状态 |
+| App-107 | [App.swift:574](../Sources/PaperangLab/App.swift#L574) | devices | Toggle | 展示全部蓝牙设备 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-108 | [App.swift:576](../Sources/PaperangLab/App.swift#L576) | devices | Text | Text(lab.scanSummary).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-109 | [App.swift:577](../Sources/PaperangLab/App.swift#L577) | devices | List | List(lab.visibleDevices) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-110 | [App.swift:585](../Sources/PaperangLab/App.swift#L585) | devices | Text | Text(d.name).font(.headline) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-111 | [App.swift:586](../Sources/PaperangLab/App.swift#L586) | devices | Text |  · 信号 \(d.rssi) dBm | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-112 | [App.swift:588](../Sources/PaperangLab/App.swift#L588) | devices | Text | Text(d.id.uuidString).font(.caption.monospaced()).textSelection(.enabled) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-113 | [App.swift:591](../Sources/PaperangLab/App.swift#L591) | devices | Button | 连接 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-114 | [App.swift:597](../Sources/PaperangLab/App.swift#L597) | devices | GroupBox | 当前设备 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-115 | [App.swift:601](../Sources/PaperangLab/App.swift#L601) | devices | Text | Text(lab.connectedName).font(.headline) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-116 | [App.swift:602](../Sources/PaperangLab/App.swift#L602) | devices | Text | Text(lab.mediaSummary) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-117 | [App.swift:603](../Sources/PaperangLab/App.swift#L603) | devices | Text | Text(lab.batterySummary) | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-118 | [App.swift:604](../Sources/PaperangLab/App.swift#L604) | devices | Text | 充电：暂无独立实时字段 · LED控制：当前协议未确认 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-119 | [App.swift:605](../Sources/PaperangLab/App.swift#L605) | devices | Text | 更多原始字段与GATT信息可在左侧开启工程界面查看。 | 模块已定位，逐项行为待核对 | PrinterDiscovery.cs / ClientHost.cs / BlePrinter.cs / WorkspaceFlowChecks.cs（实时发现与扫描中选择） |
+| App-120 | [App.swift:614](../Sources/PaperangLab/App.swift#L614) | history | Text | 仅保存当前会话最近30项，不会自动重打失败任务。 | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
+| App-121 | [App.swift:617](../Sources/PaperangLab/App.swift#L617) | history | Text | 在工作台完成预览后发送一批打印 | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
+| App-122 | [App.swift:621](../Sources/PaperangLab/App.swift#L621) | history | List | List(lab.jobs.reversed()) | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
+| App-123 | [App.swift:628](../Sources/PaperangLab/App.swift#L628) | history | Text | Text(j.title).bold() | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
+| App-124 | [App.swift:630](../Sources/PaperangLab/App.swift#L630) | history | Text | Text(j.date, style: .time) | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
+| App-125 | [App.swift:632](../Sources/PaperangLab/App.swift#L632) | history | Text | Text(j.detail) | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
+| App-126 | [App.swift:633](../Sources/PaperangLab/App.swift#L633) | history | Text | Text(j.status).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | WorkspaceLibrary.cs / WorkspaceWindow.cs |
+| App-127 | [App.swift:643](../Sources/PaperangLab/App.swift#L643) | engineering | Picker | 工程页面 | 模块已定位，逐项行为待核对 | EngineeringPage.cs |
+| App-128 | [App.swift:647](../Sources/PaperangLab/App.swift#L647) | engineering | Text | Text($0) | 模块已定位，逐项行为待核对 | EngineeringPage.cs |
+| App-129 | [App.swift:666](../Sources/PaperangLab/App.swift#L666) | fields | Button | 读取全部已知GET | 有对应实现，未逐控件验收 | EngineeringPage.cs / BuildEngineering |
+| App-130 | [App.swift:667](../Sources/PaperangLab/App.swift#L667) | fields | Button | 导出会话JSON | 有对应实现，未逐控件验收 | EngineeringPage.cs：字段、任务、传输参数与收发帧记录 |
+| App-131 | [App.swift:672](../Sources/PaperangLab/App.swift#L672) | fields | TableColumn | 字段 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
+| App-132 | [App.swift:674](../Sources/PaperangLab/App.swift#L674) | fields | Text | Text($0.title) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
+| App-133 | [App.swift:676](../Sources/PaperangLab/App.swift#L676) | fields | TableColumn | 值 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
+| App-134 | [App.swift:678](../Sources/PaperangLab/App.swift#L678) | fields | Text | Text($0.value).textSelection(.enabled) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
+| App-135 | [App.swift:680](../Sources/PaperangLab/App.swift#L680) | fields | TableColumn | 原始载荷 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
+| App-136 | [App.swift:682](../Sources/PaperangLab/App.swift#L682) | fields | Text | Text($0.raw).font(.caption.monospaced()).textSelection(.enabled) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
+| App-137 | [App.swift:684](../Sources/PaperangLab/App.swift#L684) | fields | TableColumn | 采样时间 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
+| App-138 | [App.swift:686](../Sources/PaperangLab/App.swift#L686) | fields | Text | Text($0.time, style: .time) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
+| App-139 | [App.swift:693](../Sources/PaperangLab/App.swift#L693) | fields | Text | \n | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
+| App-140 | [App.swift:697](../Sources/PaperangLab/App.swift#L697) | fields | Text | ACK不是测量值。开盖位0010、合盖时缺纸位0001已在本机对照确认；其他位不猜测。ISSC/BT5050为蓝牙模块信息。 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Queries.cs |
+| App-141 | [App.swift:705](../Sources/PaperangLab/App.swift#L705) | catalog | TextField | 搜索命令、说明、验证等级 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
+| App-142 | [App.swift:706](../Sources/PaperangLab/App.swift#L706) | catalog | List | List( Command.all.filter { lab.search.isEmpty | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
+| App-143 | [App.swift:719](../Sources/PaperangLab/App.swift#L719) | catalog | Text | Text(c.label).font(.headline.monospaced()) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
+| App-144 | [App.swift:721](../Sources/PaperangLab/App.swift#L721) | catalog | Text | Text(c.kind) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
+| App-145 | [App.swift:722](../Sources/PaperangLab/App.swift#L722) | catalog | Text | Text(c.evidence).foregroundStyle(.secondary) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
+| App-146 | [App.swift:724](../Sources/PaperangLab/App.swift#L724) | catalog | Text | Text(c.detail).textSelection(.enabled) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
+| App-147 | [App.swift:727](../Sources/PaperangLab/App.swift#L727) | catalog | Button | 查询 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
+| App-148 | [App.swift:735](../Sources/PaperangLab/App.swift#L735) | catalog | Text | 02 cmd index lengthLE payload CRC32LE 03 · CRC会话seed=0 · FF03是额度流控 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Command.cs |
+| App-149 | [App.swift:742](../Sources/PaperangLab/App.swift#L742) | raw | Text | 协议指令工作台 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
+| App-150 | [App.swift:743](../Sources/PaperangLab/App.swift#L743) | raw | Picker | 只读目录 | 有对应实现，未逐控件验收 | EngineeringPage.cs：37 条命令与证据说明，GET 白名单独立限制 |
+| App-151 | [App.swift:750](../Sources/PaperangLab/App.swift#L750) | raw | Text | Text($0.label).tag($0.code) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
+| App-152 | [App.swift:753](../Sources/PaperangLab/App.swift#L753) | raw | Button | 发送GET查询 | 有对应实现，未逐控件验收 | EngineeringPage.cs / ReadDevice |
+| App-153 | [App.swift:756](../Sources/PaperangLab/App.swift#L756) | raw | TextField | 命令，例如04 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
+| App-154 | [App.swift:757](../Sources/PaperangLab/App.swift#L757) | raw | TextField | 载荷，例如01 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
+| App-155 | [App.swift:759](../Sources/PaperangLab/App.swift#L759) | raw | Toggle | 解锁工程参数写入（每次发送前仍确认） | 有对应实现，未逐控件验收 | EngineeringPage.cs + P2Engineering.cs：相同 8 类写命令及载荷限制 |
+| App-156 | [App.swift:760](../Sources/PaperangLab/App.swift#L760) | raw | Text | GET固定载荷01。已开放19浓度、1A送纸、1E关机时间、27间隙、2C纸张类型、14工厂模式、1B/22测试页的格式校验。工厂模式/间隙语义未验证，可能改变持久参数。固件更新、压缩位图及未知指令不开放。 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
+| App-157 | [App.swift:763](../Sources/PaperangLab/App.swift#L763) | raw | Button | 构造帧并发送一次 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / P2Engineering.cs |
+| App-158 | [App.swift:773](../Sources/PaperangLab/App.swift#L773) | transport | Text | 这些参数影响实际分包与等待，不改变576点打印头宽度。默认值来自本机已成功路径。 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / EngineeringPage.cs / P2Session.cs / UsbP2Session.cs |
+| App-159 | [App.swift:774](../Sources/PaperangLab/App.swift#L774) | transport | integer | 图像载荷 bytes（72的倍数） | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferFrame + P2Session/UsbP2Session |
+| App-160 | [App.swift:775](../Sources/PaperangLab/App.swift#L775) | transport | integer | BLE分段上限 bytes | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferChunk + P2Session |
+| App-161 | [App.swift:776](../Sources/PaperangLab/App.swift#L776) | transport | integer | BLE写入间隔 ms | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferWrite + P2Session |
+| App-162 | [App.swift:777](../Sources/PaperangLab/App.swift#L777) | transport | integer | 图像帧间隔 ms | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferPause |
+| App-163 | [App.swift:778](../Sources/PaperangLab/App.swift#L778) | transport | integer | 单命令超时 秒 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferTimeout |
+| App-164 | [App.swift:779](../Sources/PaperangLab/App.swift#L779) | transport | integer | 每份数据后等待 秒 | 有对应实现，未逐控件验收 | WorkspaceEditing.cs / transferFinish |
+| App-165 | [App.swift:780](../Sources/PaperangLab/App.swift#L780) | transport | Text | 设备报告最大写入 \(lab.packetLimit) bytes；实际取设备与用户上限中的较小值。协议握手和CRC固定使用已验证参数，不接受无依据的宽度/固件修改。 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / EngineeringPage.cs / P2Session.cs / UsbP2Session.cs |
+| App-166 | [App.swift:781](../Sources/PaperangLab/App.swift#L781) | transport | Button | 导出完整参数预设 | 模块已定位，逐项行为待核对 | WorkspaceEditing.cs / EngineeringPage.cs / P2Session.cs / UsbP2Session.cs |
+| App-167 | [App.swift:791](../Sources/PaperangLab/App.swift#L791) | logView | TextField | 过滤日志 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-168 | [App.swift:792](../Sources/PaperangLab/App.swift#L792) | logView | Button | 导出JSON | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-169 | [App.swift:793](../Sources/PaperangLab/App.swift#L793) | logView | Button | 清空显示 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-170 | [App.swift:812](../Sources/PaperangLab/App.swift#L812) | logView | Text | Text(r.time, style: .time).frame(width: 75, alignment: .leading) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-171 | [App.swift:813](../Sources/PaperangLab/App.swift#L813) | logView | Text | ERROR | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-172 | [App.swift:815](../Sources/PaperangLab/App.swift#L815) | logView | Text | Text(r.text).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-173 | [App.swift:820](../Sources/PaperangLab/App.swift#L820) | logView | Text | 最新日志在上 · 最近4000条 · 完整帧、BLE分段、原始通知、CRC与错误 | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-174 | [App.swift:823](../Sources/PaperangLab/App.swift#L823) | logView | slider | slider(_ title: String, value: Binding<Double>, range: ClosedRange<Double>, step: Double) -> some View | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-175 | [App.swift:829](../Sources/PaperangLab/App.swift#L829) | logView | Text | Text(title) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-176 | [App.swift:831](../Sources/PaperangLab/App.swift#L831) | logView | Text | Text(value.wrappedValue.formatted(.number.precision(.fractionLength(step < 1 ? 1 : 0)))) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-177 | [App.swift:834](../Sources/PaperangLab/App.swift#L834) | logView | Slider | Slider(value: value, in: range, step: step) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-178 | [App.swift:837](../Sources/PaperangLab/App.swift#L837) | logView | integer | integer(_ title: String, value: Binding<Int>, range: ClosedRange<Int>, step: Int = 1) -> some View | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-179 | [App.swift:841](../Sources/PaperangLab/App.swift#L841) | logView | Text | Text(title) | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-180 | [App.swift:843](../Sources/PaperangLab/App.swift#L843) | logView | TextField |  | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
+| App-181 | [App.swift:845](../Sources/PaperangLab/App.swift#L845) | logView | Stepper |  | 模块已定位，逐项行为待核对 | EngineeringPage.cs / ProtocolTrace.cs |
 | PaperEditor-001 | [PaperEditor.swift:30](../Sources/PaperangLab/PaperEditor.swift#L30) | body | Label | chevron.up.chevron.down | 模块已定位，逐项行为待核对 | LayerEditing.cs / WorkspaceDesk.cs / LayerChecks.cs |
 | PaperEditor-002 | [PaperEditor.swift:37](../Sources/PaperangLab/PaperEditor.swift#L37) | body | TextField | 搜索系统字体 | 模块已定位，逐项行为待核对 | LayerEditing.cs / WorkspaceDesk.cs / LayerChecks.cs |
 | PaperEditor-003 | [PaperEditor.swift:43](../Sources/PaperangLab/PaperEditor.swift#L43) | body | Text | 常用字体 | 模块已定位，逐项行为待核对 | LayerEditing.cs / WorkspaceDesk.cs / LayerChecks.cs |

@@ -88,6 +88,7 @@ import PrintCore
 }
 struct Content: View
 {
+	@Environment(\.colorScheme) private var colorScheme
 	@ObservedObject var lab: Lab
 	@AppStorage("studio.language") private var language = StudioLanguage.system
 	private var columns = SwiftUI.State<NavigationSplitViewVisibility>(initialValue: .all)
@@ -117,6 +118,7 @@ struct Content: View
 					}
 				}
 				.listStyle(.inset)
+				.foregroundStyle(colorScheme == .dark ? Color.white : Color.primary)
 				.scrollContentBackground(.hidden)
 				SettingsLink { Label(language.label("Preferences"), systemImage: "gearshape") }
 				Toggle("显示工程界面", isOn: $lab.engineer).onChange(of: lab.engineer)

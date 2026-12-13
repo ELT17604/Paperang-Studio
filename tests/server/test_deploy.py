@@ -17,7 +17,7 @@ from relay import Store
 class DeploymentTests(unittest.TestCase):
 	def setUp(self):
 		self.tmp = tempfile.TemporaryDirectory()
-		self.root = Path(self.tmp.name)
+		self.root = Path(self.tmp.name).resolve()
 		for name in ["config", "data", "docs", "releases", "venvs"]:
 			(self.root / name).mkdir(parents=True)
 		self.source = Path(__file__).resolve().parents[2] / "Server"
