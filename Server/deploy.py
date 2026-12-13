@@ -11,6 +11,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import sqlite3
@@ -123,6 +124,11 @@ class Deployment:
 				raise ValueError("Invalid manifest path")
 			if hashlib.sha256((source / name).read_bytes()).hexdigest() != expected:
 				raise ValueError("Package checksum failed: " + name)
+		version = runtime(source)
+		if version != manifest["version"] or not re.fullmatch(r"\d+\.\d+\.\d+-linuxrelayserver(?:-opt\d+)?", version):
+			raise ValueError("Unexpected Relay runtime version")
+		if not re.fullmatch(r"[0-9a-f]{40}", manifest["source"]):
+			raise ValueError("Expected a pinned source commit")
 		config = json.loads((b / "config/config.json").read_text())
 		database = Path(config["database"])
 		previous = (b / "current").resolve()
@@ -139,7 +145,7 @@ class Deployment:
 		backup.chmod(0o700)
 		print("Protected backup: " + str(backup), flush=True)
 		self.rehearse(backup, source, python, database, config)
-		release = b / "releases" / ("0.3.2-" + manifest["source"][:12])
+		release = b / "releases" / (version.split("-")[0] + "-" + manifest["source"][:12])
 		if release.exists():
 			raise RuntimeError("Release directory already exists; inspect before repeating")
 		shutil.copytree(source, release)

@@ -8,6 +8,10 @@ The current source runtime is `0.3.3-linuxrelayserver`. The patch updates the bu
 
 Requires Python 3.10+, SQLite, argon2-cffi and cryptography. Relay API v2 is incompatible with v0.2.x; old relay /v1 routes return 410. The Mac local API v2 is separate. Receivers use scoped M keys; C administration is available in native clients. Public submissions require a registered browser identity. Explicit A keys cannot read print status; anonymous browser identities and B can read only their own states. Task content is available only in C history or a matching device-scoped active claim (M or proven public-key C).
 
+## Submission page
+
+Use the language menu in the footer to follow the browser or select English, Simplified Chinese, Japanese or Swedish. Switching languages preserves the draft and drawing. Delivery stages describe the receiver’s reports. A sent job does not prove that paper came out.
+
 ## Ubuntu installation
 
 Run the installer from the chosen source tree or extracted release archive. On an existing managed deployment, follow the upgrade section below.

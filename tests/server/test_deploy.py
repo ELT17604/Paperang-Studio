@@ -38,7 +38,7 @@ class DeploymentTests(unittest.TestCase):
 			if p.is_file()
 		}
 		(self.package / "manifest.json").write_text(
-			json.dumps({"files": files, "source": "a" * 40, "version": "0.3.2-linuxrelayserver"})
+			json.dumps({"files": files, "source": "a" * 40, "version": deploy.runtime(self.source)})
 		)
 		root = self.root
 
@@ -70,7 +70,7 @@ class DeploymentTests(unittest.TestCase):
 
 	def test_upgrade_and_program_rollback_keep_new_data(self):
 		self.d.apply()
-		self.assertNotEqual((self.root / "current").resolve(), self.old)
+		self.assertEqual((self.root / "current").resolve().name, deploy.runtime(self.source).split("-")[0] + "-" + "a" * 12)
 		backup = next((self.root / "backups").iterdir())
 		self.d.rollback(backup)
 		self.assertEqual((self.root / "current").resolve(), self.old)
