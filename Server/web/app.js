@@ -91,11 +91,13 @@ const translations = {
 	"rejected": ["已拒绝", "拒否されました", "Avvisad"],
 	"unknown": ["状态未知", "状態不明", "Okänd status"],
 	"Failed to fetch": ["网络请求失败", "通信に失敗しました", "Nätverksfel"],
-	"job_not_found": ["未找到纸条，请检查编号。", "メモが見つかりません。IDを確認してください。", "Lappen hittades inte. Kontrollera ID:t."],
-	"invalid_credential": ["密钥或口令无效。", "キーまたはパスフレーズが無効です。", "Ogiltig nyckel eller lösenfras."],
-	"identity_size_limit": ["内容超过长度上限。", "内容が長すぎます。", "Innehållet är för långt."],
-	"authentication_rate_limited": ["登录过于频繁，请稍后重试。", "しばらくしてから再試行してください。", "För många försök. Försök igen senare."],
-	"identity_or_global_quota_reached": ["已超出配额。", "利用上限に達しました。", "Kvoten är förbrukad."],
+	"csrf_required": ["会话已过期，请刷新页面。", "セッションが切れました。再読み込みしてください。", "Sessionen har gått ut. Ladda om sidan.", "Session expired. Reload the page."],
+	"network_failure": ["无法连接服务器，请检查网络。", "サーバーに接続できません。接続を確認してください。", "Kan inte nå servern. Kontrollera anslutningen.", "Cannot reach the server. Check your connection."],
+	"job_not_found": ["未找到纸条，请检查编号。", "メモが見つかりません。IDを確認してください。", "Lappen hittades inte. Kontrollera ID:t.", "Note not found. Check the ID."],
+	"invalid_credential": ["密钥或口令无效。", "キーまたはパスフレーズが無効です。", "Ogiltig nyckel eller lösenfras.", "Invalid key or passphrase."],
+	"identity_size_limit": ["内容超过长度上限。", "内容が長すぎます。", "Innehållet är för långt.", "Content exceeds the length limit."],
+	"authentication_rate_limited": ["登录过于频繁，请稍后重试。", "しばらくしてから再試行してください。", "För många försök. Försök igen senare.", "Too many sign-in attempts. Try again later."],
+	"identity_or_global_quota_reached": ["已超出配额。", "利用上限に達しました。", "Kvoten är förbrukad.", "Quota reached."],
 };
 const languages = ['zh', 'ja', 'sv', 'en'];
 const picker = $('language');
@@ -160,7 +162,7 @@ async function request(path, body)
 		signal: AbortSignal.timeout(8000),
 		headers: body ? { 'Content-Type': 'application/json', 'X-CSRF-Token': identity?.csrf || '' } : {},
 		body: body ? JSON.stringify(body) : undefined,
-	});
+	}).catch(() => { throw new Error("network_failure"); });
 	const value = await response.json();
 	if (!response.ok)
 	{
