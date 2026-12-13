@@ -4,6 +4,7 @@
 
 ## 当前源码 · EFDS 1.0.2-fix1
 
+- 补齐 MacClient 编辑与工程查询、AndroidClient 排版和蓝牙提示的译文，增加 WinClient 导航、工作台与语言设置的多语言支持。修复 WebPrint 手绘图层名称和 Relay 错误提示。
 - Relay 投稿与查询页增加四种语言。WebPrint 蓝牙错误跟随界面语言，切换外观不再重建编辑器。
 - Web、MacClient、AndroidClient、Windows 与 Relay 界面统一采用 EFDS 1.0.2-fix1 中性石墨色板。
 - 增加 MacClient 与 AndroidClient 的原生外观设置，调整打印工作台、预览与关于页面。

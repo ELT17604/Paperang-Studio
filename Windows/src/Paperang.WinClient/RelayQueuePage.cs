@@ -12,7 +12,7 @@ internal sealed partial class WorkspaceWindow
 	private readonly ComboBox relayFilter = Choice("任务状态", "全部", "待处理", "进行中", "已发送", "纸面完成", "异常", "已拒绝");
 	private readonly TextBox relaySearch = new() { Header = "搜索任务 ID、发送者或摘要" };
 	private readonly ListView relayQueue = new() { Header = "远程任务", MaxHeight = 300 };
-	private readonly TextBox relayDetail = new() { Header = "任务详情", IsReadOnly = true, AcceptsReturn = true,
+	private readonly TextBox relayDetail = new() { Header = StudioLanguage.Text("任务详情"), IsReadOnly = true, AcceptsReturn = true,
 		TextWrapping = TextWrapping.Wrap, MaxHeight = 240 };
 	private readonly Image relayPaper = new() { MaxHeight = 420, Stretch = Microsoft.UI.Xaml.Media.Stretch.Uniform };
 	private RelayJob[] remoteJobs = [];

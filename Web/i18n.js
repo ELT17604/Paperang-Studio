@@ -135,6 +135,16 @@ const messages = {
     "ja": "下",
     "sv": "Nederkant"
   },
+  "Align left": {
+    "zh": "左对齐",
+    "ja": "左揃え",
+    "sv": "Vänsterjustera"
+  },
+  "Align right": {
+    "zh": "右对齐",
+    "ja": "右揃え",
+    "sv": "Högerjustera"
+  },
   "Left": {
     "zh": "左",
     "ja": "左",

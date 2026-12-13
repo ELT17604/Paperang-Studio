@@ -127,19 +127,19 @@ struct TrayMenu: View
 	var body: some View
 	{
 		Text("Paperang Studio v" + AppIdentity.version)
-		Text(lab.trayPrintPaused ? "网络打印已暂停" : "托盘模式 · 自动允许网络打印")
+		Text(lab.trayPrintPaused ? ui("网络打印已暂停") : ui("托盘模式 · 自动允许网络打印"))
 		Divider()
-		Text(lab.ready ? "蓝牙：" + lab.connectedName : "蓝牙：未连接")
-		Text(lab.busy ? "打印：" + lab.jobStatus : "打印：空闲")
-		Text(lab.apiRunning ? "本地 API：127.0.0.1:\(lab.apiPort)" : "本地 API：未监听")
-		Text(lab.relayOnline ? "中转：在线" : "中转：" + (lab.relayRunning ? "连接/重试中" : "未连接"))
+		Text(lab.ready ? "蓝牙：" + lab.connectedName : ui("蓝牙：未连接"))
+		Text(lab.busy ? "打印：" + lab.jobStatus : ui("打印：空闲"))
+		Text(lab.apiRunning ? "本地 API：127.0.0.1:\(lab.apiPort)" : ui("本地 API：未监听"))
+		Text(lab.relayOnline ? ui("中转：在线") : "中转：" + (lab.relayRunning ? ui("连接/重试中") : ui("未连接")))
 		if lab.relayRunning
 		{
-			Text(lab.relayAutoPrint ? "中转自动处理：开启" : "中转自动处理：暂停")
+			Text(lab.relayAutoPrint ? ui("中转自动处理：开启") : ui("中转自动处理：暂停"))
 		}
 		if !lab.relayMessage.isEmpty
 		{
-			Text(lab.relayMessage)
+			Text(ui(lab.relayMessage))
 		}
 		if !lab.notice.isEmpty
 		{
@@ -154,12 +154,12 @@ struct TrayMenu: View
 			Text("警告：中转重连失败，已断开")
 		}
 		Divider()
-		Button(lab.trayPrintPaused ? "恢复网络自动打印" : "暂停网络自动打印")
+		Button(lab.trayPrintPaused ? ui("恢复网络自动打印") : ui("暂停网络自动打印"))
 		{
 			lab.setTrayPrintingPaused(!lab.trayPrintPaused)
 		}
-		Button("复制本地 API 令牌", action: lab.copyAPIToken).disabled(!lab.apiRunning)
-		Button("恢复主界面（退出托盘）")
+		Button(ui("复制本地 API 令牌"), action: lab.copyAPIToken).disabled(!lab.apiRunning)
+		Button(ui("恢复主界面（退出托盘）"))
 		{
 			lab.exitTray()
 			openWindow(id: "main")
@@ -167,8 +167,8 @@ struct TrayMenu: View
 		}.keyboardShortcut("o", modifiers: [.command])
 		Divider()
 		Text(AppIdentity.copyright)
-		Button("检查 GitHub 更新…", action: ReleaseUpdates.check)
-		Button("退出 Paperang Studio")
+		Button(ui("检查 GitHub 更新…"), action: ReleaseUpdates.check)
+		Button(ui("退出 Paperang Studio"))
 		{
 			NSApp.terminate(nil)
 		}.keyboardShortcut("q", modifiers: [.command])

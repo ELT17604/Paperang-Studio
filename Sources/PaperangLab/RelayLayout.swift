@@ -285,7 +285,7 @@ extension Lab
 			return job
 		}
 		return RelayJob(
-			id: String(repeating: "a", count: 40), shortID: "A1B2C3D4E5F6", text: "Hello Paperang!\n这是一条用于设计版式的示例纸条。",
+			id: String(repeating: "a", count: 40), shortID: "A1B2C3D4E5F6", text: "Hello Paperang!\n" + ui("这是一条用于设计版式的示例纸条。"),
 			metadata: [
 				"identity": "Sample visitor", "ip": "192.0.2.1", "userAgent": "Example browser",
 				"browser": ["platform": "Sample device"]
@@ -315,6 +315,7 @@ extension Lab
 
 struct RelayLayoutEditor: View
 {
+	@AppStorage("studio.language") private var displayLanguage = StudioLanguage.system
 	@ObservedObject var lab: Lab
 	@Environment(\.dismiss) private var dismiss
 	@StateObject private var draft: RelayEditorDraft
@@ -339,24 +340,24 @@ struct RelayLayoutEditor: View
 		{
 			HStack
 			{
-				Label("打印样式编辑器", systemImage: "rectangle.3.group").font(.title2)
+				Label(displayLanguage.label("打印样式编辑器"), systemImage: "rectangle.3.group").font(.title2)
 				Spacer()
-				Button("取消")
+				Button(displayLanguage.label("取消"))
 				{
 					dismiss()
 				}
-				Button("保存并应用", action: save).buttonStyle(StudioPrimaryButton())
+				Button(displayLanguage.label("保存并应用"), action: save).buttonStyle(StudioPrimaryButton())
 			}
 			HStack
 			{
-				Picker("模板", selection: $draft.templateID)
+				Picker(displayLanguage.label("模板"), selection: $draft.templateID)
 				{
 					ForEach(draft.templates)
 				{
-					Text($0.name).tag($0.id)
+					Text(displayLanguage.label($0.name)).tag($0.id)
 				} }
-				TextField("模板名称", text: $draft.templates[ti].name).textFieldStyle(.roundedBorder)
-				Button("复制模板")
+				TextField(displayLanguage.label("模板名称"), text: $draft.templates[ti].name).textFieldStyle(.roundedBorder)
+				Button(displayLanguage.label("复制模板"))
 				{
 					guard draft.templates.count < 30 else
 					{
@@ -368,12 +369,12 @@ struct RelayLayoutEditor: View
 					draft.templates.append(copy)
 					draft.templateID = copy.id
 				}
-				Menu("载入预设")
+				Menu(displayLanguage.label("载入预设"))
 				{
 					ForEach(["便签", "小票", "复古电传", "访客纪念"], id: \.self)
 					{
 						name in
-						Button(name)
+						Button(displayLanguage.label(name))
 						{
 							guard draft.templates.count < 30 else
 							{
@@ -385,9 +386,9 @@ struct RelayLayoutEditor: View
 						}
 					}
 				}
-				Button("导入JSON", action: importTemplate)
-				Button("导出JSON", action: exportTemplate)
-				Button("删除模板", role: .destructive)
+				Button(displayLanguage.label("导入JSON"), action: importTemplate)
+				Button(displayLanguage.label("导出JSON"), action: exportTemplate)
+				Button(displayLanguage.label("删除模板"), role: .destructive)
 				{
 					guard draft.templates.count > 1 else
 					{
@@ -401,7 +402,7 @@ struct RelayLayoutEditor: View
 			{
 				VStack(alignment: .leading)
 				{
-					Text("区块（拖动排序）").font(.headline)
+					Text(displayLanguage.label("区块（拖动排序）")).font(.headline)
 					List(selection: $draft.blockID)
 					{
 						ForEach(draft.templates[ti].blocks)
@@ -410,7 +411,7 @@ struct RelayLayoutEditor: View
 							HStack
 							{
 								Image(systemName: b.enabled ? "checkmark.square" : "square")
-								Text(b.kind)
+								Text(displayLanguage.label(b.kind))
 								Spacer()
 								Text(Int(b.size).description).foregroundStyle(.secondary)
 							}.tag(b.id)
@@ -422,12 +423,12 @@ struct RelayLayoutEditor: View
 					}
 					HStack
 					{
-						Menu("添加区块")
+						Menu(displayLanguage.label("添加区块"))
 						{
 							ForEach(RelayBlock.kinds, id: \.self)
 							{
 								kind in
-								Button(kind)
+								Button(displayLanguage.label(kind))
 								{
 									guard draft.templates[ti].blocks.count < 24 else
 									{
@@ -439,7 +440,7 @@ struct RelayLayoutEditor: View
 								}
 							}
 						}
-						Button("删除区块", role: .destructive)
+						Button(displayLanguage.label("删除区块"), role: .destructive)
 						{
 							if let i = draft.templates[ti].blocks.firstIndex(where:
 							{
@@ -456,73 +457,73 @@ struct RelayLayoutEditor: View
 				{
 					VStack(alignment: .leading, spacing: 12)
 					{
-						Text("区块属性").font(.headline)
+						Text(displayLanguage.label("区块属性")).font(.headline)
 						if let bi = draft.templates[ti].blocks.firstIndex(where:
 						{
 							$0.id == draft.blockID
 						})
 						{
-							Toggle("启用", isOn: $draft.templates[ti].blocks[bi].enabled)
-							Picker("内容", selection: $draft.templates[ti].blocks[bi].kind)
+							Toggle(displayLanguage.label("启用"), isOn: $draft.templates[ti].blocks[bi].enabled)
+							Picker(displayLanguage.label("内容"), selection: $draft.templates[ti].blocks[bi].kind)
 							{
 								ForEach(RelayBlock.kinds, id: \.self)
 								{
-									Text($0)
+									Text(displayLanguage.label($0)).tag($0)
 								}
 							}
 							if ["标题", "自定义文字"].contains(draft.templates[ti].blocks[bi].kind)
 							{
 								TextEditor(text: $draft.templates[ti].blocks[bi].text).frame(height: 100).border(
 									.quaternary)
-								Text("变量：{{text}} {{sender}} {{id}} {{time}} {{ip}} {{ua}} {{device}}；id为可打印的短编号。")
+								Text(displayLanguage.label("变量：{{text}} {{sender}} {{id}} {{time}} {{ip}} {{ua}} {{device}}；id为可打印的短编号。"))
 									.font(.caption).foregroundStyle(.secondary)
 							}
 							if draft.templates[ti].blocks[bi].kind == "正文"
 							{
-								Text("正文区块同时接收文字和图片。图片按本区块边距等比适配，说明文字紧随图片；字体与对齐用于文字。关闭正文会同时隐藏图片和说明。").font(.caption)
+								Text(displayLanguage.label("正文区块同时接收文字和图片。图片按本区块边距等比适配，说明文字紧随图片；字体与对齐用于文字。关闭正文会同时隐藏图片和说明。")).font(.caption)
 									.foregroundStyle(.secondary)
 							}
-							Picker("字体", selection: $draft.templates[ti].blocks[bi].font)
+							Picker(displayLanguage.label("字体"), selection: $draft.templates[ti].blocks[bi].font)
 							{
 								ForEach(["PingFang SC", "Menlo", "Helvetica", "Times New Roman"], id: \.self)
 								{
-									Text($0)
+									Text(displayLanguage.label($0)).tag($0)
 								}
 							}
-							Text("字号 \(Int(draft.templates[ti].blocks[bi].size))")
+							Text(displayLanguage.label("字号") + " \(Int(draft.templates[ti].blocks[bi].size))")
 							Slider(value: $draft.templates[ti].blocks[bi].size, in: 8...96, step: 1)
-							Toggle("粗体", isOn: $draft.templates[ti].blocks[bi].bold)
-							Picker("对齐", selection: $draft.templates[ti].blocks[bi].alignment)
+							Toggle(displayLanguage.label("粗体"), isOn: $draft.templates[ti].blocks[bi].bold)
+							Picker(displayLanguage.label("对齐"), selection: $draft.templates[ti].blocks[bi].alignment)
 							{
 								ForEach(["居左", "居中", "居右"], id: \.self)
 								{
-									Text($0)
+									Text(displayLanguage.label($0)).tag($0)
 								}
 							}
 							Stepper(
-								"左右边距：\(draft.templates[ti].blocks[bi].margin)点",
+								displayLanguage.label("左右边距") + " \(draft.templates[ti].blocks[bi].margin) pt",
 								value: $draft.templates[ti].blocks[bi].margin, in: 0...120)
 							Stepper(
-								"上方留白：\(draft.templates[ti].blocks[bi].gap)行",
+								displayLanguage.label("上方留白") + " \(draft.templates[ti].blocks[bi].gap) " + displayLanguage.label("行"),
 								value: $draft.templates[ti].blocks[bi].gap, in: 0...200)
 							HStack
 							{
-								Button("上移")
+								Button(displayLanguage.label("上移"))
 								{
 									moveBlock(-1)
 								}
-								Button("下移")
+								Button(displayLanguage.label("下移"))
 								{
 									moveBlock(1)
 								}
 							}
 						} else
 						{
-							Text("在左侧或纸面选择区块")
+							Text(displayLanguage.label("在左侧或纸面选择区块"))
 						}
 						Divider()
 						Text(draft.message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
-						Text("编辑的是草稿，保存后才用于真实任务。纸面点击选择区块；拖动可调边距和上方留白。长正文会推动后续区块，不会重叠。").font(.caption).foregroundStyle(
+						Text(displayLanguage.label("编辑的是草稿，保存后才用于真实任务。纸面点击选择区块；拖动可调边距和上方留白。长正文会推动后续区块，不会重叠。")).font(.caption).foregroundStyle(
 							.secondary)
 					}.padding()
 				}.frame(minWidth: 240, idealWidth: 270, maxWidth: 340)
@@ -584,7 +585,7 @@ struct RelayLayoutEditor: View
 						($0.raster, $0.gap)
 					})
 					draft.rendered = parts
-					draft.message = "576 × \(total.height)点 · 所见区块与打印使用同一位图合成"
+					draft.message = "576 × \(total.height) pt · " + displayLanguage.label("所见区块与打印使用同一位图合成")
 				} catch
 				{
 					if !Task.isCancelled

@@ -1,0 +1,184 @@
+<resources>
+    <string name="ui_add_to_layout" formatted="false">插入排版</string>
+    <string name="ui_add_to_sheet" formatted="false">添加到纸面</string>
+    <string name="ui_align_left" formatted="false">居左</string>
+    <string name="ui_align_right" formatted="false">居右</string>
+    <string name="ui_alignment" formatted="false">文字对齐</string>
+    <string name="ui_alignment_alt" formatted="false">对齐</string>
+    <string name="ui_allow_access_to_nearby_devices" formatted="false">扫描和连接需要附近设备权限。</string>
+    <string name="ui_apply" formatted="false">应用</string>
+    <string name="ui_apply_and_verify_density" formatted="false">仅应用浓度并回读</string>
+    <string name="ui_asset_name" formatted="false">素材名称</string>
+    <string name="ui_bluetooth_scan_unavailable" formatted="false">蓝牙扫描暂时不可用。</string>
+    <string name="ui_bold" formatted="false">粗体</string>
+    <string name="ui_brightness" formatted="false">亮度</string>
+    <string name="ui_bring_to_front" formatted="false">移到顶层</string>
+    <string name="ui_build_details_unavailable" formatted="false">无法读取构建信息</string>
+    <string name="ui_cancel" formatted="false">取消</string>
+    <string name="ui_cannot_connect_check_bluetooth_and_nearby_device_per" formatted="false">连接无法启动，请检查蓝牙和附近设备权限。</string>
+    <string name="ui_cannot_export_preset" formatted="false">预设导出失败</string>
+    <string name="ui_cannot_load_print_content" formatted="false">无法读取打印内容</string>
+    <string name="ui_cannot_open_editable_job" formatted="false">无法读取可编辑任务</string>
+    <string name="ui_cannot_open_file" formatted="false">无法打开文件</string>
+    <string name="ui_cannot_read_asset" formatted="false">无法读取本地素材</string>
+    <string name="ui_cannot_read_preset" formatted="false">无法读取工作台预设</string>
+    <string name="ui_cannot_restore_job" formatted="false">无法恢复任务</string>
+    <string name="ui_cannot_save_asset_check_storage" formatted="false">无法保存素材，请检查设备存储。</string>
+    <string name="ui_cannot_save_job_check_storage" formatted="false">无法保存打印任务，请检查设备存储。</string>
+    <string name="ui_cannot_save_print_content_check_storage" formatted="false">无法保存打印内容，请检查设备存储。</string>
+    <string name="ui_center" formatted="false">居中</string>
+    <string name="ui_check_bluetooth_and_nearby_device_permissions_before" formatted="false">无法启动扫描，请检查蓝牙和附近设备权限。</string>
+    <string name="ui_check_the_allowed_range" formatted="false">请检查输入范围</string>
+    <string name="ui_choose_a_valid_raster1_json_or_raw_file" formatted="false">导入失败。请选择有效的 raster1 JSON 或 .raw 文件。</string>
+    <string name="ui_choose_an_image_first" formatted="false">请先选择图片</string>
+    <string name="ui_clear" formatted="false">清空</string>
+    <string name="ui_clear_drawing" formatted="false">清空手绘？</string>
+    <string name="ui_confirm_feed" formatted="false">确认送纸</string>
+    <string name="ui_connecting_and_checking_p2" formatted="false">正在连接并核对 P2 型号…</string>
+    <string name="ui_content_type" formatted="false">内容类型</string>
+    <string name="ui_content_width" formatted="false">内容宽度</string>
+    <string name="ui_contrast" formatted="false">对比度（百分比）</string>
+    <string name="ui_conversion" formatted="false">转换方式</string>
+    <string name="ui_copies" formatted="false">份数</string>
+    <string name="ui_correction" formatted="false">纠错等级</string>
+    <string name="ui_create_or_import_a_preview_first" formatted="false">请先生成或导入预览</string>
+    <string name="ui_crop_height_px" formatted="false">裁切高度</string>
+    <string name="ui_crop_to_fill" formatted="false">裁切填满</string>
+    <string name="ui_default" formatted="false">默认</string>
+    <string name="ui_delete" formatted="false">删除</string>
+    <string name="ui_delete_asset" formatted="false">删除素材</string>
+    <string name="ui_delete_asset_alt" formatted="false">删除素材？</string>
+    <string name="ui_delete_layer" formatted="false">删除图层</string>
+    <string name="ui_delete_record" formatted="false">删除记录</string>
+    <string name="ui_delete_selected_layer" formatted="false">删除所选图层？</string>
+    <string name="ui_delete_this_asset" formatted="false">删除这项素材？</string>
+    <string name="ui_delete_this_record_and_its_content" formatted="false">删除这条记录及其打印内容？</string>
+    <string name="ui_deletion_failed_try_again" formatted="false">删除失败，请重试。</string>
+    <string name="ui_density" formatted="false">打印浓度</string>
+    <string name="ui_disconnect_the_current_printer_first" formatted="false">请先断开当前打印机。</string>
+    <string name="ui_disconnected_data_already_received_may_still_print" formatted="false">已断开。打印机已接收的数据可能继续打印。</string>
+    <string name="ui_dots" formatted="false">圆点</string>
+    <string name="ui_drag_objects_or_handles_use_two_fingers_to_pan_or_zo" formatted="false">单指拖对象或圆点，双指平移或缩放纸面。</string>
+    <string name="ui_draw_a_note" formatted="false">手绘纸条</string>
+    <string name="ui_draw_with_a_finger_or_pen_pan_or_zoom_with_two_finge" formatted="false">单指或触控笔绘制 · 双指平移或缩放 · 尺标 mm</string>
+    <string name="ui_drawing_canvas_with_millimeter_rulers" formatted="false">手绘画布，顶部宽度和右侧长度毫米尺标</string>
+    <string name="ui_email" formatted="false">电子邮件</string>
+    <string name="ui_enter_an_asset_name" formatted="false">请输入素材名称</string>
+    <string name="ui_enter_or_import_content_to_preview" formatted="false">输入或导入内容以生成预览。</string>
+    <string name="ui_export_failed" formatted="false">导出失败</string>
+    <string name="ui_export_preset" formatted="false">导出预设</string>
+    <string name="ui_export_preview" formatted="false">导出打印预览</string>
+    <string name="ui_export_raster1_json" formatted="false">导出 raster1 JSON</string>
+    <string name="ui_feed_after_lines" formatted="false">打印后送纸（行）</string>
+    <string name="ui_feed_before_lines" formatted="false">打印前送纸（行）</string>
+    <string name="ui_feed_between_copies" formatted="false">每份之间也送纸</string>
+    <string name="ui_feed_lines" formatted="false">送纸行数</string>
+    <string name="ui_finish_a_drawing_and_tap_save_as_asset" formatted="false">在手绘工作台完成绘制后，点按「存为素材」。</string>
+    <string name="ui_finish_drawing_then_tap_save_as_asset" formatted="false">完成手绘后，点按「存为素材」。</string>
+    <string name="ui_fit_paper" formatted="false">适配宽度</string>
+    <string name="ui_font_and_style" formatted="false">字体与样式</string>
+    <string name="ui_font_family_sans_serif_serif_monospace" formatted="false">字体族（如 sans-serif、serif、monospace）</string>
+    <string name="ui_font_size_dots" formatted="false">字号（点）</string>
+    <string name="ui_gamma" formatted="false">Gamma（百分比）</string>
+    <string name="ui_height" formatted="false">高</string>
+    <string name="ui_image" formatted="false">图片</string>
+    <string name="ui_image_layout" formatted="false">图片排版</string>
+    <string name="ui_image_loaded" formatted="false">已载入图片</string>
+    <string name="ui_image_unreadable_or_too_large" formatted="false">图片无法读取或尺寸过大</string>
+    <string name="ui_import_preset" formatted="false">导入预设</string>
+    <string name="ui_insert_as_illustration" formatted="false">作为插画插入排版</string>
+    <string name="ui_insert_layer" formatted="false">插入图层</string>
+    <string name="ui_invert" formatted="false">反相</string>
+    <string name="ui_italic" formatted="false">斜体</string>
+    <string name="ui_keep_order" formatted="false">保留层级</string>
+    <string name="ui_label" formatted="false">标签</string>
+    <string name="ui_layer_order" formatted="false">图层顺序</string>
+    <string name="ui_layer_properties" formatted="false">图层属性</string>
+    <string name="ui_layer_text" formatted="false">图层文字</string>
+    <string name="ui_layers_back_to_front" formatted="false">图层（底层到顶层）</string>
+    <string name="ui_layout_canvas" formatted="false">排版画布</string>
+    <string name="ui_line_art" formatted="false">线稿</string>
+    <string name="ui_line_spacing_dots" formatted="false">行距（点）</string>
+    <string name="ui_manual_feed" formatted="false">手动送纸</string>
+    <string name="ui_maximum_10_000_characters" formatted="false">文字最多 10000 字符</string>
+    <string name="ui_medium_5_dots" formatted="false">中笔 · 5 点</string>
+    <string name="ui_module_shape" formatted="false">码点形状</string>
+    <string name="ui_monochrome" formatted="false">黑白转换</string>
+    <string name="ui_move_all_layers_inside_the_new_page_first" formatted="false">请先把图层移到新纸长范围内</string>
+    <string name="ui_move_down" formatted="false">向下一层</string>
+    <string name="ui_move_up" formatted="false">向上一层</string>
+    <string name="ui_no_layers_yet" formatted="false">纸面还没有图层</string>
+    <string name="ui_no_printer_found_check_that_the_p2_is_on_and_disconn" formatted="false">未发现打印机。请确认 P2 已开机并断开其他客户端。</string>
+    <string name="ui_ordered" formatted="false">有序抖动</string>
+    <string name="ui_original" formatted="false">原图</string>
+    <string name="ui_original_pixels" formatted="false">保持像素</string>
+    <string name="ui_paper" formatted="false">纸张</string>
+    <string name="ui_paper_length_dots" formatted="false">固定纸长（点）</string>
+    <string name="ui_paper_too_short" formatted="false">纸张长度不足</string>
+    <string name="ui_pen_width" formatted="false">笔宽</string>
+    <string name="ui_photo" formatted="false">照片</string>
+    <string name="ui_plain_text" formatted="false">纯文字</string>
+    <string name="ui_possible_paperang" formatted="false">Paperang 候选设备</string>
+    <string name="ui_preparing_preview" formatted="false">正在生成预览…</string>
+    <string name="ui_preset_applied" formatted="false">工作台预设已应用</string>
+    <string name="ui_preset_exported" formatted="false">已导出工作台预设</string>
+    <string name="ui_preset_too_large" formatted="false">预设超过大小上限</string>
+    <string name="ui_preview_exported" formatted="false">已导出打印预览</string>
+    <string name="ui_preview_or_connection_changed_confirm_again" formatted="false">预览或连接已变更，请重新确认打印。</string>
+    <string name="ui_print" formatted="false">打印</string>
+    <string name="ui_print_and_feed_history_appears_here" formatted="false">打印或送纸后，记录会出现在这里。</string>
+    <string name="ui_print_settings" formatted="false">打印设置</string>
+    <string name="ui_print_this_preview" formatted="false">打印当前预览？</string>
+    <string name="ui_qr_code" formatted="false">二维码</string>
+    <string name="ui_qr_content" formatted="false">二维码内容</string>
+    <string name="ui_raw_bitmap_preview" formatted="false">原始点阵打印预览</string>
+    <string name="ui_reading_bitmap" formatted="false">正在读取位图…</string>
+    <string name="ui_restore" formatted="false">恢复</string>
+    <string name="ui_restore_and_edit" formatted="false">恢复任务并编辑</string>
+    <string name="ui_restore_print_job" formatted="false">恢复打印任务？</string>
+    <string name="ui_rotate" formatted="false">旋转</string>
+    <string name="ui_rounded" formatted="false">圆角</string>
+    <string name="ui_save_to_library" formatted="false">保存到本地素材库</string>
+    <string name="ui_saved_drawings" formatted="false">本地手绘素材</string>
+    <string name="ui_saving_job" formatted="false">正在保存打印任务</string>
+    <string name="ui_scaling" formatted="false">缩放方式</string>
+    <string name="ui_scanning_for_printers" formatted="false">正在扫描附近打印机…</string>
+    <string name="ui_select_a_printer" formatted="false">扫描结束，请选择打印机。</string>
+    <string name="ui_select_an_object_or_layer_first" formatted="false">先点按画布上的对象，或从图层列表选择</string>
+    <string name="ui_select_text_first" formatted="false">请先选中文字</string>
+    <string name="ui_send_to_back" formatted="false">移到底层</string>
+    <string name="ui_show_border" formatted="false">显示外框</string>
+    <string name="ui_side_margins" formatted="false">左右边距</string>
+    <string name="ui_snap_to_center" formatted="false">吸附到纸张中心线</string>
+    <string name="ui_square" formatted="false">方形</string>
+    <string name="ui_style_selected_text" formatted="false">设置所选文字的字体与样式</string>
+    <string name="ui_tap_to_select" formatted="false">点按选择</string>
+    <string name="ui_text_box" formatted="false">文字框</string>
+    <string name="ui_text_layout" formatted="false">文字排版</string>
+    <string name="ui_thick_12_dots" formatted="false">粗笔 · 12 点</string>
+    <string name="ui_thin_2_dots" formatted="false">细笔 · 2 点</string>
+    <string name="ui_this_replaces_the_current_content_in_that_mode" formatted="false">将把历史任务载入工作台，替换该模式中当前的内容。</string>
+    <string name="ui_threshold" formatted="false">阈值</string>
+    <string name="ui_trim_blank_rows" formatted="false">自动截断尾部空白</string>
+    <string name="ui_turn_on_bluetooth_in_settings" formatted="false">请先在系统设置中打开蓝牙。</string>
+    <string name="ui_undo" formatted="false">撤销</string>
+    <string name="ui_up_to_24_layers_per_sheet" formatted="false">每张纸最多 24 个图层</string>
+    <string name="ui_use_an_image_under_40_megapixels" formatted="false">图片需小于 4000 万像素</string>
+    <string name="ui_use_asset" formatted="false">使用素材</string>
+    <string name="ui_vertical_margins" formatted="false">上下边距</string>
+    <string name="ui_view_asset" formatted="false">查看素材</string>
+    <string name="ui_view_bitmap" formatted="false">查看原始点阵</string>
+    <string name="ui_view_print_content" formatted="false">查看打印内容</string>
+    <string name="ui_web_link" formatted="false">网页链接</string>
+    <string name="ui_width" formatted="false">宽</string>
+    <string name="ui_workspace_presets" formatted="false">工作台预设</string>
+    <string name="ui_print_summary">打印 %1$d 份 · 浓度 %2$d · 前送纸 %3$d 行 · 后送纸 %4$d 行</string>
+    <string name="ui_feed_each">每份后</string>
+    <string name="ui_feed_batch">整批后</string>
+    <string name="ui_scan_failed">扫描失败（%1$d）</string>
+    <string name="ui_saved_asset">已保存素材 · %1$s</string>
+    <string name="ui_set_density">将打印机浓度设为 %1$d？</string>
+    <string name="ui_asset_count">素材 · %1$d</string>
+    <string name="ui_history_count">记录 · %1$d</string>
+    <string name="ui_number_range">请输入 %1$d–%2$d 的整数</string>
+</resources>

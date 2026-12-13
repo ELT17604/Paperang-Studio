@@ -110,12 +110,13 @@ enum StudioLanguage: String, CaseIterable, Identifiable {
     func label(_ key: String) -> String {
         let identifier: String
         if self == .system {
-            let language = Locale.preferredLanguages.first ?? "en"
+            let language = Locale.preferredLanguages.first(where: { ["zh", "ja", "sv", "en"].contains(Locale(identifier: $0).language.languageCode?.identifier ?? "") }) ?? "en"
             let base = Locale(identifier: language).language.languageCode?.identifier ?? "en"
             identifier = base == "zh" ? "zh-CN" : base
         } else {
             identifier = rawValue
         }
+        if identifier == "zh-CN" && key.unicodeScalars.contains(where: { (0x4E00...0x9FFF).contains($0.value) }) { return key }
         guard let path = Bundle.main.path(forResource: identifier, ofType: "lproj"),
               let bundle = Bundle(path: path) else { return key }
         return bundle.localizedString(forKey: key, value: key, table: "Studio")
@@ -157,4 +158,10 @@ struct StudioSettings: View {
         .preferredColorScheme(appearance.scheme)
         .frame(minWidth: 360, idealWidth: 440)
     }
+}
+
+/// Resolve display text only. Preset keys, protocol values and print content stay unchanged.
+func ui(_ key: String) -> String {
+    let setting = UserDefaults.standard.string(forKey: "studio.language") ?? "system"
+    return (StudioLanguage(rawValue: setting) ?? .system).label(key)
 }

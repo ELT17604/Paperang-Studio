@@ -131,7 +131,7 @@ final class Workspace
 			var thumbnail = new android.widget.ImageView(app);
 			thumbnail.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
 			thumbnail.setImageBitmap(image);
-			thumbnail.setContentDescription(image == null ? app.string("no_image") : "原图");
+			thumbnail.setContentDescription(image == null ? app.string("no_image") : app.string("ui_original"));
 			thumbnail.setMinimumHeight(app.dp(140));
 			if (image == null) tools.addView(app.label(app.string("no_image"), 14));
 			thumbnail.setMaxHeight(app.dp(190));
@@ -151,7 +151,7 @@ final class Workspace
 			editButton = app.button(app.string("properties"), this::editLayer);
 			duplicateButton = app.button(app.string("duplicate"), this::duplicateLayer);
 			tools.addView(toolbar(editButton, duplicateButton, app.button(app.string("fit_paper"), paper::resetViewport)));
-			tools.addView(app.label("单指拖对象或圆点，双指平移或缩放纸面。", 13));
+			tools.addView(app.label(app.string("ui_drag_objects_or_handles_use_two_fingers_to_pan_or_zo"), 13));
 			selectionChanged();
 		}
 		case 3 -> tools.addView(app.button(app.string("import_raster"), app::openDocument));
@@ -326,7 +326,7 @@ final class Workspace
 			paper.resetViewport();
 		}
 		case 4 -> drawing = bytes;
-		default -> throw new IllegalArgumentException("无法恢复任务");
+		default -> throw new IllegalArgumentException(app.string("ui_cannot_restore_job"));
 		}
 		selectMode(draft.mode());
 		showMode();
@@ -351,7 +351,7 @@ final class Workspace
 			String value = text.getText().toString();
 			if (!explicit && value.isBlank())
 				return;
-			app.generate("文字", () -> PaperRenderer.text(value, settings, conversion));
+			app.generate(app.string("editor_text"), () -> PaperRenderer.text(value, settings, conversion));
 		}
 		case 1 ->
 		{
@@ -359,17 +359,17 @@ final class Workspace
 			if (source == null)
 			{
 				if (explicit)
-					app.show("请先选择图片");
+					app.show(app.string("ui_choose_an_image_first"));
 			}
 			else
-				app.generate("图片", () -> PaperRenderer.image(source, settings, conversion));
+				app.generate(app.string("editor_image"), () -> PaperRenderer.image(source, settings, conversion));
 		}
 		case 2 ->
 		{
 			if (!explicit && composition.layers.isEmpty())
 				return;
 			PaperComposition snapshot = composition.snapshot();
-			app.generate("高级排版", () -> snapshot.raster(conversion));
+			app.generate(app.string("editor_layout"), () -> snapshot.raster(conversion));
 		}
 		case 3 ->
 		{
@@ -381,7 +381,7 @@ final class Workspace
 		{
 			byte[] bytes = drawing;
 			if (bytes != null)
-				app.generate("手绘纸条", () -> bytes);
+				app.generate(app.string("editor_drawing"), () -> bytes);
 		}
 		default ->
 		{
@@ -400,14 +400,14 @@ final class Workspace
 				showMode();
 			changed();
 		}
-		app.show("已载入图片");
+		app.show(app.string("ui_image_loaded"));
 	}
 
 	private void add(int kind, Bitmap bitmap)
 	{
 		if (composition.layers.size() >= 24)
 		{
-			app.show("每张纸最多 24 个图层");
+			app.show(app.string("ui_up_to_24_layers_per_sheet"));
 			return;
 		}
 		int height = kind == PaperComposition.QR ? 220 : kind == PaperComposition.PHOTO ? 180 : 80;
@@ -432,8 +432,8 @@ final class Workspace
 	private void addMenu()
 	{
 		new StudioDialog(app)
-		    .setTitle("添加到纸面")
-		    .setItems(new String[] {"文字框", "标签", "图片", "二维码", "本地手绘素材"},
+		    .setTitle(app.string("ui_add_to_sheet"))
+		    .setItems(new String[] {app.string("ui_text_box"), app.string("ui_label"), app.string("ui_image"), app.string("ui_qr_code"), app.string("ui_saved_drawings")},
 			          (dialog, item) -> {
 			              if (item == PaperComposition.PHOTO)
 				              app.pickImage(true);
@@ -449,19 +449,19 @@ final class Workspace
 	private void paperSettings()
 	{
 		LinearLayout fields = app.column();
-		CheckBox auto = check("自动截断尾部空白", composition.autoLength);
+		CheckBox auto = check(app.string("ui_trim_blank_rows"), composition.autoLength);
 		fields.addView(auto);
-		EditText height = field(fields, "固定纸长（点）", Math.max(120, composition.height));
+		EditText height = field(fields, app.string("ui_paper_length_dots"), Math.max(120, composition.height));
 		height.setEnabled(!auto.isChecked());
 		auto.setOnCheckedChangeListener((button, checked) -> height.setEnabled(!checked));
-		CheckBox guides = check("吸附到纸张中心线", snap);
+		CheckBox guides = check(app.string("ui_snap_to_center"), snap);
 		fields.addView(guides);
-		form("纸张", fields, () -> {
+		form(app.string("ui_paper"), fields, () -> {
 			int rows = auto.isChecked() ? Raster.MAX_HEIGHT : number(height, 120, 1400);
 			if (composition.layers.stream().anyMatch(layer -> layer.bounds.bottom > rows))
 			{
-				height.setError("请先把图层移到新纸长范围内");
-				throw new IllegalArgumentException("纸张长度不足");
+				height.setError(app.string("ui_move_all_layers_inside_the_new_page_first"));
+				throw new IllegalArgumentException(app.string("ui_paper_too_short"));
 			}
 			if (rows != composition.height || composition.autoLength != auto.isChecked())
 			{
@@ -480,7 +480,7 @@ final class Workspace
 			return;
 		if (composition.layers.size() >= 24)
 		{
-			app.show("每张纸最多 24 个图层");
+			app.show(app.string("ui_up_to_24_layers_per_sheet"));
 			return;
 		}
 		var copy = selected.snapshot();
@@ -505,16 +505,16 @@ final class Workspace
 	{
 		if (composition.layers.isEmpty())
 		{
-			app.show("纸面还没有图层");
+			app.show(app.string("ui_no_layers_yet"));
 			return;
 		}
 		String[] names = composition.layers.stream().map(layer -> switch (layer.kind) {
-			case PaperComposition.PHOTO -> "图片";
-			case PaperComposition.QR -> "二维码 · " + layer.text;
+			case PaperComposition.PHOTO -> app.string("ui_image");
+			case PaperComposition.QR -> app.string("ui_qr_code") + " · " + layer.text;
 			default -> layer.text.toString();
         }).toArray(String[]::new);
 		new StudioDialog(app)
-		    .setTitle("图层（底层到顶层）")
+		    .setTitle(app.string("ui_layers_back_to_front"))
 		    .setItems(names,
 			          (dialog, index) -> {
 			              selected = composition.layers.get(index);
@@ -529,7 +529,7 @@ final class Workspace
 		PaperComposition.Layer layer = selected;
 		if (layer == null)
 		{
-			app.show("先点按画布上的对象，或从图层列表选择");
+			app.show(app.string("ui_select_an_object_or_layer_first"));
 			return;
 		}
 		editLayer(layer, false);
@@ -540,45 +540,45 @@ final class Workspace
 		LinearLayout form = app.column();
 		EditText x = field(form, "X", (int)layer.bounds.left);
 		EditText y = field(form, "Y", (int)layer.bounds.top);
-		EditText width = field(form, "宽", (int)layer.bounds.width());
-		EditText height = field(form, "高", (int)layer.bounds.height());
+		EditText width = field(form, app.string("ui_width"), (int)layer.bounds.width());
+		EditText height = field(form, app.string("ui_height"), (int)layer.bounds.height());
 		EditText content = new EditText(app);
 		app.design().input(content);
 		content.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
 		content.setText(layer.text);
 		if (layer.kind != PaperComposition.PHOTO)
-			labeled(form, layer.kind == PaperComposition.QR ? "二维码内容" : "图层文字", content);
-		Spinner alignment = choice("居左", "居中", "居右");
+			labeled(form, layer.kind == PaperComposition.QR ? app.string("ui_qr_content") : app.string("ui_layer_text"), content);
+		Spinner alignment = choice(app.string("ui_align_left"), app.string("ui_center"), app.string("ui_align_right"));
 		alignment.setSelection(layer.style.align());
-		Spinner formats = choice("纯文字", "网页链接", "电子邮件");
+		Spinner formats = choice(app.string("ui_plain_text"), app.string("ui_web_link"), app.string("ui_email"));
 		formats.setSelection(layer.qr.format());
 		Spinner correction = choice("L", "M", "Q", "H");
 		correction.setSelection(java.util.List.of("L", "M", "Q", "H").indexOf(layer.qr.correction().name()));
-		Spinner shape = choice("方形", "圆角", "圆点");
+		Spinner shape = choice(app.string("ui_square"), app.string("ui_rounded"), app.string("ui_dots"));
 		shape.setSelection(layer.qr.shape());
-		CheckBox border = check("显示外框", layer.qr.border());
+		CheckBox border = check(app.string("ui_show_border"), layer.qr.border());
 		if (layer.kind == PaperComposition.QR)
 		{
-			labeled(form, "内容类型", formats);
-			labeled(form, "纠错等级", correction);
-			labeled(form, "码点形状", shape);
+			labeled(form, app.string("ui_content_type"), formats);
+			labeled(form, app.string("ui_correction"), correction);
+			labeled(form, app.string("ui_module_shape"), shape);
 			form.addView(border);
 		}
 		else if (layer.kind != PaperComposition.PHOTO)
 		{
-			labeled(form, "文字对齐", alignment);
-			form.addView(app.button("设置所选文字的字体与样式", () -> spanStyle(content)));
+			labeled(form, app.string("ui_alignment"), alignment);
+			form.addView(app.button(app.string("ui_style_selected_text"), () -> spanStyle(content)));
 		}
-		Spinner order = choice("保留层级", "移到顶层", "移到底层", "向上一层", "向下一层");
+		Spinner order = choice(app.string("ui_keep_order"), app.string("ui_bring_to_front"), app.string("ui_send_to_back"), app.string("ui_move_up"), app.string("ui_move_down"));
 		if (!inserting)
-			labeled(form, "图层顺序", order);
-		Dialog editor = form(inserting ? "插入图层" : "图层属性", form, () -> {
+			labeled(form, app.string("ui_layer_order"), order);
+		Dialog editor = form(inserting ? app.string("ui_insert_layer") : app.string("ui_layer_properties"), form, () -> {
 			int left = number(x, 0, 575);
 			int top = number(y, 0, composition.height - 1);
 			int w = number(width, 12, Raster.WIDTH - left);
 			int h = number(height, 12, composition.height - top);
 			if (content.length() > 10000)
-				throw new IllegalArgumentException("文字最多 10000 字符");
+				throw new IllegalArgumentException(app.string("ui_maximum_10_000_characters"));
 			var qr = new QrMark(formats.getSelectedItemPosition(),
 			                    ErrorCorrectionLevel.valueOf(correction.getSelectedItem().toString()),
 			                    shape.getSelectedItemPosition(), border.isChecked());
@@ -608,12 +608,12 @@ final class Workspace
 			selectionChanged();
 		});
 		if (!inserting)
-			form.addView(app.button("删除图层",
+			form.addView(app.button(app.string("ui_delete_layer"),
 			                        ()
 			                            -> new StudioDialog(app)
-			                                   .setTitle("删除所选图层？")
+			                                   .setTitle(app.string("ui_delete_selected_layer"))
 			                                   .setNegativeButton(app.string("cancel"), null)
-			                                   .setPositiveButton("删除",
+			                                   .setPositiveButton(app.string("ui_delete"),
 			                                                      (dialog, which) -> {
 				                                                      composition.layers.remove(layer);
 				                                                      changed();
@@ -648,18 +648,18 @@ final class Workspace
 		int end = Math.max(content.getSelectionStart(), content.getSelectionEnd());
 		if (start < 0 || end <= start)
 		{
-			content.setError("请先选中文字");
+			content.setError(app.string("ui_select_text_first"));
 			return;
 		}
 		LinearLayout form = app.column();
-		EditText size = field(form, "字号（点）", 30);
+		EditText size = field(form, app.string("ui_font_size_dots"), 30);
 		Spinner family = choice("sans-serif", "serif", "monospace", "sans-serif-condensed");
-		CheckBox bold = check("粗体", false);
-		CheckBox italic = check("斜体", false);
+		CheckBox bold = check(app.string("ui_bold"), false);
+		CheckBox italic = check(app.string("ui_italic"), false);
 		form.addView(family);
 		form.addView(bold);
 		form.addView(italic);
-		form("字体与样式", form, () -> {
+		form(app.string("ui_font_and_style"), form, () -> {
 			int value = number(size, 8, 96);
 			var editable = content.getText();
 			replaceSpan(editable, new TypefaceSpan(family.getSelectedItem().toString()), start, end);
@@ -697,37 +697,37 @@ final class Workspace
 	private void layoutSettings()
 	{
 		LinearLayout form = app.column();
-		EditText mx = field(form, "左右边距", layout.marginX());
-		EditText my = field(form, "上下边距", layout.marginY());
-		EditText width = field(form, "内容宽度", layout.width());
-		Spinner align = choice("居左", "居中", "居右");
+		EditText mx = field(form, app.string("ui_side_margins"), layout.marginX());
+		EditText my = field(form, app.string("ui_vertical_margins"), layout.marginY());
+		EditText width = field(form, app.string("ui_content_width"), layout.width());
+		Spinner align = choice(app.string("ui_align_left"), app.string("ui_center"), app.string("ui_align_right"));
 		align.setSelection(layout.align());
-		labeled(form, "对齐", align);
+		labeled(form, app.string("ui_alignment_alt"), align);
 		boolean photo = mode == 1;
-		EditText size = photo ? null : field(form, "字号（点）", layout.fontSize());
-		EditText spacing = photo ? null : field(form, "行距（点）", layout.spacing());
+		EditText size = photo ? null : field(form, app.string("ui_font_size_dots"), layout.fontSize());
+		EditText spacing = photo ? null : field(form, app.string("ui_line_spacing_dots"), layout.spacing());
 		EditText family = new EditText(app);
 		app.design().input(family);
 		family.setText(layout.family());
-		CheckBox bold = check("粗体", layout.bold());
+		CheckBox bold = check(app.string("ui_bold"), layout.bold());
 		Spinner rotation = choice("0°", "90°", "180°", "270°");
-		Spinner fit = choice("适配宽度", "保持像素", "裁切填满");
+		Spinner fit = choice(app.string("ui_fit_paper"), app.string("ui_original_pixels"), app.string("ui_crop_to_fill"));
 		rotation.setSelection(layout.rotation() / 90);
 		fit.setSelection(layout.fit());
 		EditText crop = null;
 		if (photo)
 		{
-			labeled(form, "旋转", rotation);
-			labeled(form, "缩放方式", fit);
-			crop = field(form, "裁切高度", layout.cropHeight());
+			labeled(form, app.string("ui_rotate"), rotation);
+			labeled(form, app.string("ui_scaling"), fit);
+			crop = field(form, app.string("ui_crop_height_px"), layout.cropHeight());
 		}
 		else
 		{
-			labeled(form, "字体族（如 sans-serif、serif、monospace）", family);
+			labeled(form, app.string("ui_font_family_sans_serif_serif_monospace"), family);
 			form.addView(bold);
 		}
 		EditText cropHeight = crop;
-		form(photo ? "图片排版" : "文字排版", form, () -> {
+		form(photo ? app.string("ui_image_layout") : app.string("ui_text_layout"), form, () -> {
 			int margin = number(mx, 0, 120);
 			layout = new PaperRenderer.LayoutOptions(
 			    margin, number(my, 0, 200), number(width, 48, 576 - 2 * margin), align.getSelectedItemPosition(),
@@ -741,16 +741,16 @@ final class Workspace
 	private void toneSettings()
 	{
 		LinearLayout form = app.column();
-		Spinner method = choice("阈值", "Floyd–Steinberg", "有序抖动");
+		Spinner method = choice(app.string("ui_threshold"), "Floyd–Steinberg", app.string("ui_ordered"));
 		method.setSelection(tone.method());
-		labeled(form, "转换方式", method);
-		EditText threshold = field(form, "阈值", tone.threshold());
-		EditText brightness = field(form, "亮度", tone.brightness());
-		EditText contrast = field(form, "对比度（百分比）", (int)Math.round(tone.contrast() * 100));
-		EditText gamma = field(form, "Gamma（百分比）", (int)Math.round(tone.gamma() * 100));
-		CheckBox invert = check("反相", tone.invert());
+		labeled(form, app.string("ui_conversion"), method);
+		EditText threshold = field(form, app.string("ui_threshold"), tone.threshold());
+		EditText brightness = field(form, app.string("ui_brightness"), tone.brightness());
+		EditText contrast = field(form, app.string("ui_contrast"), (int)Math.round(tone.contrast() * 100));
+		EditText gamma = field(form, app.string("ui_gamma"), (int)Math.round(tone.gamma() * 100));
+		CheckBox invert = check(app.string("ui_invert"), tone.invert());
 		form.addView(invert);
-		form("黑白转换", form, () -> {
+		form(app.string("ui_monochrome"), form, () -> {
 			tone = new PaperRenderer.Tone(method.getSelectedItemPosition(), number(threshold, 0, 255),
 			                              number(brightness, -100, 100), number(contrast, 20, 300) / 100d,
 			                              number(gamma, 20, 300) / 100d, invert.isChecked());
@@ -767,7 +767,7 @@ final class Workspace
 		ArrayAdapter<String> adapter = new ArrayAdapter<>(app, android.R.layout.simple_spinner_dropdown_item, values);
 		adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 		spinner.setAdapter(adapter);
-		spinner.setTooltipText("点按选择");
+		spinner.setTooltipText(app.string("ui_tap_to_select"));
 		spinner.setMinimumHeight(app.dp(48));
 		return spinner;
 	}
@@ -814,9 +814,9 @@ final class Workspace
 		{
 			// Present a field-specific range below.
 		}
-		field.setError("请输入 " + min + "–" + max + " 的整数");
+		field.setError(app.string("ui_number_range", min, max));
 		field.requestFocus();
-		throw new IllegalArgumentException("请检查输入范围");
+		throw new IllegalArgumentException(app.string("ui_check_the_allowed_range"));
 	}
 
 	Dialog form(String title, LinearLayout fields, Runnable save)
@@ -834,7 +834,7 @@ final class Workspace
 		    .setView(scroll)
 		    .setNegativeButton(app.string("cancel"), null)
 		    .keepOpenOnApply()
-		    .setPositiveButton("应用",
+		    .setPositiveButton(app.string("ui_apply"),
 		                       (dialog, which) -> {
 			                       try
 			                       {
@@ -867,7 +867,7 @@ final class Workspace
 		PaperView()
 		{
 			super(app);
-			setContentDescription("排版画布");
+			setContentDescription(app.string("ui_layout_canvas"));
 			setBackground(app.shape(app.color(CONTAINER), StudioDesign.CARD));
 			setClipToOutline(true);
 		}

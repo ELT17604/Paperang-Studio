@@ -2,6 +2,7 @@
 
 ## Current source · EFDS 1.0.2-fix1
 
+- Localize MacClient editing and diagnostics, AndroidClient layout and Bluetooth feedback, and WinClient navigation and workspace controls. Fix WebPrint drawing labels and Relay error messages.
 - Add four-language Relay submissions and tracking, localize WebPrint printer errors and preserve the editor when switching appearance.
 - Adopt the EFDS 1.0.2-fix1 Graphite palette across the Web, MacClient, AndroidClient, Windows and Relay interfaces.
 - Add native MacClient and AndroidClient appearance settings and reorganize workspace, preview and About surfaces.

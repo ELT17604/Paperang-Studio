@@ -1,0 +1,184 @@
+<resources>
+    <string name="ui_add_to_layout" formatted="false">レイアウトに追加</string>
+    <string name="ui_add_to_sheet" formatted="false">用紙に追加</string>
+    <string name="ui_align_left" formatted="false">左揃え</string>
+    <string name="ui_align_right" formatted="false">右揃え</string>
+    <string name="ui_alignment" formatted="false">文字揃え</string>
+    <string name="ui_alignment_alt" formatted="false">配置</string>
+    <string name="ui_allow_access_to_nearby_devices" formatted="false">付近のデバイスへのアクセスを許可してください。</string>
+    <string name="ui_apply" formatted="false">適用</string>
+    <string name="ui_apply_and_verify_density" formatted="false">濃度を設定して確認</string>
+    <string name="ui_asset_name" formatted="false">素材名</string>
+    <string name="ui_bluetooth_scan_unavailable" formatted="false">Bluetooth検索は利用できません。</string>
+    <string name="ui_bold" formatted="false">太字</string>
+    <string name="ui_brightness" formatted="false">明るさ</string>
+    <string name="ui_bring_to_front" formatted="false">最前面へ</string>
+    <string name="ui_build_details_unavailable" formatted="false">ビルド情報なし</string>
+    <string name="ui_cancel" formatted="false">キャンセル</string>
+    <string name="ui_cannot_connect_check_bluetooth_and_nearby_device_per" formatted="false">接続できません。Bluetoothと権限を確認してください。</string>
+    <string name="ui_cannot_export_preset" formatted="false">書き出し失敗</string>
+    <string name="ui_cannot_load_print_content" formatted="false">印刷内容を読み込めません</string>
+    <string name="ui_cannot_open_editable_job" formatted="false">編集用データを開けません</string>
+    <string name="ui_cannot_open_file" formatted="false">ファイルを開けません</string>
+    <string name="ui_cannot_read_asset" formatted="false">素材を読み込めません</string>
+    <string name="ui_cannot_read_preset" formatted="false">設定を読み込めません</string>
+    <string name="ui_cannot_restore_job" formatted="false">復元できません</string>
+    <string name="ui_cannot_save_asset_check_storage" formatted="false">素材を保存できません。空き容量を確認してください。</string>
+    <string name="ui_cannot_save_job_check_storage" formatted="false">保存できません。空き容量を確認してください。</string>
+    <string name="ui_cannot_save_print_content_check_storage" formatted="false">印刷内容を保存できません。空き容量を確認してください。</string>
+    <string name="ui_center" formatted="false">中央</string>
+    <string name="ui_check_bluetooth_and_nearby_device_permissions_before" formatted="false">Bluetoothと付近のデバイスの権限を確認してください。</string>
+    <string name="ui_check_the_allowed_range" formatted="false">範囲を確認してください</string>
+    <string name="ui_choose_a_valid_raster1_json_or_raw_file" formatted="false">正しいraster1 JSONまたは.rawファイルを選択してください。</string>
+    <string name="ui_choose_an_image_first" formatted="false">画像を選択してください</string>
+    <string name="ui_clear" formatted="false">消去</string>
+    <string name="ui_clear_drawing" formatted="false">絵を消去しますか？</string>
+    <string name="ui_confirm_feed" formatted="false">紙送りの確認</string>
+    <string name="ui_connecting_and_checking_p2" formatted="false">P2に接続して確認中…</string>
+    <string name="ui_content_type" formatted="false">内容の種類</string>
+    <string name="ui_content_width" formatted="false">内容の幅</string>
+    <string name="ui_contrast" formatted="false">コントラスト (%)</string>
+    <string name="ui_conversion" formatted="false">変換方式</string>
+    <string name="ui_copies" formatted="false">部数</string>
+    <string name="ui_correction" formatted="false">誤り訂正</string>
+    <string name="ui_create_or_import_a_preview_first" formatted="false">先にプレビューを作成してください</string>
+    <string name="ui_crop_height_px" formatted="false">切り抜きの高さ (px)</string>
+    <string name="ui_crop_to_fill" formatted="false">切り抜いて合わせる</string>
+    <string name="ui_default" formatted="false">標準</string>
+    <string name="ui_delete" formatted="false">削除</string>
+    <string name="ui_delete_asset" formatted="false">素材を削除</string>
+    <string name="ui_delete_asset_alt" formatted="false">素材を削除しますか？</string>
+    <string name="ui_delete_layer" formatted="false">レイヤーを削除</string>
+    <string name="ui_delete_record" formatted="false">履歴を削除</string>
+    <string name="ui_delete_selected_layer" formatted="false">選択したレイヤーを削除しますか？</string>
+    <string name="ui_delete_this_asset" formatted="false">この素材を削除しますか？</string>
+    <string name="ui_delete_this_record_and_its_content" formatted="false">履歴と内容を削除しますか？</string>
+    <string name="ui_deletion_failed_try_again" formatted="false">削除できません。再試行してください。</string>
+    <string name="ui_density" formatted="false">濃度 · %</string>
+    <string name="ui_disconnect_the_current_printer_first" formatted="false">先に接続を切断してください。</string>
+    <string name="ui_disconnected_data_already_received_may_still_print" formatted="false">切断しました。受信済みデータは印刷される場合があります。</string>
+    <string name="ui_dots" formatted="false">ドット</string>
+    <string name="ui_drag_objects_or_handles_use_two_fingers_to_pan_or_zo" formatted="false">指で移動、2本指でスクロールや拡大縮小。</string>
+    <string name="ui_draw_a_note" formatted="false">手描きメモ</string>
+    <string name="ui_draw_with_a_finger_or_pen_pan_or_zoom_with_two_finge" formatted="false">指かペンで描画 · 2本指で移動・ズーム · mm</string>
+    <string name="ui_drawing_canvas_with_millimeter_rulers" formatted="false">ミリ目盛り付き描画領域</string>
+    <string name="ui_email" formatted="false">メール</string>
+    <string name="ui_enter_an_asset_name" formatted="false">素材名を入力</string>
+    <string name="ui_enter_or_import_content_to_preview" formatted="false">入力または読込でプレビューを表示します。</string>
+    <string name="ui_export_failed" formatted="false">書き出し失敗</string>
+    <string name="ui_export_preset" formatted="false">設定を書き出す</string>
+    <string name="ui_export_preview" formatted="false">プレビューを書き出す</string>
+    <string name="ui_export_raster1_json" formatted="false">raster1 JSON出力</string>
+    <string name="ui_feed_after_lines" formatted="false">印刷後の紙送り（行）</string>
+    <string name="ui_feed_before_lines" formatted="false">印刷前の紙送り（行）</string>
+    <string name="ui_feed_between_copies" formatted="false">各部の間に紙送り</string>
+    <string name="ui_feed_lines" formatted="false">紙送り行数</string>
+    <string name="ui_finish_a_drawing_and_tap_save_as_asset" formatted="false">描画後、素材として保存します。</string>
+    <string name="ui_finish_drawing_then_tap_save_as_asset" formatted="false">描画後、素材として保存します。</string>
+    <string name="ui_fit_paper" formatted="false">用紙に合わせる</string>
+    <string name="ui_font_and_style" formatted="false">フォントと書式</string>
+    <string name="ui_font_family_sans_serif_serif_monospace" formatted="false">フォント名（sans-serif、serif、monospace）</string>
+    <string name="ui_font_size_dots" formatted="false">文字サイズ（ドット）</string>
+    <string name="ui_gamma" formatted="false">ガンマ (%)</string>
+    <string name="ui_height" formatted="false">高さ</string>
+    <string name="ui_image" formatted="false">画像</string>
+    <string name="ui_image_layout" formatted="false">画像のレイアウト</string>
+    <string name="ui_image_loaded" formatted="false">画像を読込済み</string>
+    <string name="ui_image_unreadable_or_too_large" formatted="false">画像を読み込めないか大きすぎます</string>
+    <string name="ui_import_preset" formatted="false">設定を読込</string>
+    <string name="ui_insert_as_illustration" formatted="false">挿絵として追加</string>
+    <string name="ui_insert_layer" formatted="false">レイヤー追加</string>
+    <string name="ui_invert" formatted="false">反転</string>
+    <string name="ui_italic" formatted="false">斜体</string>
+    <string name="ui_keep_order" formatted="false">順序を維持</string>
+    <string name="ui_label" formatted="false">ラベル</string>
+    <string name="ui_layer_order" formatted="false">重なり順</string>
+    <string name="ui_layer_properties" formatted="false">レイヤー設定</string>
+    <string name="ui_layer_text" formatted="false">レイヤーの文字</string>
+    <string name="ui_layers_back_to_front" formatted="false">レイヤー（背面から前面）</string>
+    <string name="ui_layout_canvas" formatted="false">レイアウト画面</string>
+    <string name="ui_line_art" formatted="false">線画</string>
+    <string name="ui_line_spacing_dots" formatted="false">行間（ドット）</string>
+    <string name="ui_manual_feed" formatted="false">手動紙送り</string>
+    <string name="ui_maximum_10_000_characters" formatted="false">最大10,000文字</string>
+    <string name="ui_medium_5_dots" formatted="false">中 · 5ドット</string>
+    <string name="ui_module_shape" formatted="false">セル形状</string>
+    <string name="ui_monochrome" formatted="false">モノクロ変換</string>
+    <string name="ui_move_all_layers_inside_the_new_page_first" formatted="false">先にすべてのレイヤーを用紙内に移動してください</string>
+    <string name="ui_move_down" formatted="false">背面へ</string>
+    <string name="ui_move_up" formatted="false">前面へ</string>
+    <string name="ui_no_layers_yet" formatted="false">レイヤーなし</string>
+    <string name="ui_no_printer_found_check_that_the_p2_is_on_and_disconn" formatted="false">P2の電源と他の接続を確認してください。</string>
+    <string name="ui_ordered" formatted="false">規則的ディザ</string>
+    <string name="ui_original" formatted="false">元画像</string>
+    <string name="ui_original_pixels" formatted="false">元のピクセル数</string>
+    <string name="ui_paper" formatted="false">用紙</string>
+    <string name="ui_paper_length_dots" formatted="false">用紙の長さ（ドット）</string>
+    <string name="ui_paper_too_short" formatted="false">用紙が短すぎます</string>
+    <string name="ui_pen_width" formatted="false">線幅</string>
+    <string name="ui_photo" formatted="false">写真</string>
+    <string name="ui_plain_text" formatted="false">プレーンテキスト</string>
+    <string name="ui_possible_paperang" formatted="false">Paperang候補</string>
+    <string name="ui_preparing_preview" formatted="false">プレビュー生成中…</string>
+    <string name="ui_preset_applied" formatted="false">設定を適用しました</string>
+    <string name="ui_preset_exported" formatted="false">設定を書き出しました</string>
+    <string name="ui_preset_too_large" formatted="false">設定ファイルが大きすぎます</string>
+    <string name="ui_preview_exported" formatted="false">書き出しました</string>
+    <string name="ui_preview_or_connection_changed_confirm_again" formatted="false">プレビューか接続が変更されました。再確認してください。</string>
+    <string name="ui_print" formatted="false">印刷</string>
+    <string name="ui_print_and_feed_history_appears_here" formatted="false">印刷と紙送りの履歴を表示します。</string>
+    <string name="ui_print_settings" formatted="false">印刷設定</string>
+    <string name="ui_print_this_preview" formatted="false">印刷しますか？</string>
+    <string name="ui_qr_code" formatted="false">QR コード</string>
+    <string name="ui_qr_content" formatted="false">QRコードの内容</string>
+    <string name="ui_raw_bitmap_preview" formatted="false">ビットマップのプレビュー</string>
+    <string name="ui_reading_bitmap" formatted="false">読込中…</string>
+    <string name="ui_restore" formatted="false">復元</string>
+    <string name="ui_restore_and_edit" formatted="false">復元して編集</string>
+    <string name="ui_restore_print_job" formatted="false">ジョブを復元しますか？</string>
+    <string name="ui_rotate" formatted="false">回転</string>
+    <string name="ui_rounded" formatted="false">角丸</string>
+    <string name="ui_save_to_library" formatted="false">素材に保存</string>
+    <string name="ui_saved_drawings" formatted="false">保存した絵</string>
+    <string name="ui_saving_job" formatted="false">ジョブを保存中</string>
+    <string name="ui_scaling" formatted="false">拡大縮小</string>
+    <string name="ui_scanning_for_printers" formatted="false">検索中…</string>
+    <string name="ui_select_a_printer" formatted="false">プリンターを選択してください。</string>
+    <string name="ui_select_an_object_or_layer_first" formatted="false">オブジェクトかレイヤーを選択</string>
+    <string name="ui_select_text_first" formatted="false">文字を選択してください</string>
+    <string name="ui_send_to_back" formatted="false">最背面へ</string>
+    <string name="ui_show_border" formatted="false">枠線を表示</string>
+    <string name="ui_side_margins" formatted="false">左右の余白</string>
+    <string name="ui_snap_to_center" formatted="false">中央に吸着</string>
+    <string name="ui_square" formatted="false">四角</string>
+    <string name="ui_style_selected_text" formatted="false">選択した文字の書式</string>
+    <string name="ui_tap_to_select" formatted="false">タップして選択</string>
+    <string name="ui_text_box" formatted="false">テキスト枠</string>
+    <string name="ui_text_layout" formatted="false">文字のレイアウト</string>
+    <string name="ui_thick_12_dots" formatted="false">太 · 12ドット</string>
+    <string name="ui_thin_2_dots" formatted="false">細 · 2ドット</string>
+    <string name="ui_this_replaces_the_current_content_in_that_mode" formatted="false">同じモードの内容を置き換えます。</string>
+    <string name="ui_threshold" formatted="false">しきい値</string>
+    <string name="ui_trim_blank_rows" formatted="false">末尾の空白を除去</string>
+    <string name="ui_turn_on_bluetooth_in_settings" formatted="false">設定でBluetoothをオンにしてください。</string>
+    <string name="ui_undo" formatted="false">元に戻す</string>
+    <string name="ui_up_to_24_layers_per_sheet" formatted="false">最大24レイヤー</string>
+    <string name="ui_use_an_image_under_40_megapixels" formatted="false">4000万画素未満の画像を選択</string>
+    <string name="ui_use_asset" formatted="false">素材を使用</string>
+    <string name="ui_vertical_margins" formatted="false">上下の余白</string>
+    <string name="ui_view_asset" formatted="false">素材を表示</string>
+    <string name="ui_view_bitmap" formatted="false">ビットマップ表示</string>
+    <string name="ui_view_print_content" formatted="false">印刷内容を表示</string>
+    <string name="ui_web_link" formatted="false">リンク</string>
+    <string name="ui_width" formatted="false">幅</string>
+    <string name="ui_workspace_presets" formatted="false">作業設定</string>
+    <string name="ui_print_summary">%1$d部 · 濃度%2$d · 印刷前%3$d行、印刷後%4$d行</string>
+    <string name="ui_feed_each">各部の後</string>
+    <string name="ui_feed_batch">最後のみ</string>
+    <string name="ui_scan_failed">検索失敗（%1$d）</string>
+    <string name="ui_saved_asset">保存済み · %1$s</string>
+    <string name="ui_set_density">濃度を%1$dに設定しますか？</string>
+    <string name="ui_asset_count">素材 · %1$d</string>
+    <string name="ui_history_count">履歴 · %1$d</string>
+    <string name="ui_number_range">%1$d～%2$dの整数を入力</string>
+</resources>

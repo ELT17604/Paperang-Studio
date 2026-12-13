@@ -14,28 +14,28 @@ internal sealed partial class WorkspaceWindow : Window
 {
 	private readonly ClientSession? trayHost;
 	private ClientSession tray => trayHost ?? throw new InvalidOperationException("检查模式不访问打印机或中转。");
-	private readonly TextBox text = new() { Header = "纸条正文", AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 140, MaxLength = 10000 };
+	private readonly TextBox text = new() { Header = StudioLanguage.Text("纸条正文"), AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 140, MaxLength = 10000 };
 	private readonly NumberBox font = Number("字号（像素）", 8, 96, 30);
 	private readonly ComboBox fontFamily = Choice("打印字体", "Microsoft YaHei", "Segoe UI", "Arial", "Consolas");
 	private readonly ComboBox alignment = Choice("对齐", "居中", "居左", "居右");
-	private readonly CheckBox bold = new() { Content = "粗体" };
+	private readonly CheckBox bold = new() { Content = StudioLanguage.Text("粗体") };
 	private readonly NumberBox margin = Number("左右页边距（px）", 0, 120, 0);
 	private readonly NumberBox marginY = Number("上下页边距（px）", 0, 200, 0);
 	private readonly NumberBox spacing = Number("行间距（点）", 0, 48, 4);
-	private readonly CheckBox trim = new() { Content = "预览时裁掉末尾空白行" };
+	private readonly CheckBox trim = new() { Content = StudioLanguage.Text("预览时裁掉末尾空白行") };
 	private readonly NumberBox threshold = Number("黑白阈值", 0, 255, 128);
 	private readonly NumberBox density = Number("浓度", 0, 100, 100);
 	private readonly NumberBox copies = Number("份数", 1, 20, 1);
 	private readonly NumberBox before = Number("打印前送纸（行）", 0, 2000, 0);
 	private readonly NumberBox feed = Number("批后送纸（行）", 0, 2000, P2Defaults.FinalFeed);
 	private readonly NumberBox manual = Number("手动送纸（行）", 1, 2000, P2Defaults.FinalFeed);
-	private readonly CheckBox between = new() { Content = "每份之间也执行批后送纸" };
-	private readonly CheckBox keepHistory = new() { Content = "发送成功后将这份内容保存到本机历史" };
-	private readonly TextBox materialName = new() { Header = "素材名称", MaxLength = 80 };
-	private readonly ListView library = new() { Header = "本机已保存的素材与打印历史", SelectionMode = ListViewSelectionMode.Single,
+	private readonly CheckBox between = new() { Content = StudioLanguage.Text("每份之间也执行批后送纸") };
+	private readonly CheckBox keepHistory = new() { Content = StudioLanguage.Text("发送成功后将这份内容保存到本机历史") };
+	private readonly TextBox materialName = new() { Header = StudioLanguage.Text("素材名称"), MaxLength = 80 };
+	private readonly ListView library = new() { Header = StudioLanguage.Text("本机已保存的素材与打印历史"), SelectionMode = ListViewSelectionMode.Single,
 		MinHeight = 160, MaxHeight = 400, HorizontalAlignment = HorizontalAlignment.Stretch };
 	private readonly StackPanel relayConnection = new() { Spacing = 12 };
-	private readonly TextBox qrText = new() { Header = "二维码内容", MaxLength = 1500 };
+	private readonly TextBox qrText = new() { Header = StudioLanguage.Text("二维码内容"), MaxLength = 1500 };
 	private readonly NumberBox qrWidth = Number("二维码最大宽度（点）", 64, 576, 240);
 	private readonly ComboBox qrCorrection = Choice("二维码纠错等级", "M", "L", "Q", "H");
 	private readonly NumberBox blockGap = Number("排版块前留白（行）", 0, 200, 8);
@@ -49,7 +49,7 @@ internal sealed partial class WorkspaceWindow : Window
 	private readonly StackPanel relay = new() { Spacing = 12 };
 	private readonly StackPanel archive = new() { Spacing = 12 };
 	private readonly StackPanel output = new() { Spacing = 12, Padding = new Thickness(24) };
-	private readonly Button cancel = new() { Content = "取消发送", IsEnabled = false };
+	private readonly Button cancel = new() { Content = StudioLanguage.Text("取消发送"), IsEnabled = false };
 	private CancellationTokenSource? operation;
 	private Raster? raster;
 	private TextDraft? previewDraft;
@@ -67,22 +67,22 @@ internal sealed partial class WorkspaceWindow : Window
 		navigation.Style = (Style)Application.Current.Resources["StudioNavigation"];
 		navigation.ExpandedModeThresholdWidth = 1200;
 		navigation.PaneDisplayMode = NavigationViewPaneDisplayMode.Auto;
-		var workspaceItem = new NavigationViewItem { Content = "打印工作台", Icon = new SymbolIcon(Symbol.Edit), Tag = "workspace" };
-		var printerItem = new NavigationViewItem { Content = "打印机", Icon = new SymbolIcon(Symbol.Print), Tag = "printer" };
-		var archiveItem = new NavigationViewItem { Content = "打印记录与素材", Icon = new SymbolIcon(Symbol.Library), Tag = "archive" };
-		var relayItem = new NavigationViewItem { Content = "远程打印", Icon = new SymbolIcon(Symbol.World), Tag = "relay" };
+		var workspaceItem = new NavigationViewItem { Content = StudioLanguage.Text("打印工作台"), Icon = new SymbolIcon(Symbol.Edit), Tag = "workspace" };
+		var printerItem = new NavigationViewItem { Content = StudioLanguage.Text("打印机"), Icon = new SymbolIcon(Symbol.Print), Tag = "printer" };
+		var archiveItem = new NavigationViewItem { Content = StudioLanguage.Text("打印记录与素材"), Icon = new SymbolIcon(Symbol.Library), Tag = "archive" };
+		var relayItem = new NavigationViewItem { Content = StudioLanguage.Text("远程打印"), Icon = new SymbolIcon(Symbol.World), Tag = "relay" };
 		navigation.MenuItems.Add(workspaceItem);
 		navigation.MenuItems.Add(printerItem);
 		navigation.MenuItems.Add(archiveItem);
 		navigation.MenuItems.Add(relayItem);
-		navigation.MenuItems.Add(new NavigationViewItem { Content = "纸条模板", Icon = new SymbolIcon(Symbol.Document), Tag = "templates" });
-		navigation.MenuItems.Add(new NavigationViewItem { Content = "工程查询", Icon = new SymbolIcon(Symbol.Setting), Tag = "engineering" });
-		navigation.MenuItems.Add(new NavigationViewItem { Content = "访问与任务管理", Icon = new SymbolIcon(Symbol.Permissions), Tag = "administration" });
-		navigation.MenuItems.Add(new NavigationViewItem { Content = "本地 API", Icon = new SymbolIcon(Symbol.Link), Tag = "api" });
-		navigation.MenuItems.Add(new NavigationViewItem { Content = "纸带终端", Icon = new SymbolIcon(Symbol.Keyboard), Tag = "terminal" });
-		navigation.MenuItems.Add(new NavigationViewItem { Content = "设置与关于", Icon = new SymbolIcon(Symbol.Help), Tag = "preferences" });
+		navigation.MenuItems.Add(new NavigationViewItem { Content = StudioLanguage.Text("纸条模板"), Icon = new SymbolIcon(Symbol.Document), Tag = "templates" });
+		navigation.MenuItems.Add(new NavigationViewItem { Content = StudioLanguage.Text("工程查询"), Icon = new SymbolIcon(Symbol.Setting), Tag = "engineering" });
+		navigation.MenuItems.Add(new NavigationViewItem { Content = StudioLanguage.Text("访问与任务管理"), Icon = new SymbolIcon(Symbol.Permissions), Tag = "administration" });
+		navigation.MenuItems.Add(new NavigationViewItem { Content = StudioLanguage.Text("本地 API"), Icon = new SymbolIcon(Symbol.Link), Tag = "api" });
+		navigation.MenuItems.Add(new NavigationViewItem { Content = StudioLanguage.Text("纸带终端"), Icon = new SymbolIcon(Symbol.Keyboard), Tag = "terminal" });
+		navigation.MenuItems.Add(new NavigationViewItem { Content = StudioLanguage.Text("设置与关于"), Icon = new SymbolIcon(Symbol.Help), Tag = "preferences" });
 		var sessionControls = new StackPanel { Spacing = 10, Padding = new Thickness(12) };
-		var allowPaper = new ToggleSwitch { Header = "全局允许耗纸", OnContent = "允许打印与送纸", OffContent = "暂停耗纸" };
+		var allowPaper = new ToggleSwitch { Header = StudioLanguage.Text("全局允许耗纸"), OnContent = StudioLanguage.Text("允许打印与送纸"), OffContent = StudioLanguage.Text("暂停耗纸") };
 		allowPaper.IsOn = trayHost?.AllowPaper ?? false;
 		allowPaper.Toggled += (_, _) =>
 		{
@@ -95,7 +95,7 @@ internal sealed partial class WorkspaceWindow : Window
 		};
 		sessionControls.Children.Add(allowPaper);
 		sessionControls.Children.Add(new TextBlock { Text = "v" + Program.Version, FontSize = 11 });
-		var stopOperation = new Button { Content = "取消当前操作" };
+		var stopOperation = new Button { Content = StudioLanguage.Text("取消当前操作") };
 		stopOperation.Click += (_, _) => { operation?.Cancel(); trayHost?.CancelCurrent(); };
 		sessionControls.Children.Add(stopOperation);
 		navigation.PaneFooter = sessionControls;
@@ -153,9 +153,9 @@ internal sealed partial class WorkspaceWindow : Window
 			RefreshPrinterConnection();
 			bool paperAllowed = trayHost?.AllowPaper ?? false;
 			if (allowPaper.IsOn != paperAllowed) allowPaper.IsOn = paperAllowed;
-			connectionStatus.Text = trayHost?.DeviceStatus ?? "未连接打印机";
+			connectionStatus.Text = StudioLanguage.Text(trayHost?.DeviceStatus ?? "未连接打印机");
 			RefreshPrintSummary();
-			relayStatus.Text = trayHost?.RelayStatus ?? "尚未连接中转服务器";
+			relayStatus.Text = StudioLanguage.Text(trayHost?.RelayStatus ?? "尚未连接中转服务器");
 			deviceProgress.Value = Math.Clamp(trayHost?.Progress ?? 0, 0, 1) * 100;
 			deviceProgress.Visibility = trayHost?.Working == true ? Visibility.Visible : Visibility.Collapsed;
 			sessionJobs.ItemsSource = trayHost?.Jobs ?? [];
@@ -303,8 +303,8 @@ internal sealed partial class WorkspaceWindow : Window
 		archive.Children.Add(ActionButton("删除所选项…", async _ =>
 		{
 			var entry = SelectedEntry();
-			var dialog = new ContentDialog { Title = "删除保存的内容？", Content = entry.ToString(), XamlRoot = archive.XamlRoot,
-			                                PrimaryButtonText = "删除", CloseButtonText = "取消", DefaultButton = ContentDialogButton.Close };
+			var dialog = new ContentDialog { Title = StudioLanguage.Text("删除保存的内容？"), Content = entry.ToString(), XamlRoot = archive.XamlRoot,
+			                                PrimaryButtonText = StudioLanguage.Text("删除"), CloseButtonText = StudioLanguage.Text("取消"), DefaultButton = ContentDialogButton.Close };
 			if (await dialog.ShowAsync() != ContentDialogResult.Primary)
 				return;
 			WorkspaceLibrary.Remove(entry.Id);
@@ -441,11 +441,11 @@ internal sealed partial class WorkspaceWindow : Window
 		if (!tray.AllowPaper) throw new InvalidOperationException("耗纸已暂停，请先开启左侧“全局允许耗纸”。");
 		var options = CurrentOptions();
 		bool saveHistory = keepHistory.IsChecked == true;
-		var dialog = new ContentDialog { Title = "打印这份预览？", XamlRoot = document.XamlRoot,
+		var dialog = new ContentDialog { Title = StudioLanguage.Text("打印这份预览？"), XamlRoot = document.XamlRoot,
 		                                Content = $"位图 {snapshot.Height} 行 × {options.Copies} 份，浓度 {options.Density}。\n" +
 		                                          $"前送纸 {options.Before} 行，后送纸 {options.After} 行" +
 		                                          (options.BetweenCopies ? "（每份）" : "（整批末尾）"),
-		                                PrimaryButtonText = "发送到 P2", CloseButtonText = "取消", DefaultButton = ContentDialogButton.Close };
+		                                PrimaryButtonText = StudioLanguage.Text("发送到 P2"), CloseButtonText = StudioLanguage.Text("取消"), DefaultButton = ContentDialogButton.Close };
 		if (await dialog.ShowAsync() != ContentDialogResult.Primary)
 			return;
 		cancel.IsEnabled = true;
@@ -497,7 +497,7 @@ internal sealed partial class WorkspaceWindow : Window
 	}
 	private Button ActionButton(string label, Func<CancellationToken, Task> action)
 	{
-		var button = new Button { Content = label };
+		var button = new Button { Content = StudioLanguage.Text(label) };
 		BindAction(button, action);
 		return button;
 	}
@@ -545,16 +545,16 @@ internal sealed partial class WorkspaceWindow : Window
 		action();
 		return Task.CompletedTask;
 	});
-	private static TextBlock Heading(string title) => new() { Text = title, FontSize = 28, FontFamily = new FontFamily("Georgia"), FontWeight = Microsoft.UI.Text.FontWeights.Normal, TextWrapping = TextWrapping.Wrap };
+	private static TextBlock Heading(string title) => new() { Text = StudioLanguage.Text(title), FontSize = 28, FontFamily = new FontFamily("Georgia"), FontWeight = Microsoft.UI.Text.FontWeights.Normal, TextWrapping = TextWrapping.Wrap };
 	private static FrameworkElement PropertyGroup(string title, FrameworkElement content, bool expanded = false)
 	{
 		var panel = new StackPanel { Spacing = 12 };
-		panel.Children.Add(new TextBlock { Text = title, FontSize = 16, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+		panel.Children.Add(new TextBlock { Text = StudioLanguage.Text(title), FontSize = 16, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
 		panel.Children.Add(content);
 		return new Border { Tag = title, Child = panel, Style = (Style)Application.Current.Resources["StudioCard"] };
 	}
 	private static FrameworkElement CollapsibleGroup(string title, FrameworkElement content) =>
-		new Expander { Header = title, Content = content, IsExpanded = false, HorizontalAlignment = HorizontalAlignment.Stretch,
+		new Expander { Header = StudioLanguage.Text(title), Content = content, IsExpanded = false, HorizontalAlignment = HorizontalAlignment.Stretch,
 			HorizontalContentAlignment = HorizontalAlignment.Stretch };
 	private static Grid TwoColumns(FrameworkElement first, FrameworkElement second)
 	{
@@ -569,10 +569,10 @@ internal sealed partial class WorkspaceWindow : Window
 		Grid.SetColumn(second, 1);
 		return grid;
 	}
-	private static TextBlock Paragraph(string text) => new() { Text = text, TextWrapping = TextWrapping.Wrap };
-	private static ComboBox Choice(string label, params string[] options) => new() { Header = label, ItemsSource = options, SelectedIndex = 0 };
+	private static TextBlock Paragraph(string text) => new() { Text = StudioLanguage.Text(text), TextWrapping = TextWrapping.Wrap };
+	private static ComboBox Choice(string label, params string[] options) => new() { Header = StudioLanguage.Text(label), ItemsSource = options, ItemTemplate = (DataTemplate)Application.Current.Resources["LocalizedChoice"], SelectedIndex = 0 };
 	private static NumberBox Number(string label, int minimum, int maximum, int value) =>
-	    new() { Header = label, Minimum = minimum, Maximum = maximum, Value = value, SpinButtonPlacementMode = NumberBoxSpinButtonPlacementMode.Compact };
+	    new() { Header = StudioLanguage.Text(label), Minimum = minimum, Maximum = maximum, Value = value, SpinButtonPlacementMode = NumberBoxSpinButtonPlacementMode.Compact };
 	private static int Value(NumberBox control)
 	{
 		if (!double.IsFinite(control.Value) || control.Value != Math.Truncate(control.Value) ||

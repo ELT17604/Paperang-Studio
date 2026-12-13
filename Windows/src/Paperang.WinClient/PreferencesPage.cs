@@ -31,7 +31,17 @@ internal sealed partial class WorkspaceWindow
 			catch (Exception error) { Report(error.Message, InfoBarSeverity.Error); }
 		};
 		preferencesPage.Children.Add(theme);
-		var startup = new CheckBox { Content = "登录 Windows 后在后台启动 WinClient" };
+		var language = Choice("界面语言", "跟随系统", "简体中文", "English", "日本語", "Svenska");
+		language.SelectedIndex = StudioLanguage.SelectedIndex;
+		language.SelectionChanged += (_, _) =>
+		{
+			if (language.SelectedIndex < 0) return;
+			try { StudioLanguage.Save(language.SelectedIndex); }
+			catch (Exception error) { Report(error.Message, InfoBarSeverity.Error); }
+		};
+		preferencesPage.Children.Add(language);
+		preferencesPage.Children.Add(Paragraph("重启后应用语言设置"));
+		var startup = new CheckBox { Content = StudioLanguage.Text("登录 Windows 后在后台启动 WinClient") };
 		try { startup.IsChecked = trayHost?.Settings().StartAtLogin ?? StartupRegistration.Enabled; }
 		catch (Exception error) { Report(error.Message, InfoBarSeverity.Error); }
 		preferencesPage.Children.Add(startup);
@@ -56,9 +66,9 @@ internal sealed partial class WorkspaceWindow
 			await File.WriteAllTextAsync(file.Path, System.Text.Json.JsonSerializer.Serialize(export, Paperang.Core.RelayClient.Json), token);
 		}));
 		preferencesPage.Children.Add(Heading("关于 Paperang Studio"));
-		preferencesPage.Children.Add(Paragraph("版本 " + Program.Version + "\n© 2026 ELT Group"));
-		preferencesPage.Children.Add(new HyperlinkButton { Content = "GitHub 发布与更新", NavigateUri = new Uri("https://github.com/ELT17604/Paperang-Studio/releases") });
-		preferencesPage.Children.Add(new HyperlinkButton { Content = "项目源码与使用说明", NavigateUri = new Uri("https://github.com/ELT17604/Paperang-Studio") });
+		preferencesPage.Children.Add(Paragraph(StudioLanguage.Text("版本") + " " + Program.Version + "\n© 2026 ELT Group"));
+		preferencesPage.Children.Add(new HyperlinkButton { Content = StudioLanguage.Text("GitHub 发布与更新"), NavigateUri = new Uri("https://github.com/ELT17604/Paperang-Studio/releases") });
+		preferencesPage.Children.Add(new HyperlinkButton { Content = StudioLanguage.Text("项目源码与使用说明"), NavigateUri = new Uri("https://github.com/ELT17604/Paperang-Studio") });
 		preferencesPage.Children.Add(new HyperlinkButton { Content = "ELT Forma Design System", NavigateUri = new Uri("https://github.com/ELT17604/EFDS") });
 	}
 	internal Task StopTerminalSessionAsync() => terminal?.StopAsync() ?? Task.CompletedTask;

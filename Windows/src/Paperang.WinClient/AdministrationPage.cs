@@ -12,19 +12,19 @@ internal sealed partial class WorkspaceWindow
 {
 	private readonly StackPanel administrationPage = new() { Spacing = 12 };
 	private readonly ComboBox adminCategory = Choice("管理类别", "凭证", "身份", "浏览器会话", "任务历史", "审计记录");
-	private readonly TextBox adminUser = new() { Header = "稳定用户 ID 筛选", MaxLength = 128 };
-	private readonly CheckBox adminHideRevoked = new() { Content = "隐藏已吊销", IsChecked = true };
+	private readonly TextBox adminUser = new() { Header = StudioLanguage.Text("稳定用户 ID 筛选"), MaxLength = 128 };
+	private readonly CheckBox adminHideRevoked = new() { Content = StudioLanguage.Text("隐藏已吊销"), IsChecked = true };
 	private readonly ComboBox adminLimit = Choice("每页", "25", "50", "100");
 	private readonly ListView adminRows = new() { MaxHeight = 360 };
 	private readonly TextBox adminDetail = new() { Header = "详情", IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MaxHeight = 300 };
-	private readonly TextBox adminName = new() { Header = "展示名称", MaxLength = 80 };
+	private readonly TextBox adminName = new() { Header = StudioLanguage.Text("展示名称"), MaxLength = 80 };
 	private readonly ComboBox adminRole = Choice("权限", "A", "B", "C", "M");
 	private readonly ComboBox adminKind = Choice("凭证种类", "token", "passphrase");
 	private readonly PasswordBox adminPassword = new() { Header = "自定义口令（可选）" };
 	private readonly TextBox adminIdentity = new() { Header = "关联已有身份 ID（空白新建）", MaxLength = 128 };
 	private readonly TextBlock adminStatus = Paragraph("已锁定，请使用已配对的所有者私钥登录。");
 	private RelayClient? adminClient;
-	private readonly PasswordBox adminCredential = new() { Header = "C 密钥或完整口令", MaxLength = 512 };
+	private readonly PasswordBox adminCredential = new() { Header = StudioLanguage.Text("C 密钥或完整口令"), MaxLength = 512 };
 	private DateTimeOffset adminExpires = DateTimeOffset.MaxValue;
 	private readonly TextBox adminServer = new() { Header = "管理服务器根地址", PlaceholderText = "https://relay.example.com" };
 	private readonly CheckBox adminHttp = new() { Content = "允许管理服务器使用公网 HTTP" };

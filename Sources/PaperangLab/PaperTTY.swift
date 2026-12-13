@@ -236,29 +236,29 @@ extension Content
 		{
 			HStack
 			{
-				Label(lab.ttyName, systemImage: "terminal").font(.headline.monospaced())
+				Label(ui(lab.ttyName), systemImage: "terminal").font(.headline.monospaced())
 				Spacer()
-				Text(lab.ttyRunning ? "zsh · PID \(lab.terminal?.pid ?? 0) · TERM=dumb" : "未运行").foregroundStyle(
+				Text(lab.ttyRunning ? "zsh · PID \(lab.terminal?.pid ?? 0) · TERM=dumb" : ui("未运行")).foregroundStyle(
 					.secondary)
-				Button("导出文本", action: lab.exportTTY)
+				Button(ui("导出文本"), action: lab.exportTTY)
 			}
 			if !lab.ttyRunning
 			{
-				GroupBox("启动真实本地PTY")
+				GroupBox(ui("启动真实本地PTY"))
 				{
 					VStack
 					{
 						HStack
 						{
-							TextField("工作目录", text: $lab.ttyDirectory)
-							Button("选择目录", action: lab.chooseTTYDirectory)
+							TextField(ui("工作目录"), text: $lab.ttyDirectory)
+							Button(ui("选择目录"), action: lab.chooseTTYDirectory)
 						}
 						HStack
 						{
-							integer("列", value: $lab.ttyColumns, range: 20...200)
-							integer("行", value: $lab.ttyRows, range: 5...100)
-							Toggle("加载用户.zshrc", isOn: $lab.ttyLoadProfile)
-							Button("启动终端", action: lab.startTTY).buttonStyle(StudioPrimaryButton())
+							integer(ui("列"), value: $lab.ttyColumns, range: 20...200)
+							integer(ui("行"), value: $lab.ttyRows, range: 5...100)
+							Toggle(ui("加载用户.zshrc"), isOn: $lab.ttyLoadProfile)
+							Button(ui("启动终端"), action: lab.startTTY).buttonStyle(StudioPrimaryButton())
 						}
 					}.padding(6)
 				}
@@ -270,7 +270,7 @@ extension Content
 				{
 					VStack(alignment: .leading)
 					{
-						Text(lab.ttyScreen.isEmpty ? "等待终端输出…" : lab.ttyScreen).font(
+						Text(lab.ttyScreen.isEmpty ? ui("等待终端输出…") : lab.ttyScreen).font(
 							.system(size: 13, design: .monospaced)
 						).foregroundStyle(.green).textSelection(.enabled).frame(
 							maxWidth: .infinity, alignment: .leading)
@@ -285,12 +285,12 @@ extension Content
 			{
 				if lab.ttyPrivateInput
 				{
-					SecureField("隐私输入", text: $lab.ttyInput).onSubmit(lab.sendTTY)
+					SecureField(ui("隐私输入"), text: $lab.ttyInput).onSubmit(lab.sendTTY)
 				} else
 				{
-					TextField("输入命令或交互式回答，按回车发送", text: $lab.ttyInput).onSubmit(lab.sendTTY)
+					TextField(ui("输入命令或交互式回答，按回车发送"), text: $lab.ttyInput).onSubmit(lab.sendTTY)
 				}
-				Button("发送回车", action: lab.sendTTY)
+				Button(ui("发送回车"), action: lab.sendTTY)
 			}.textFieldStyle(.roundedBorder).disabled(!lab.ttyRunning)
 			HStack
 			{
@@ -318,8 +318,8 @@ extension Content
 				{
 					lab.ttyKey([27, 91, 66])
 				}
-				Button("停止shell", role: .destructive, action: lab.stopTTY)
-				Toggle("隐私输入：暂停记录", isOn: $lab.ttyPrivateInput).onChange(of: lab.ttyPrivateInput)
+				Button(ui("停止shell"), role: .destructive, action: lab.stopTTY)
+				Toggle(ui("隐私输入：暂停记录"), isOn: $lab.ttyPrivateInput).onChange(of: lab.ttyPrivateInput)
 				{
 					_, v in
 					if v
@@ -329,39 +329,39 @@ extension Content
 					}
 				}
 			}.disabled(!lab.ttyRunning)
-			GroupBox("实体纸带")
+			GroupBox(ui("实体纸带"))
 			{
 				VStack(alignment: .leading, spacing: 8)
 				{
 					HStack
 					{
-						Toggle("自动打印终端输出", isOn: $lab.ttyAutoPrint)
+						Toggle(ui("自动打印终端输出"), isOn: $lab.ttyAutoPrint)
 						Spacer()
-						Text("待提交 \(lab.ttyPendingCount) 字符")
+						Text(ui("待提交字符") + " · " + String(lab.ttyPendingCount))
 					}
 					HStack
 					{
-						integer("空闲批处理 秒", value: $lab.ttyIdleSeconds, range: 1...15)
-						integer("每批送纸 行", value: $lab.ttyFeed, range: 0...300)
-						slider("终端字号", value: $lab.ttyFontSize, range: 8...18, step: 1)
+						integer(ui("空闲批处理 秒"), value: $lab.ttyIdleSeconds, range: 1...15)
+						integer(ui("每批送纸 行"), value: $lab.ttyFeed, range: 0...300)
+						slider(ui("终端字号"), value: $lab.ttyFontSize, range: 8...18, step: 1)
 					}
 					HStack
 					{
-						Button("立即打印缓冲")
+						Button(ui("立即打印缓冲"))
 						{
 							lab.pumpTTY(manual: true)
 						}.disabled(lab.busy)
-						Button("丢弃待打印缓冲", action: lab.discardTTY)
+						Button(ui("丢弃待打印缓冲"), action: lab.discardTTY)
 						if lab.busy
 						{
-							Button("停止打印并断开", role: .destructive, action: lab.stopJob)
+							Button(ui("停止打印并断开"), role: .destructive, action: lab.stopJob)
 						}
 					}
-					Text(lab.ttyMessage).font(.caption).textSelection(.enabled)
+					Text(language.label(lab.ttyMessage)).font(.caption).textSelection(.enabled)
 				}.padding(6)
 			}
 			Text(
-				"这里运行真实shell，命令按当前用户权限执行。纸带模式不模拟可擦除的全屏终端；ANSI颜色会清除。默认不加载用户配置、不自动打印。每批浓度固定100；连续纸带可将额外送纸设为0，末尾在工作台手动送150行撕取。隐私模式开启期间丢弃输出，不会补打印。"
+				ui("这里运行真实shell，命令按当前用户权限执行。纸带模式不模拟可擦除的全屏终端；ANSI颜色会清除。默认不加载用户配置、不自动打印。每批浓度固定100；连续纸带可将额外送纸设为0，末尾在工作台手动送150行撕取。隐私模式开启期间丢弃输出，不会补打印。")
 			).font(.caption).foregroundStyle(.secondary)
 		}
 	}

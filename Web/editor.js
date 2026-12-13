@@ -25,9 +25,9 @@ const families = [
   ['monospace', 'Monospace', '等宽'],
 ];
 const alignments = [
-  ['left', 'Left', '左对齐'],
+  ['left', 'Align left', '左对齐'],
   ['center', 'Center', '居中'],
-  ['right', 'Right', '右对齐'],
+  ['right', 'Align right', '右对齐'],
 ];
 const defaultStyle = { font: 'sans-serif', size: 30, space: 4, bold: false, align: 'left' };
 const styleFont = (font) =>
@@ -491,7 +491,7 @@ export function mountEditor(container, preview, { t, onChange, onError, onSettin
     };
     if (!layers.length) return;
     const menu = node('select');
-    layers.forEach((l, i) => menu.add(new Option(i + 1 + ' · ' + (l.name || t(...kinds[l.kind])), i)));
+    layers.forEach((l, i) => menu.add(new Option(i + 1 + ' · ' + (l.name || (l.kind === 'image' ? t('Drawing', '手绘') : t(...kinds[l.kind]))), i)));
     menu.selectedIndex = selected;
     menu.onchange = () => {
       selected = menu.selectedIndex;
@@ -594,7 +594,7 @@ export function mountEditor(container, preview, { t, onChange, onError, onSettin
         ctx = cv.getContext('2d');
       strokes.forEach((stroke) => drawStroke(ctx, stroke));
       mode = 'layout';
-      addLayer('image', cv, t('Drawing', '手绘'));
+      addLayer('image', cv);
     }).disabled = !strokes.length;
   }
   async function importJSON(text, name, current) {

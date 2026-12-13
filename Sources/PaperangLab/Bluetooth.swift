@@ -46,7 +46,7 @@ final class Lab: NSObject, ObservableObject, @preconcurrency CBCentralManagerDel
 	@Published var busy = false
 	@Published var scanning = false
 	@Published var error = ""
-	@Published var text = "Hello Paperang P2!\n你好，喵喵机。"
+	@Published var text = "Hello Paperang P2!"
 	{ didSet { schedulePreview() } }
 	@Published var settings = PrintSettings()
 	{ didSet { schedulePreview() } }
@@ -347,10 +347,10 @@ final class Lab: NSObject, ObservableObject, @preconcurrency CBCentralManagerDel
 			central.stopScan()
 			scanning = false
 			scanTask = nil
-			scanSummary = "扫描结束：\(scanBroadcastIDs.count)个广播设备，\(visibleDevices.count)个当前筛选结果"
+			scanSummary = ui("扫描结束") + " · \(ui("广播设备")) \(scanBroadcastIDs.count) · \(ui("当前筛选结果")) \(visibleDevices.count)"
 			if scanBroadcastIDs.isEmpty
 			{
-				scanSummary += "；可点击重新初始化扫描"
+				scanSummary += " · " + ui("可点击重新初始化扫描")
 			}
 			log("SCAN", scanSummary)
 		}
@@ -370,7 +370,7 @@ final class Lab: NSObject, ObservableObject, @preconcurrency CBCentralManagerDel
 		{
 			log("DISCOVER", "\(name) · \(RSSI.intValue)dBm · \(p.identifier)")
 		}
-		scanSummary = "扫描中：\(scanBroadcastIDs.count)个广播设备，\(visibleDevices.count)个当前筛选结果"
+		scanSummary = ui("扫描中…") + " · \(ui("广播设备")) \(scanBroadcastIDs.count) · \(ui("当前筛选结果")) \(visibleDevices.count)"
 		if DeviceMatcher.paperang(name)
 		{
 			var recent = UserDefaults.standard.dictionary(forKey: "ble.recentPrinters") as? [String: String] ?? [:]
@@ -396,7 +396,7 @@ final class Lab: NSObject, ObservableObject, @preconcurrency CBCentralManagerDel
 		stopScan()
 		peripheral = p
 		p.delegate = self
-		state = "连接 \(p.name ?? id.uuidString)"
+		state = ui("连接") + " \(p.name ?? id.uuidString)"
 		central.connect(p)
 		Task
 		{

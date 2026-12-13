@@ -11,7 +11,7 @@ namespace Paperang.WinClient;
 internal sealed partial class WorkspaceWindow
 {
 	private readonly StackPanel terminalPage = new() { Spacing = 12 };
-	private readonly TextBox terminalDirectory = new() { Header = "工作目录", Text = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) };
+	private readonly TextBox terminalDirectory = new() { Header = StudioLanguage.Text("工作目录"), Text = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) };
 	private readonly ComboBox terminalShell = Choice("Shell", "cmd.exe", "Windows PowerShell");
 	private readonly NumberBox terminalColumns = Number("终端列数", 20, 200, 80);
 	private readonly NumberBox terminalRows = Number("终端行数", 5, 100, 24);
@@ -19,9 +19,9 @@ internal sealed partial class WorkspaceWindow
 	private readonly TextBox terminalScreen = new() { Header = "终端输出", IsReadOnly = true, AcceptsReturn = true,
 		TextWrapping = TextWrapping.Wrap, Height = 300, FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Consolas") };
 	private readonly TextBox terminalInput = new() { Header = "输入命令或交互式回答", MaxLength = 8192 };
-	private readonly PasswordBox terminalSecret = new() { Header = "隐私输入", MaxLength = 8192, Visibility = Visibility.Collapsed };
+	private readonly PasswordBox terminalSecret = new() { Header = StudioLanguage.Text("隐私输入"), MaxLength = 8192, Visibility = Visibility.Collapsed };
 	private readonly CheckBox terminalPrivacy = new() { Content = "隐私输入：暂停显示与记录" };
-	private readonly CheckBox terminalAutomatic = new() { Content = "自动打印终端输出" };
+	private readonly CheckBox terminalAutomatic = new() { Content = StudioLanguage.Text("自动打印终端输出") };
 	private readonly NumberBox terminalIdle = Number("空闲多少秒后自动打印", 1, 60, 3);
 	private readonly NumberBox terminalFont = Number("纸带字号", 8, 32, 16);
 	private readonly NumberBox terminalFeed = Number("每批额外送纸（行）", 0, 300, 0);

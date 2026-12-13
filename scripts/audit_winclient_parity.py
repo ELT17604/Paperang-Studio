@@ -48,7 +48,7 @@ EQUIVALENTS = {
     "选择文件…": "ConnectionPage.cs / owner",
 }
 PARTIAL = {
-    "Language": "PreferencesPage.cs：尚无应用语言选择，界面以中文为主",
+    "Language": "PreferencesPage.cs：支持四种语言，重启后生效；部分高级提示仍为中文",
     "检查 GitHub 更新…": "PreferencesPage.cs：有发布页入口，尚缺 WinClient 发行版本比较",
     "恢复后台自动打印": "Program.cs：托盘目前提供工作台与退出；自动打印开关在远程页面",
     "复制本地 API 令牌": "LocalApiPage.cs：桌面页面可复制令牌；托盘无对应快捷项",

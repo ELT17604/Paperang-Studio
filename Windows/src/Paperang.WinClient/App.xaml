@@ -1,6 +1,7 @@
 <Application
     x:Class="Paperang.WinClient.StudioApp"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:local="using:Paperang.WinClient"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>
         <ResourceDictionary>
@@ -27,6 +28,10 @@
                     <SolidColorBrush x:Key="StudioOutlineBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
+            <local:ChoiceLabelConverter x:Key="ChoiceLabel" />
+            <DataTemplate x:Key="LocalizedChoice">
+                <TextBlock Text="{Binding Converter={StaticResource ChoiceLabel}}" />
+            </DataTemplate>
             <Style x:Key="StudioNavigation" TargetType="NavigationView">
                 <Setter Property="Background" Value="{ThemeResource StudioCanvasBrush}" />
                 <Setter Property="OpenPaneLength" Value="240" />

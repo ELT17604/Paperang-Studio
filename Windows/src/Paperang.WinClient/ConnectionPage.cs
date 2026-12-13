@@ -10,13 +10,13 @@ internal sealed partial class WorkspaceWindow
 {
 	private void BuildConnectionSettings()
 	{
-		var server = new TextBox { Header = "中转服务器根地址", PlaceholderText = "https://relay.example.com" };
-		var owner = new TextBox { Header = "所有者私钥文件路径" };
+		var server = new TextBox { Header = StudioLanguage.Text("中转服务器根地址"), PlaceholderText = "https://relay.example.com" };
+		var owner = new TextBox { Header = StudioLanguage.Text("所有者私钥文件路径") };
 		var authentication = Choice("执行凭证", "所有者私钥", "设备密钥（兼容配置）");
-		var deviceKey = new PasswordBox { Header = "设备执行密钥", MaxLength = 512 };
-		var allowHttp = new CheckBox { Content = "允许公网 HTTP 连接" };
-		var autoConnect = new CheckBox { Content = "启动后自动连接中转" };
-		var reconnect = new CheckBox { Content = "本轮失败后继续重试" };
+		var deviceKey = new PasswordBox { Header = StudioLanguage.Text("设备执行密钥"), MaxLength = 512 };
+		var allowHttp = new CheckBox { Content = StudioLanguage.Text("允许公网 HTTP 连接") };
+		var autoConnect = new CheckBox { Content = StudioLanguage.Text("启动后自动连接中转") };
+		var reconnect = new CheckBox { Content = StudioLanguage.Text("本轮失败后继续重试") };
 		AppSettings? saved = null;
 		try
 		{

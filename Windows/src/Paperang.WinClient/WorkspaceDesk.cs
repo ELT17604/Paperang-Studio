@@ -13,7 +13,7 @@ internal sealed partial class WorkspaceWindow
 	private readonly TextBlock connectionStatus = Paragraph("未连接打印机");
 	private readonly TextBlock relayStatus = Paragraph("尚未连接中转服务器");
 	private readonly ProgressBar deviceProgress = new() { Minimum = 0, Maximum = 100, Visibility = Visibility.Collapsed };
-	private readonly ListView sessionJobs = new() { Header = "本次运行的打印任务", MaxHeight = 240 };
+	private readonly ListView sessionJobs = new() { Header = StudioLanguage.Text("本次运行的打印任务"), MaxHeight = 240 };
 	private readonly Border previewSheet = new() { Background = new SolidColorBrush(Microsoft.UI.Colors.White),
 		BorderBrush = new SolidColorBrush(Microsoft.UI.ColorHelper.FromArgb(255, 215, 218, 224)),
 		BorderThickness = new Thickness(1), MinWidth = 576, MinHeight = 720, HorizontalAlignment = HorizontalAlignment.Center,
@@ -31,8 +31,8 @@ internal sealed partial class WorkspaceWindow
 
 	private readonly TextBlock importedContent = Paragraph("导入 Mac / Android 点阵 JSON 或 RAW 文件，保留其实际打印像素。");
 	private readonly TextBlock printSummary = Paragraph("编辑内容后可打印；预览会自动更新。");
-	private void RefreshPrintSummary() => printSummary.Text = (trayHost?.AllowPaper == true ? "允许打印" : "耗纸已暂停 · 请开启左侧开关") +
-		(raster == null ? " · 等待添加内容" : $" · 576 × {raster.Height} 点 · {copies.Value:0} 份");
+	private void RefreshPrintSummary() => printSummary.Text = StudioLanguage.Text(trayHost?.AllowPaper == true ? "允许打印" : "耗纸已暂停 · 请开启左侧开关") +
+		(raster == null ? " · " + StudioLanguage.Text("等待添加内容") : $" · 576 × {raster.Height} px · {copies.Value:0} {StudioLanguage.Text("份")}");
 	private bool HasActiveContent() => sourceMode switch
 	{
 		"image" => sourceImagePath != null, "raster" => importedRaster != null,
@@ -47,7 +47,7 @@ internal sealed partial class WorkspaceWindow
 		else
 		{
 			previewRevision++; previewTimer?.Stop(); previewDirty = false;
-			raster = null; paper.Source = null; paperHint.Text = "添加内容后将自动显示预览";
+			raster = null; paper.Source = null; paperHint.Text = StudioLanguage.Text("添加内容后将自动显示预览");
 		}
 	}
 	private async Task ImportJson(CancellationToken token)
@@ -65,11 +65,11 @@ internal sealed partial class WorkspaceWindow
 			IsDynamicOverflowEnabled = true, Content = Heading("打印工作台"), MinHeight = 56 };
 		Command("打印…", Symbol.Print, Print);
 		Command("导入文件…", Symbol.OpenFile, Import);
-		var json = new AppBarButton { Label = "导入 JSON", Icon = new SymbolIcon(Symbol.Document) };
+		var json = new AppBarButton { Label = StudioLanguage.Text("导入 JSON"), Icon = new SymbolIcon(Symbol.Document) };
 		BindAction(json, ImportJson); commands.PrimaryCommands.Add(json);
 		Command("导出…", Symbol.Save, Export);
 		PresetCommand("导入参数预设", false); PresetCommand("保存参数预设", true);
-		var abort = new AppBarButton { Label = "取消发送", Icon = new SymbolIcon(Symbol.Cancel), IsEnabled = false };
+		var abort = new AppBarButton { Label = StudioLanguage.Text("取消发送"), Icon = new SymbolIcon(Symbol.Cancel), IsEnabled = false };
 		abort.Click += (_, _) => operation?.Cancel();
 		commands.SecondaryCommands.Add(abort);
 		cancel.RegisterPropertyChangedCallback(Control.IsEnabledProperty, (_, _) => abort.IsEnabled = cancel.IsEnabled);
@@ -134,7 +134,7 @@ internal sealed partial class WorkspaceWindow
 		preview.RowDefinitions.Add(new() { Height = new GridLength(1, GridUnitType.Star) });
 		preview.RowDefinitions.Add(new() { Height = GridLength.Auto });
 		var heading = new StackPanel { Spacing = 6 };
-		heading.Children.Add(new TextBlock { Text = "打印预览", FontSize = 16, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
+		heading.Children.Add(new TextBlock { Text = StudioLanguage.Text("打印预览"), FontSize = 16, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
 		heading.Children.Add(paperHint); preview.Children.Add(heading);
 		AutomationProperties.SetName(paper, "打印预览；排版模式中可拖动对象");
 		paper.HorizontalAlignment = HorizontalAlignment.Center; paper.VerticalAlignment = VerticalAlignment.Top;
@@ -151,8 +151,8 @@ internal sealed partial class WorkspaceWindow
 		{
 			if (previewDirty && HasActiveContent()) await RenderActiveAsync(default);
 			var image = new Microsoft.UI.Xaml.Controls.Image { Source = await RasterImage(RequirePreview()), MaxWidth = 576, Stretch = Stretch.Uniform };
-			await new ContentDialog { Title = "打印预览", Content = new ScrollViewer { Content = image, MaxHeight = 600 },
-				CloseButtonText = "返回编辑", XamlRoot = document.XamlRoot }.ShowAsync();
+			await new ContentDialog { Title = StudioLanguage.Text("打印预览"), Content = new ScrollViewer { Content = image, MaxHeight = 600 },
+				CloseButtonText = StudioLanguage.Text("返回编辑"), XamlRoot = document.XamlRoot }.ShowAsync();
 		});
 		var previewActions = TwoColumns(ActionButton("刷新预览", RenderActiveAsync), enlarge);
 		preview.Children.Add(previewActions); Grid.SetRow(previewActions, 2);
@@ -180,14 +180,14 @@ internal sealed partial class WorkspaceWindow
 		}
 		void Command(string label, Symbol icon, Func<CancellationToken, Task> action)
 		{
-			var command = new AppBarButton { Label = label, Icon = new SymbolIcon(icon) };
+			var command = new AppBarButton { Label = StudioLanguage.Text(label), Icon = new SymbolIcon(icon) };
 			var key = icon switch { Symbol.Print => global::Windows.System.VirtualKey.P, Symbol.OpenFile => global::Windows.System.VirtualKey.O, _ => global::Windows.System.VirtualKey.S };
 			command.KeyboardAccelerators.Add(new KeyboardAccelerator { Key = key, Modifiers = global::Windows.System.VirtualKeyModifiers.Control });
 			commands.PrimaryCommands.Add(command); BindAction(command, action);
 		}
 		void PresetCommand(string label, bool save)
 		{
-			var command = new AppBarButton { Label = label }; commands.SecondaryCommands.Add(command);
+			var command = new AppBarButton { Label = StudioLanguage.Text(label) }; commands.SecondaryCommands.Add(command);
 			BindAction(command, token => PresetFile(save, token));
 		}
 	}

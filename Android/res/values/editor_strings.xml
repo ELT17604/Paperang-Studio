@@ -1,0 +1,184 @@
+<resources>
+    <string name="ui_add_to_layout" formatted="false">Add to layout</string>
+    <string name="ui_add_to_sheet" formatted="false">Add to sheet</string>
+    <string name="ui_align_left" formatted="false">Align left</string>
+    <string name="ui_align_right" formatted="false">Align right</string>
+    <string name="ui_alignment" formatted="false">Alignment</string>
+    <string name="ui_alignment_alt" formatted="false">Alignment</string>
+    <string name="ui_allow_access_to_nearby_devices" formatted="false">Allow access to nearby devices.</string>
+    <string name="ui_apply" formatted="false">Apply</string>
+    <string name="ui_apply_and_verify_density" formatted="false">Apply and verify density</string>
+    <string name="ui_asset_name" formatted="false">Asset name</string>
+    <string name="ui_bluetooth_scan_unavailable" formatted="false">Bluetooth scan unavailable.</string>
+    <string name="ui_bold" formatted="false">Bold</string>
+    <string name="ui_brightness" formatted="false">Brightness</string>
+    <string name="ui_bring_to_front" formatted="false">Bring to front</string>
+    <string name="ui_build_details_unavailable" formatted="false">Build details unavailable</string>
+    <string name="ui_cancel" formatted="false">Cancel</string>
+    <string name="ui_cannot_connect_check_bluetooth_and_nearby_device_per" formatted="false">Cannot connect. Check Bluetooth and nearby device permissions.</string>
+    <string name="ui_cannot_export_preset" formatted="false">Cannot export preset</string>
+    <string name="ui_cannot_load_print_content" formatted="false">Cannot load print content</string>
+    <string name="ui_cannot_open_editable_job" formatted="false">Cannot open editable job</string>
+    <string name="ui_cannot_open_file" formatted="false">Cannot open file</string>
+    <string name="ui_cannot_read_asset" formatted="false">Cannot read asset</string>
+    <string name="ui_cannot_read_preset" formatted="false">Cannot read preset</string>
+    <string name="ui_cannot_restore_job" formatted="false">Cannot restore job</string>
+    <string name="ui_cannot_save_asset_check_storage" formatted="false">Cannot save asset. Check storage.</string>
+    <string name="ui_cannot_save_job_check_storage" formatted="false">Cannot save job. Check storage.</string>
+    <string name="ui_cannot_save_print_content_check_storage" formatted="false">Cannot save print content. Check storage.</string>
+    <string name="ui_center" formatted="false">Center</string>
+    <string name="ui_check_bluetooth_and_nearby_device_permissions_before" formatted="false">Check Bluetooth and nearby device permissions before scanning.</string>
+    <string name="ui_check_the_allowed_range" formatted="false">Check the allowed range</string>
+    <string name="ui_choose_a_valid_raster1_json_or_raw_file" formatted="false">Choose a valid raster1 JSON or .raw file.</string>
+    <string name="ui_choose_an_image_first" formatted="false">Choose an image first</string>
+    <string name="ui_clear" formatted="false">Clear</string>
+    <string name="ui_clear_drawing" formatted="false">Clear drawing?</string>
+    <string name="ui_confirm_feed" formatted="false">Confirm feed</string>
+    <string name="ui_connecting_and_checking_p2" formatted="false">Connecting and checking P2…</string>
+    <string name="ui_content_type" formatted="false">Content type</string>
+    <string name="ui_content_width" formatted="false">Content width</string>
+    <string name="ui_contrast" formatted="false">Contrast (%)</string>
+    <string name="ui_conversion" formatted="false">Conversion</string>
+    <string name="ui_copies" formatted="false">Copies</string>
+    <string name="ui_correction" formatted="false">Correction</string>
+    <string name="ui_create_or_import_a_preview_first" formatted="false">Create or import a preview first</string>
+    <string name="ui_crop_height_px" formatted="false">Crop height (px)</string>
+    <string name="ui_crop_to_fill" formatted="false">Crop to fill</string>
+    <string name="ui_default" formatted="false">Default</string>
+    <string name="ui_delete" formatted="false">Delete</string>
+    <string name="ui_delete_asset" formatted="false">Delete asset</string>
+    <string name="ui_delete_asset_alt" formatted="false">Delete asset?</string>
+    <string name="ui_delete_layer" formatted="false">Delete layer</string>
+    <string name="ui_delete_record" formatted="false">Delete record</string>
+    <string name="ui_delete_selected_layer" formatted="false">Delete selected layer?</string>
+    <string name="ui_delete_this_asset" formatted="false">Delete this asset?</string>
+    <string name="ui_delete_this_record_and_its_content" formatted="false">Delete this record and its content?</string>
+    <string name="ui_deletion_failed_try_again" formatted="false">Deletion failed. Try again.</string>
+    <string name="ui_density" formatted="false">Density · %</string>
+    <string name="ui_disconnect_the_current_printer_first" formatted="false">Disconnect the current printer first.</string>
+    <string name="ui_disconnected_data_already_received_may_still_print" formatted="false">Disconnected. Data already received may still print.</string>
+    <string name="ui_dots" formatted="false">Dots</string>
+    <string name="ui_drag_objects_or_handles_use_two_fingers_to_pan_or_zo" formatted="false">Drag objects or handles. Use two fingers to pan or zoom.</string>
+    <string name="ui_draw_a_note" formatted="false">Draw a note</string>
+    <string name="ui_draw_with_a_finger_or_pen_pan_or_zoom_with_two_finge" formatted="false">Draw with a finger or pen · Pan or zoom with two fingers · mm</string>
+    <string name="ui_drawing_canvas_with_millimeter_rulers" formatted="false">Drawing canvas with millimeter rulers</string>
+    <string name="ui_email" formatted="false">Email</string>
+    <string name="ui_enter_an_asset_name" formatted="false">Enter an asset name</string>
+    <string name="ui_enter_or_import_content_to_preview" formatted="false">Enter or import content to preview.</string>
+    <string name="ui_export_failed" formatted="false">Export failed</string>
+    <string name="ui_export_preset" formatted="false">Export preset</string>
+    <string name="ui_export_preview" formatted="false">Export preview</string>
+    <string name="ui_export_raster1_json" formatted="false">Export raster1 JSON</string>
+    <string name="ui_feed_after_lines" formatted="false">Feed after (lines)</string>
+    <string name="ui_feed_before_lines" formatted="false">Feed before (lines)</string>
+    <string name="ui_feed_between_copies" formatted="false">Feed between copies</string>
+    <string name="ui_feed_lines" formatted="false">Feed lines</string>
+    <string name="ui_finish_a_drawing_and_tap_save_as_asset" formatted="false">Finish a drawing and tap Save as asset.</string>
+    <string name="ui_finish_drawing_then_tap_save_as_asset" formatted="false">Finish drawing, then tap Save as asset.</string>
+    <string name="ui_fit_paper" formatted="false">Fit paper</string>
+    <string name="ui_font_and_style" formatted="false">Font and style</string>
+    <string name="ui_font_family_sans_serif_serif_monospace" formatted="false">Font family (sans-serif, serif, monospace)</string>
+    <string name="ui_font_size_dots" formatted="false">Font size (dots)</string>
+    <string name="ui_gamma" formatted="false">Gamma (%)</string>
+    <string name="ui_height" formatted="false">Height</string>
+    <string name="ui_image" formatted="false">Image</string>
+    <string name="ui_image_layout" formatted="false">Image layout</string>
+    <string name="ui_image_loaded" formatted="false">Image loaded</string>
+    <string name="ui_image_unreadable_or_too_large" formatted="false">Image unreadable or too large</string>
+    <string name="ui_import_preset" formatted="false">Import preset</string>
+    <string name="ui_insert_as_illustration" formatted="false">Insert as illustration</string>
+    <string name="ui_insert_layer" formatted="false">Insert layer</string>
+    <string name="ui_invert" formatted="false">Invert</string>
+    <string name="ui_italic" formatted="false">Italic</string>
+    <string name="ui_keep_order" formatted="false">Keep order</string>
+    <string name="ui_label" formatted="false">Label</string>
+    <string name="ui_layer_order" formatted="false">Layer order</string>
+    <string name="ui_layer_properties" formatted="false">Layer properties</string>
+    <string name="ui_layer_text" formatted="false">Layer text</string>
+    <string name="ui_layers_back_to_front" formatted="false">Layers (back to front)</string>
+    <string name="ui_layout_canvas" formatted="false">Layout canvas</string>
+    <string name="ui_line_art" formatted="false">Line art</string>
+    <string name="ui_line_spacing_dots" formatted="false">Line spacing (dots)</string>
+    <string name="ui_manual_feed" formatted="false">Manual feed</string>
+    <string name="ui_maximum_10_000_characters" formatted="false">Maximum 10,000 characters</string>
+    <string name="ui_medium_5_dots" formatted="false">Medium · 5 dots</string>
+    <string name="ui_module_shape" formatted="false">Module shape</string>
+    <string name="ui_monochrome" formatted="false">Monochrome</string>
+    <string name="ui_move_all_layers_inside_the_new_page_first" formatted="false">Move all layers inside the new page first</string>
+    <string name="ui_move_down" formatted="false">Move down</string>
+    <string name="ui_move_up" formatted="false">Move up</string>
+    <string name="ui_no_layers_yet" formatted="false">No layers yet</string>
+    <string name="ui_no_printer_found_check_that_the_p2_is_on_and_disconn" formatted="false">No printer found. Check that the P2 is on and disconnected from other apps.</string>
+    <string name="ui_ordered" formatted="false">Ordered</string>
+    <string name="ui_original" formatted="false">Original</string>
+    <string name="ui_original_pixels" formatted="false">Original pixels</string>
+    <string name="ui_paper" formatted="false">Paper</string>
+    <string name="ui_paper_length_dots" formatted="false">Paper length (dots)</string>
+    <string name="ui_paper_too_short" formatted="false">Paper too short</string>
+    <string name="ui_pen_width" formatted="false">Pen width</string>
+    <string name="ui_photo" formatted="false">Photo</string>
+    <string name="ui_plain_text" formatted="false">Plain text</string>
+    <string name="ui_possible_paperang" formatted="false">Possible Paperang</string>
+    <string name="ui_preparing_preview" formatted="false">Preparing preview…</string>
+    <string name="ui_preset_applied" formatted="false">Preset applied</string>
+    <string name="ui_preset_exported" formatted="false">Preset exported</string>
+    <string name="ui_preset_too_large" formatted="false">Preset too large</string>
+    <string name="ui_preview_exported" formatted="false">Preview exported</string>
+    <string name="ui_preview_or_connection_changed_confirm_again" formatted="false">Preview or connection changed. Confirm again.</string>
+    <string name="ui_print" formatted="false">Print</string>
+    <string name="ui_print_and_feed_history_appears_here" formatted="false">Print and feed history appears here.</string>
+    <string name="ui_print_settings" formatted="false">Print settings</string>
+    <string name="ui_print_this_preview" formatted="false">Print this preview?</string>
+    <string name="ui_qr_code" formatted="false">QR code</string>
+    <string name="ui_qr_content" formatted="false">QR content</string>
+    <string name="ui_raw_bitmap_preview" formatted="false">Raw bitmap preview</string>
+    <string name="ui_reading_bitmap" formatted="false">Reading bitmap…</string>
+    <string name="ui_restore" formatted="false">Restore</string>
+    <string name="ui_restore_and_edit" formatted="false">Restore and edit</string>
+    <string name="ui_restore_print_job" formatted="false">Restore print job?</string>
+    <string name="ui_rotate" formatted="false">Rotate</string>
+    <string name="ui_rounded" formatted="false">Rounded</string>
+    <string name="ui_save_to_library" formatted="false">Save to library</string>
+    <string name="ui_saved_drawings" formatted="false">Saved drawings</string>
+    <string name="ui_saving_job" formatted="false">Saving job</string>
+    <string name="ui_scaling" formatted="false">Scaling</string>
+    <string name="ui_scanning_for_printers" formatted="false">Scanning for printers…</string>
+    <string name="ui_select_a_printer" formatted="false">Select a printer.</string>
+    <string name="ui_select_an_object_or_layer_first" formatted="false">Select an object or layer first</string>
+    <string name="ui_select_text_first" formatted="false">Select text first</string>
+    <string name="ui_send_to_back" formatted="false">Send to back</string>
+    <string name="ui_show_border" formatted="false">Show border</string>
+    <string name="ui_side_margins" formatted="false">Side margins</string>
+    <string name="ui_snap_to_center" formatted="false">Snap to center</string>
+    <string name="ui_square" formatted="false">Square</string>
+    <string name="ui_style_selected_text" formatted="false">Style selected text</string>
+    <string name="ui_tap_to_select" formatted="false">Tap to select</string>
+    <string name="ui_text_box" formatted="false">Text box</string>
+    <string name="ui_text_layout" formatted="false">Text layout</string>
+    <string name="ui_thick_12_dots" formatted="false">Thick · 12 dots</string>
+    <string name="ui_thin_2_dots" formatted="false">Thin · 2 dots</string>
+    <string name="ui_this_replaces_the_current_content_in_that_mode" formatted="false">This replaces the current content in that mode.</string>
+    <string name="ui_threshold" formatted="false">Threshold</string>
+    <string name="ui_trim_blank_rows" formatted="false">Trim blank rows</string>
+    <string name="ui_turn_on_bluetooth_in_settings" formatted="false">Turn on Bluetooth in Settings.</string>
+    <string name="ui_undo" formatted="false">Undo</string>
+    <string name="ui_up_to_24_layers_per_sheet" formatted="false">Up to 24 layers per sheet</string>
+    <string name="ui_use_an_image_under_40_megapixels" formatted="false">Use an image under 40 megapixels</string>
+    <string name="ui_use_asset" formatted="false">Use asset</string>
+    <string name="ui_vertical_margins" formatted="false">Vertical margins</string>
+    <string name="ui_view_asset" formatted="false">View asset</string>
+    <string name="ui_view_bitmap" formatted="false">View bitmap</string>
+    <string name="ui_view_print_content" formatted="false">View print content</string>
+    <string name="ui_web_link" formatted="false">Web link</string>
+    <string name="ui_width" formatted="false">Width</string>
+    <string name="ui_workspace_presets" formatted="false">Workspace presets</string>
+    <string name="ui_print_summary">%1$d copies · Density %2$d · Feed %3$d lines before and %4$d after</string>
+    <string name="ui_feed_each">After each copy</string>
+    <string name="ui_feed_batch">After batch</string>
+    <string name="ui_scan_failed">Scan failed (%1$d)</string>
+    <string name="ui_saved_asset">Saved · %1$s</string>
+    <string name="ui_set_density">Set density to %1$d?</string>
+    <string name="ui_asset_count">Assets · %1$d</string>
+    <string name="ui_history_count">Records · %1$d</string>
+    <string name="ui_number_range">Enter an integer from %1$d to %2$d</string>
+</resources>

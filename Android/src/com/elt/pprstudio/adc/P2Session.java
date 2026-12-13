@@ -33,7 +33,7 @@ import java.util.function.Consumer;
 	private final Handler main = new Handler(Looper.getMainLooper());
 	private final Consumer<String> update;
 	private final Wire.Decoder decoder = new Wire.Decoder();
-	private final Runnable deadline = () -> fail("蓝牙操作超时，请重新连接");
+	private final Runnable deadline = () -> fail(text("timeout"));
 	private BluetoothGatt gatt;
 	private BluetoothGattCharacteristic writer;
 	private BluetoothGattCharacteristic flow;
@@ -76,12 +76,20 @@ import java.util.function.Consumer;
 		}
 	}
 
+	private final Context context;
+
+	private String text(String key, Object... args)
+	{
+		return context.getString(context.getResources().getIdentifier("ble_" + key, "string", context.getPackageName()), args);
+	}
+
 	P2Session(Context context, BluetoothDevice device, Consumer<String> update)
 	{
+		this.context = context;
 		this.update = update;
 		gatt = device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE);
 		if (gatt == null)
-			throw new IllegalStateException("无法启动 GATT 连接");
+			throw new IllegalStateException(text("gatt"));
 		arm(20000);
 	}
 
@@ -102,7 +110,7 @@ import java.util.function.Consumer;
 		gatt = null;
 		pending = null;
 		raster = null;
-		finish("连接中断，实际出纸待核对");
+		finish(text("lost"));
 		if (old != null)
 		{
 			try
@@ -122,7 +130,7 @@ import java.util.function.Consumer;
 
 	private void fail(String message)
 	{
-		String prefix = printing && rasterStarted ? "打印中断，部分内容可能已送达。请核对纸面。\n" : "";
+		String prefix = printing && rasterStarted ? text("partial") + "\n" : "";
 		finish(message);
 		close();
 		update.accept(prefix + message);
@@ -145,7 +153,7 @@ import java.util.function.Consumer;
 			}
 			catch (SecurityException error)
 			{
-				fail("附近设备权限已撤销");
+				fail(text("permission"));
 			}
 		});
 	}
@@ -155,7 +163,7 @@ import java.util.function.Consumer;
 		event(source, () -> {
 			if (status != BluetoothGatt.GATT_SUCCESS || state == BluetoothProfile.STATE_DISCONNECTED)
 			{
-				fail("蓝牙连接已断开（" + status + "）");
+				fail(text("disconnect", status));
 			}
 			else if (state == BluetoothProfile.STATE_CONNECTED)
 			{
@@ -186,7 +194,7 @@ import java.util.function.Consumer;
 			return;
 		discovering = true;
 		if (!gatt.discoverServices())
-			fail("无法开始发现 GATT 服务");
+			fail(text("discovery"));
 	}
 
 	@Override public void onServicesDiscovered(BluetoothGatt source, int status)
@@ -195,7 +203,7 @@ import java.util.function.Consumer;
 			var service = source.getService(SERVICE);
 			if (status != BluetoothGatt.GATT_SUCCESS || service == null)
 			{
-				fail("设备没有 Paperang FF00 服务");
+				fail(text("service"));
 				return;
 			}
 			writer = service.getCharacteristic(TX);
@@ -205,7 +213,7 @@ import java.util.function.Consumer;
 			    (writer.getProperties() & BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE) == 0 ||
 			    flow == null || receiver == null)
 			{
-				fail("设备缺少 P2 蓝牙特征");
+				fail(text("characteristics"));
 				return;
 			}
 			subscribe(receiver);
@@ -217,14 +225,14 @@ import java.util.function.Consumer;
 		subscribing = characteristic.getDescriptor(CCCD);
 		if (subscribing == null || !gatt.setCharacteristicNotification(characteristic, true))
 		{
-			fail("无法订阅 P2 通知");
+			fail(text("notifications"));
 			return;
 		}
 		byte[] value = (characteristic.getProperties() & BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0
 		                   ? BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
 		                   : BluetoothGattDescriptor.ENABLE_INDICATION_VALUE;
 		if (gatt.writeDescriptor(subscribing, value) != BluetoothStatusCodes.SUCCESS)
-			fail("通知配置发送失败");
+			fail(text("config"));
 	}
 
 	@Override public void onDescriptorWrite(BluetoothGatt source, BluetoothGattDescriptor descriptor, int status)
@@ -234,7 +242,7 @@ import java.util.function.Consumer;
 				return;
 			if (status != BluetoothGatt.GATT_SUCCESS)
 			{
-				fail("打印机拒绝通知配置（" + status + "）");
+				fail(text("reject", status));
 				return;
 			}
 			if (!FLOW.equals(descriptor.getCharacteristic().getUuid()))
@@ -246,7 +254,7 @@ import java.util.function.Consumer;
 				     String name = new String(model, StandardCharsets.UTF_8).trim();
 				     if (!name.equals("Paperang_P2") && !name.equals("P2"))
 				     {
-					     fail("型号未通过 Paperang P2 验证");
+					     fail(text("model"));
 					     return;
 				     }
 				     readDevice();
@@ -287,7 +295,7 @@ import java.util.function.Consumer;
 		{
 			if (payload[0] != 0)
 			{
-				fail(String.format("打印机拒绝命令 0x%02X", command));
+				fail(text("command", command));
 				return;
 			}
 			pending.ack = true;
@@ -337,7 +345,7 @@ import java.util.function.Consumer;
 		int result = gatt.writeCharacteristic(writer, data, BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE);
 		if (result != BluetoothStatusCodes.SUCCESS)
 		{
-			fail("蓝牙写入失败（" + result + "）");
+			fail(text("write", result));
 			return;
 		}
 		if (current.command == 0)
@@ -356,7 +364,7 @@ import java.util.function.Consumer;
 			writing = false;
 			if (status != BluetoothGatt.GATT_SUCCESS)
 			{
-				fail("GATT 写入失败（" + status + "）");
+				fail(text("gatt_write", status));
 				return;
 			}
 			long delay = P2Transfer.remainingDelay(SystemClock.uptimeMillis() - lastWriteAt);
@@ -378,7 +386,7 @@ import java.util.function.Consumer;
 		if (!canPrint())
 			return;
 		ready = false;
-		update.accept("正在读取打印机状态");
+		update.accept(text("reading"));
 		event(gatt, this::readDevice);
 	}
 
@@ -387,21 +395,20 @@ import java.util.function.Consumer;
 		query(12, paper -> {
 			if (paper.length != 2)
 			{
-				fail("纸仓状态响应格式有误");
+				fail(text("invalid"));
 				return;
 			}
 			query(16, battery -> query(28, density -> {
 				      ready = true;
-				      update.accept("Paperang P2 · " + mediaText() + " · 电量 " + reading(battery, "%") + " · 浓度 " +
-					                reading(density, "") + "\nBLE 每次最多 " + P2Transfer.chunkSize(mtu, printerLimit) +
-					                " 字节");
+				      update.accept(text("status", mediaText(), reading(battery, "%"), reading(density, ""),
+					                 P2Transfer.chunkSize(mtu, printerLimit)));
 			      }));
 		});
 	}
 
 	private String reading(byte[] payload, String suffix)
 	{
-		return payload.length == 1 ? (payload[0] & 255) + suffix : "未知";
+		return payload.length == 1 ? (payload[0] & 255) + suffix : text("unknown");
 	}
 
 	void applyDensity(int density)
@@ -410,8 +417,8 @@ import java.util.function.Consumer;
 			return;
 		printing = true;
 		rasterStarted = false;
-		update.accept("正在设置并回读打印浓度");
-		event(gatt, () -> verifyDensity(density, () -> complete("打印浓度已确认 · " + density)));
+		update.accept(text("density"));
+		event(gatt, () -> verifyDensity(density, () -> complete(text("verified", density))));
 	}
 
 	private void verifyDensity(int density, Runnable next)
@@ -419,7 +426,7 @@ import java.util.function.Consumer;
 		send(25, 0, new byte[] {(byte)density}, 0, true, -1, ignored -> query(28, value -> {
 			     if (value.length != 1 || (value[0] & 255) != density)
 			     {
-				     fail("浓度回读未确认，已停止发送");
+				     fail(text("unverified"));
 				     return;
 			     }
 			     next.run();
@@ -436,7 +443,7 @@ import java.util.function.Consumer;
 		finished = outcome;
 		copy = 1;
 		rasterStarted = false;
-		update.accept("正在检查纸仓");
+		update.accept(text("checking"));
 		event(
 		    gatt,
 		    () -> checkMedia(() -> verifyDensity(settings.density(), () -> feed(settings.before(), this::beginCopy))));
@@ -449,8 +456,8 @@ import java.util.function.Consumer;
 		printing = true;
 		finished = outcome;
 		rasterStarted = false;
-		update.accept("正在检查纸仓");
-		event(gatt, () -> checkMedia(() -> feed(lines, () -> complete("送纸 " + lines + " 行指令已确认"))));
+		update.accept(text("checking"));
+		event(gatt, () -> checkMedia(() -> feed(lines, () -> complete(text("feed", lines)))));
 	}
 
 	private void checkMedia(Runnable next)
@@ -458,7 +465,7 @@ import java.util.function.Consumer;
 		query(12, paper -> {
 			if (paper.length != 2 || (media & 0x11) != 0)
 			{
-				String message = paper.length == 2 ? mediaText() : "无法取得纸仓状态";
+				String message = paper.length == 2 ? mediaText() : text("unavailable");
 				if (rasterStarted)
 					fail(message);
 				else
@@ -503,7 +510,7 @@ import java.util.function.Consumer;
 					                 }
 					                 else
 					                 {
-						                 query(12, ignored -> complete("已发送，请核对纸面"));
+						                 query(12, ignored -> complete(text("sent")));
 					                 }
 				                 });
 				                 }), P2Transfer.FINISH_WAIT_MS);
@@ -512,8 +519,7 @@ import java.util.function.Consumer;
 		int frameBytes = P2Transfer.FRAME_BYTES;
 		int end = Math.min(offset + frameBytes, raster.length);
 		int frame = offset / frameBytes;
-		update.accept("第 " + copy + " / " + options.copies() + " 份 · 分包 " + (frame + 1) + " / " +
-		              ((raster.length + frameBytes - 1) / frameBytes));
+		update.accept(text("progress", copy, options.copies(), frame + 1, (raster.length + frameBytes - 1) / frameBytes));
 		send(0, frame, Arrays.copyOfRange(raster, offset, end), 0, false, -1, ignored -> sendRaster(end));
 	}
 
@@ -536,9 +542,9 @@ import java.util.function.Consumer;
 	private String mediaText()
 	{
 		if (media < 0)
-			return "纸仓状态未知";
+			return text("media_unknown");
 		if ((media & 0x10) != 0)
-			return "盖子打开，请合上盖子";
-		return (media & 1) != 0 ? "缺纸，请装好纸卷" : "纸仓就绪";
+			return text("cover");
+		return (media & 1) != 0 ? text("empty") : text("ready");
 	}
 }

@@ -163,7 +163,7 @@ final class StudioDialog
 				action.onClick(dialog, which);
 		});
 		app.design().button(button, which == DialogInterface.BUTTON_NEGATIVE ? StudioDesign.Action.TEXT :
-		        ("删除".contentEquals(label) || "清空".contentEquals(label)) ? StudioDesign.Action.DESTRUCTIVE : StudioDesign.Action.PRIMARY);
+		        (app.string("ui_delete").contentEquals(label) || app.string("ui_clear").contentEquals(label)) ? StudioDesign.Action.DESTRUCTIVE : StudioDesign.Action.PRIMARY);
 		button.setPadding(app.dp(16), app.dp(8), app.dp(16), app.dp(8));
 		var params = new LinearLayout.LayoutParams(-2, -2);
 		params.setMarginStart(app.dp(StudioDesign.SM));

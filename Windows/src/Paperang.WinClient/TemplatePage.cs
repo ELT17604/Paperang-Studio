@@ -13,13 +13,13 @@ namespace Paperang.WinClient;
 internal sealed partial class WorkspaceWindow
 {
 	private readonly StackPanel templatePage = new() { Spacing = 12 };
-	private readonly ComboBox templates = new() { Header = "模板", HorizontalAlignment = HorizontalAlignment.Stretch };
+	private readonly ComboBox templates = new() { Header = StudioLanguage.Text("模板"), HorizontalAlignment = HorizontalAlignment.Stretch };
 	private readonly ListView templateBlocks = new() { Header = "区块顺序", MaxHeight = 220 };
-	private readonly TextBox templateName = new() { Header = "模板名称", MaxLength = 80 };
+	private readonly TextBox templateName = new() { Header = StudioLanguage.Text("模板名称"), MaxLength = 80 };
 	private readonly ComboBox blockKind = Choice("区块内容", RelayBlock.Kinds);
 	private readonly TextBox blockText = new() { Header = "标题 / 自定义文字", AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MaxLength = 2000, Height = 90 };
 	private readonly CheckBox blockEnabled = new() { Content = "启用区块", IsChecked = true };
-	private readonly CheckBox blockBold = new() { Content = "粗体" };
+	private readonly CheckBox blockBold = new() { Content = StudioLanguage.Text("粗体") };
 	private readonly ComboBox blockFont = Choice("字体", "PingFang SC", "Microsoft YaHei", "Menlo", "Consolas", "Helvetica", "Arial");
 	private readonly ComboBox blockAlignment = Choice("对齐", "居左", "居中", "居右");
 	private readonly NumberBox blockSize = Number("字号", 8, 96, 24);
@@ -206,7 +206,7 @@ internal sealed partial class WorkspaceWindow
 	}
 	private static async Task<bool> Confirm(FrameworkElement parent, string title, string message) =>
 		await new ContentDialog { Title = title, Content = message, XamlRoot = parent.XamlRoot,
-			PrimaryButtonText = "确认", CloseButtonText = "取消", DefaultButton = ContentDialogButton.Close }.ShowAsync() == ContentDialogResult.Primary;
+			PrimaryButtonText = "确认", CloseButtonText = StudioLanguage.Text("取消"), DefaultButton = ContentDialogButton.Close }.ShowAsync() == ContentDialogResult.Primary;
 	private static async Task DisplayRaster(Image target, Raster value)
 	{
 		using var bitmap = NoteRenderer.Preview(value);

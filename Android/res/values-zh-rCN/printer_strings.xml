@@ -1,0 +1,36 @@
+<resources>
+    <string name="ble_timeout">蓝牙操作超时，请重新连接</string>
+    <string name="ble_gatt">无法启动 GATT 连接</string>
+    <string name="ble_lost">连接中断，实际出纸待核对</string>
+    <string name="ble_partial">打印中断，部分内容可能已送达。请核对纸面。</string>
+    <string name="ble_permission">附近设备权限已撤销</string>
+    <string name="ble_disconnect">蓝牙连接已断开（%1$d）</string>
+    <string name="ble_discovery">无法开始发现 GATT 服务</string>
+    <string name="ble_service">设备没有 Paperang FF00 服务</string>
+    <string name="ble_characteristics">设备缺少 P2 蓝牙特征</string>
+    <string name="ble_notifications">无法订阅 P2 通知</string>
+    <string name="ble_config">通知配置发送失败</string>
+    <string name="ble_reject">打印机拒绝通知配置（%1$d）</string>
+    <string name="ble_model">型号未通过 Paperang P2 验证</string>
+    <string name="ble_command">打印机拒绝命令 0x%1$02X</string>
+    <string name="ble_write">蓝牙写入失败（%1$d）</string>
+    <string name="ble_gatt_write">GATT 写入失败（%1$d）</string>
+    <string name="ble_reading">正在读取打印机状态</string>
+    <string name="ble_invalid">纸仓状态响应格式有误</string>
+    <string name="ble_status">Paperang P2 · %1$s · 电量 %2$s · 浓度 %3$s\nBLE 每次最多 %4$d 字节</string>
+    <string name="ble_unknown">未知</string>
+    <string name="ble_density">正在设置并回读打印浓度</string>
+    <string name="ble_verified">打印浓度已确认 · %1$d</string>
+    <string name="ble_unverified">浓度回读未确认，已停止发送</string>
+    <string name="ble_checking">正在检查纸仓</string>
+    <string name="ble_feed">送纸 %1$d 行指令已确认</string>
+    <string name="ble_unavailable">无法取得纸仓状态</string>
+    <string name="ble_sent">已发送，请核对纸面</string>
+    <string name="ble_progress">第 %1$d / %2$d 份 · 分包 %3$d / %4$d</string>
+    <string name="ble_media_unknown">纸仓状态未知</string>
+    <string name="ble_cover">盖子打开，请合上盖子</string>
+    <string name="ble_empty">缺纸，请装好纸卷</string>
+    <string name="ble_ready">纸仓就绪</string>
+    <string name="history_sending">发送中</string>
+    <string name="history_interrupted">应用退出，发送结果未知</string>
+</resources>

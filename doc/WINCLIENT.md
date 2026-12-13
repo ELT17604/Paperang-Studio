@@ -4,6 +4,8 @@
 
 Current source is `0.3.4-winclient-dev1`. The published x64 installer uses `0.3.3-winclient-dev5`. See [current source and downloads](CURRENT.md).
 
+In the source build, choose **Settings and about → Language** and restart WinClient. System, Simplified Chinese, English, Japanese and Swedish are available. Some diagnostic and administrative messages remain in Chinese.
+
 WinClient is the active Windows development target. WinLite feature development is paused. The desktop application uses WinUI 3, Windows App SDK 2.7.0 and .NET 10, with separate Core and Windows libraries. It does not reference or ship the WinLite executable project. Native printer, templates, administration, Relay, API, engineering and terminal pages replace the old settings windows.
 
 ## Run, build and package

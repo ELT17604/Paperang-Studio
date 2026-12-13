@@ -10,17 +10,17 @@ namespace Paperang.WinClient;
 internal sealed partial class WorkspaceWindow
 {
 	private readonly ComboBox printerTransport = Choice("连接方式", "自动选择 USB，失败时使用蓝牙", "蓝牙");
-	private readonly TextBox printerAddress = new() { Header = "蓝牙地址", MaxLength = 12, PlaceholderText = "扫描并选择设备，或输入 12 位地址" };
+	private readonly TextBox printerAddress = new() { Header = StudioLanguage.Text("蓝牙地址"), MaxLength = 12, PlaceholderText = StudioLanguage.Text("扫描并选择设备，或输入 12 位地址") };
 	private readonly ListView discoveredPrinters = new() { MinHeight = 100, MaxHeight = 300, SelectionMode = ListViewSelectionMode.Single };
 	private readonly ObservableCollection<DiscoveredPrinter> visiblePrinters = [];
 	private readonly Dictionary<ulong, DiscoveredPrinter> knownPrinters = [];
-	private readonly CheckBox showAllPrinters = new() { Content = "显示其他蓝牙设备" };
+	private readonly CheckBox showAllPrinters = new() { Content = StudioLanguage.Text("显示其他蓝牙设备") };
 	private readonly TextBlock scanStatus = Paragraph("打开打印机并靠近电脑，然后扫描附近设备。");
 	private readonly ProgressRing scanActivity = new() { Width = 18, Height = 18, IsActive = false, Visibility = Visibility.Collapsed };
 	private readonly ProgressRing connectionActivity = new() { Width = 20, Height = 20, IsActive = false, Visibility = Visibility.Collapsed };
-	private readonly InfoBar printerConnectionStatus = new() { IsOpen = true, IsClosable = false, Title = "未连接打印机", Message = "选择设备后点击连接。", Severity = InfoBarSeverity.Informational };
-	private readonly Button scanStart = new() { Content = "扫描设备" }, scanStop = new() { Content = "停止扫描", IsEnabled = false };
-	private readonly Button connectPrinter = new() { Content = "连接打印机" }, cancelConnection = new() { Content = "取消连接", IsEnabled = false };
+	private readonly InfoBar printerConnectionStatus = new() { IsOpen = true, IsClosable = false, Title = StudioLanguage.Text("未连接打印机"), Message = StudioLanguage.Text("选择设备后点击连接。"), Severity = InfoBarSeverity.Informational };
+	private readonly Button scanStart = new() { Content = StudioLanguage.Text("扫描设备") }, scanStop = new() { Content = StudioLanguage.Text("停止扫描"), IsEnabled = false };
+	private readonly Button connectPrinter = new() { Content = StudioLanguage.Text("连接打印机") }, cancelConnection = new() { Content = StudioLanguage.Text("取消连接"), IsEnabled = false };
 	private CancellationTokenSource? scannerLifetime, connectionLifetime;
 	private Task? scanningTask;
 	private bool connectionPending, printerPageClosed, previouslyConnected;
@@ -71,7 +71,7 @@ internal sealed partial class WorkspaceWindow
 				if (trayHost?.Connected != true && !connectionPending)
 				{
 					printerConnectionStatus.Title = "已选择 " + selected.Name;
-					printerConnectionStatus.Message = "尚未连接。点击连接后会验证设备型号和纸仓状态。";
+					printerConnectionStatus.Message = StudioLanguage.Text("尚未连接。点击连接后会验证设备型号和纸仓状态。");
 				}
 			}
 		};
@@ -85,10 +85,10 @@ internal sealed partial class WorkspaceWindow
 		if (scannerLifetime != null || connectionPending || printerPageClosed) return;
 		using var lifetime = new CancellationTokenSource();
 		scannerLifetime = lifetime;
-		knownPrinters.Clear(); visiblePrinters.Clear(); connectPrinter.Content = "连接打印机";
+		knownPrinters.Clear(); visiblePrinters.Clear(); connectPrinter.Content = StudioLanguage.Text("连接打印机");
 		scanStart.IsEnabled = false; scanStop.IsEnabled = true;
 		scanActivity.IsActive = true; scanActivity.Visibility = Visibility.Visible;
-		scanStatus.Text = "正在扫描 · 发现设备后即可选择和连接";
+		scanStatus.Text = StudioLanguage.Text("正在扫描 · 发现设备后即可选择和连接");
 		var updates = new Progress<PrinterChoice>(value =>
 		{
 			if (!lifetime.IsCancellationRequested && !printerPageClosed && scannerLifetime == lifetime) ApplyDiscoveredPrinter(value);
@@ -105,7 +105,7 @@ internal sealed partial class WorkspaceWindow
 		finally
 		{
 			scannerLifetime = null; scanningTask = null;
-			scanStart.Content = "重新扫描"; scanStart.IsEnabled = !connectionPending; scanStop.IsEnabled = false;
+			scanStart.Content = StudioLanguage.Text("重新扫描"); scanStart.IsEnabled = !connectionPending; scanStop.IsEnabled = false;
 			scanActivity.IsActive = false; scanActivity.Visibility = Visibility.Collapsed;
 		}
 	}
@@ -146,16 +146,16 @@ internal sealed partial class WorkspaceWindow
 			string name = selected?.Address.ToString("X12") == address ? selected.Name :
 				saved.PrinterAddress.Equals(address, StringComparison.OrdinalIgnoreCase) ? saved.PrinterName : "P2";
 			printerConnectionStatus.Severity = InfoBarSeverity.Informational;
-			printerConnectionStatus.Title = "正在连接打印机…";
+			printerConnectionStatus.Title = StudioLanguage.Text("正在连接打印机…");
 			printerConnectionStatus.Message = printerTransport.SelectedIndex == 1 ? $"蓝牙 · {name} · {address}，正在验证 P2 和读取设备状态。" : "正在检测 USB；不可用时将尝试已保存的蓝牙设备。";
 			tray.SaveSettings(saved with { PrinterAddress = address, PrinterName = name, PrinterTransport = printerTransport.SelectedIndex == 1 ? "bluetooth" : "auto" });
 			await tray.UseLocalPrinterAsync(null, new(), lifetime.Token);
-			printerConnectionStatus.Title = "打印机已连接";
+			printerConnectionStatus.Title = StudioLanguage.Text("打印机已连接");
 			printerConnectionStatus.Message = tray.DeviceStatus;
 			printerConnectionStatus.Severity = InfoBarSeverity.Success;
 		}
-		catch (OperationCanceledException) { printerConnectionStatus.Title = "连接已取消"; printerConnectionStatus.Message = "可以重新选择设备并连接。"; printerConnectionStatus.Severity = InfoBarSeverity.Informational; }
-		catch (Exception error) { printerConnectionStatus.Title = "未能连接打印机"; printerConnectionStatus.Message = error.Message; printerConnectionStatus.Severity = InfoBarSeverity.Error; }
+		catch (OperationCanceledException) { printerConnectionStatus.Title = StudioLanguage.Text("连接已取消"); printerConnectionStatus.Message = StudioLanguage.Text("可以重新选择设备并连接。"); printerConnectionStatus.Severity = InfoBarSeverity.Informational; }
+		catch (Exception error) { printerConnectionStatus.Title = StudioLanguage.Text("未能连接打印机"); printerConnectionStatus.Message = error.Message; printerConnectionStatus.Severity = InfoBarSeverity.Error; }
 		finally
 		{
 			connectionPending = false; connectionLifetime = null; cancelConnection.IsEnabled = false;
@@ -175,7 +175,7 @@ internal sealed partial class WorkspaceWindow
 		}
 		else if (previouslyConnected)
 		{
-			printerConnectionStatus.Title = "打印机已断开"; printerConnectionStatus.Message = "选择设备后可重新连接。";
+			printerConnectionStatus.Title = StudioLanguage.Text("打印机已断开"); printerConnectionStatus.Message = StudioLanguage.Text("选择设备后可重新连接。");
 			printerConnectionStatus.Severity = InfoBarSeverity.Warning;
 		}
 		previouslyConnected = connected;

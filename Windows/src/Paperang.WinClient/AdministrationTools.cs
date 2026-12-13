@@ -16,9 +16,9 @@ internal sealed partial class WorkspaceWindow
 	{
 		var scope = Choice("限额对象", "anonymous", "authenticated", "user");
 		var scopeUser = new TextBox { Header = "身份 ID（选择 user 时必填）", MaxLength = 128 };
-		var hourlyJobs = new TextBox { Header = "每小时任务数（空白继承）", MaxLength = 10 };
-		var hourlyUnits = new TextBox { Header = "每小时内容量（空白继承）", MaxLength = 10 };
-		var maxLength = new TextBox { Header = "单次内容量（空白继承）", MaxLength = 10 };
+		var hourlyJobs = new TextBox { Header = StudioLanguage.Text("每小时任务数（空白继承）"), MaxLength = 10 };
+		var hourlyUnits = new TextBox { Header = StudioLanguage.Text("每小时内容量（空白继承）"), MaxLength = 10 };
+		var maxLength = new TextBox { Header = StudioLanguage.Text("单次内容量（空白继承）"), MaxLength = 10 };
 		var usage = Paragraph("读取后显示当前用量。");
 		var quotaPanel = new StackPanel { Spacing = 10 };
 		foreach (var field in new Microsoft.UI.Xaml.FrameworkElement[] { scope, scopeUser, hourlyJobs, hourlyUnits, maxLength, usage })

@@ -16,6 +16,8 @@
 
 [WebPrint 蓝牙直连](https://p2print.patronum.uk/) 在浏览器内排版、预览，通过 Web Bluetooth 直连 P2。[LinuxRelayServer](../Server/README.md) 以无桌面 HTTP 服务运行，在根路径提供投稿、手绘和查询状态的网页。MacClient 或 WinClient 领取任务并发送给打印机。服务可从本机终端管理。
 
+MacClient 在“设置”中选择界面语言。AndroidClient 断开打印机后，从应用设置进入系统的应用语言页面。WinClient 在“设置与关于”中选择界面语言，重启后生效。切换语言不会改写保存的打印内容。
+
 Relay 投稿页在页脚切换语言，WebPrint 在偏好设置中切换。两者均支持跟随浏览器、简体中文、英语、日语和瑞典语。Relay HTTP API v2、本机 HTTP API v2 和 raster1 schema 1 各自独立版本化。
 
 ## 本次界面更新的验证范围

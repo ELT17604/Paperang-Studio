@@ -422,33 +422,33 @@ extension Content
 		{
 			VStack(alignment: .leading, spacing: 18)
 			{
-				Label("本机HTTP API", systemImage: "network").font(.title2)
-				Text("供本机程序和你允许的网页调用。默认关闭，仅绑定127.0.0.1；不提供shell执行或终端输入接口。").foregroundStyle(.secondary)
-				integer("端口", value: $lab.apiPort, range: 1024...65535).disabled(lab.api != nil)
+				Label(ui("本机HTTP API"), systemImage: "network").font(.title2)
+				Text(ui("供本机程序和你允许的网页调用。默认关闭，仅绑定127.0.0.1；不提供shell执行或终端输入接口。")).foregroundStyle(.secondary)
+				integer(ui("端口"), value: $lab.apiPort, range: 1024...65535).disabled(lab.api != nil)
 				HStack
 				{
-					SecureField("Bearer访问令牌", text: $lab.apiToken).disabled(lab.api != nil)
-					Button("复制令牌", action: lab.copyAPIToken)
-					Button("重新生成")
+					SecureField(ui("Bearer访问令牌"), text: $lab.apiToken).disabled(lab.api != nil)
+					Button(ui("复制令牌"), action: lab.copyAPIToken)
+					Button(ui("重新生成"))
 					{
 						lab.apiToken = UUID().uuidString + UUID().uuidString
 					}.disabled(lab.api != nil)
 				}
-				TextField("允许的网页Origin，逗号分隔", text: $lab.apiOrigins).textFieldStyle(.roundedBorder).disabled(
+				TextField(ui("允许的网页Origin，逗号分隔"), text: $lab.apiOrigins).textFieldStyle(.roundedBorder).disabled(
 					lab.api != nil)
-				Text("耗纸由左侧全局开关统一控制；API打印请求还需allowPaper:true。").foregroundStyle(.secondary)
+				Text(ui("耗纸由左侧全局开关统一控制；API打印请求还需allowPaper:true。")).foregroundStyle(.secondary)
 				HStack
 				{
 					if lab.api != nil
 					{
-						Button("停止API", role: .destructive, action: lab.stopAPI)
+						Button(ui("停止API"), role: .destructive, action: lab.stopAPI)
 					} else
 					{
-						Button("启动本地API", action: lab.startAPI).buttonStyle(StudioPrimaryButton())
+						Button(ui("启动本地API"), action: lab.startAPI).buttonStyle(StudioPrimaryButton())
 					}
-					Text(lab.apiRunning ? "http://127.0.0.1:\(String(lab.apiPort))" : "API未监听")
+					Text(lab.apiRunning ? "http://127.0.0.1:\(String(lab.apiPort))" : ui("API未监听"))
 				}
-				GroupBox("v2接口")
+				GroupBox(ui("v2接口"))
 				{
 					Text(
 						"GET /v2/status · /v2/devices · /v2/protocol · /v2/settings\nGET /v2/jobs · /v2/jobs/{id} · /v2/logs · /v2/openapi\nPOST /v2/scan · /v2/connect · /v2/disconnect · /v2/query\nPOST /v2/render · /v2/jobs · /v2/jobs/{id}/cancel · /v2/feed"
@@ -457,9 +457,9 @@ extension Content
 					).padding(8)
 				}
 				Text(
-					"所有实际请求需要Authorization: Bearer <令牌>。跨域网页还需匹配Origin白名单；不支持通配符。打印返回任务ID，不会自动重试。HTTP请求上限2MB、最多8个并发连接；打印、GUI和纸带终端共用同一设备锁。"
+					ui("所有实际请求需要Authorization: Bearer <令牌>。跨域网页还需匹配Origin白名单；不支持通配符。打印返回任务ID，不会自动重试。HTTP请求上限2MB、最多8个并发连接；打印、GUI和纸带终端共用同一设备锁。")
 				).font(.callout)
-				Text("完整说明和示例客户端：工程 doc/API.md、doc/openapi.json、Clients/。不要将本机令牌硬编码进公开网页。").foregroundStyle(.secondary)
+				Text(ui("完整说明和示例客户端：工程 doc/API.md、doc/openapi.json、Clients/。不要将本机令牌硬编码进公开网页。")).foregroundStyle(.secondary)
 			}.padding(2)
 		}
 	}

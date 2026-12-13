@@ -4,6 +4,8 @@
 
 当前源码为 `0.3.4-winclient-dev1`，已发布的 x64 包为 `0.3.3-winclient-dev5`。详见[当前源码与下载](CURRENT.zh-CN.md)。兼容基线 `0.3.x`。Windows 使用 WinUI 3、Windows App SDK 2.7.0 与 .NET 10。WinLite 暂停功能研发，当前应用不依赖其可执行项目。
 
+在源码构建中，打开“设置与关于 → 界面语言”，选择跟随系统、简体中文、英语、日语或瑞典语，重启 WinClient 生效。部分诊断与管理消息仍为中文。
+
 ## 目录与构建
 
 - `Windows/src/Paperang.WinClient`：桌面页面与生命周期。

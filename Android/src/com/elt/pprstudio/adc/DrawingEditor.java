@@ -26,13 +26,13 @@ final class DrawingEditor
 		LinearLayout page = app.column();
 		page.setBackgroundColor(app.color(CANVAS));
 		page.setPadding(app.dp(12), app.dp(8), app.dp(12), app.dp(12));
-		var heading = app.label("手绘纸条", 24);
+		var heading = app.label(app.string("ui_draw_a_note"), 24);
 		heading.setAccessibilityHeading(true);
 		page.addView(heading);
 		var pad = new Pad(app);
 		if (previous != null)
 			pad.base = Raster.bitmap(previous, Color.TRANSPARENT);
-		var hint = app.label("单指或触控笔绘制 · 双指平移或缩放 · 尺标 mm", 13);
+		var hint = app.label(app.string("ui_draw_with_a_finger_or_pen_pan_or_zoom_with_two_finge"), 13);
 		hint.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
 		page.addView(hint);
 		var stage = new android.widget.FrameLayout(app);
@@ -42,15 +42,15 @@ final class DrawingEditor
 		stage.addView(pad, new android.widget.FrameLayout.LayoutParams(-1, -1));
 		page.addView(stage, new LinearLayout.LayoutParams(-1, 0, 1));
 		page.addView(
-		    app.actionRow(app.button("撤销", pad::undo),
-			              app.button("清空",
+		    app.actionRow(app.button(app.string("ui_undo"), pad::undo),
+			              app.button(app.string("ui_clear"),
 			                         () -> {
 			                             if (pad.strokes.isEmpty() && pad.base == null)
 				                             return;
 			                             new StudioDialog(app)
-			                                 .setTitle("清空手绘？")
-			                                 .setNegativeButton("取消", null)
-			                                 .setPositiveButton("清空",
+			                                 .setTitle(app.string("ui_clear_drawing"))
+			                                 .setNegativeButton(app.string("ui_cancel"), null)
+			                                 .setPositiveButton(app.string("ui_clear"),
 											                    (d, which) -> {
 				                                                    pad.strokes.clear();
 				                                                    pad.base = null;
@@ -58,11 +58,11 @@ final class DrawingEditor
 			                                                    })
 			                                 .show();
 		                             }),
-			              app.button("笔宽",
+			              app.button(app.string("ui_pen_width"),
 			                         ()
 			                             -> new StudioDialog(app)
-			                                    .setTitle("笔宽")
-			                                    .setItems(new String[] {"细笔 · 2 点", "中笔 · 5 点", "粗笔 · 12 点"},
+			                                    .setTitle(app.string("ui_pen_width"))
+			                                    .setItems(new String[] {app.string("ui_thin_2_dots"), app.string("ui_medium_5_dots"), app.string("ui_thick_12_dots")},
 			                                              (d, which) -> pad.width = new int[] {2, 5, 12}[which])
 			                                    .show())));
 		var finish = app.button(app.string("done"), () -> {
@@ -126,7 +126,7 @@ final class DrawingEditor
 		Pad(MainActivity app)
 		{
 			super(app);
-			setContentDescription("手绘画布，顶部宽度和右侧长度毫米尺标");
+			setContentDescription(app.string("ui_drawing_canvas_with_millimeter_rulers"));
 			ruler = new PaperRuler(app);
 			gutter = app.dp(43);
 			rulerHeight = app.dp(28);

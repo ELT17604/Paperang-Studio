@@ -18,11 +18,11 @@ internal sealed partial class WorkspaceWindow
 	private readonly ComboBox conversion = Choice("黑白方式", "阈值", "Floyd–Steinberg", "有序抖动");
 	private readonly ComboBox qrFormat = Choice("内容格式", "纯文字", "网页链接", "电子邮件");
 	private readonly ComboBox qrShape = Choice("模块形态", "方形", "圆角", "圆点");
-	private readonly CheckBox qrBorder = new() { Content = "加外框" };
+	private readonly CheckBox qrBorder = new() { Content = StudioLanguage.Text("加外框") };
 	private readonly NumberBox brightness = Number("亮度", -100, 100, 0);
 	private readonly NumberBox contrast = Number("对比度", 0, 3, 1);
 	private readonly NumberBox gamma = Number("Gamma", 0, 3, 1);
-	private readonly CheckBox invert = new() { Content = "黑白反相" };
+	private readonly CheckBox invert = new() { Content = StudioLanguage.Text("黑白反相") };
 	private readonly TextBlock imageName = Paragraph("尚未选择图片");
 	private readonly ComboBox quickPreset = Choice("快捷预设", "默认", "照片", "标签", "线稿");
 	private readonly NumberBox transferFrame = Number("图像载荷（bytes，72 的倍数）", 72, 1008, 1008);
@@ -97,7 +97,7 @@ internal sealed partial class WorkspaceWindow
 		if (!HasActiveContent())
 		{
 			previewRevision++; previewTimer.Stop(); previewDirty = false; raster = null; paper.Source = null;
-			paperHint.Text = "添加内容后将自动显示预览";
+			paperHint.Text = StudioLanguage.Text("添加内容后将自动显示预览");
 			return;
 		}
 		previewRevision++;

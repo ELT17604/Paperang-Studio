@@ -4,6 +4,7 @@ import PrintCore
 
 struct SystemFontPicker: View
 {
+	@AppStorage("studio.language") private var displayLanguage = StudioLanguage.system
 	@Binding var selection: String
 	private final class Panel: ObservableObject
 	{
@@ -19,7 +20,7 @@ struct SystemFontPicker: View
 
 	var body: some View
 	{
-		LabeledContent("字体")
+		LabeledContent(displayLanguage.label("字体"))
 		{
 			Button
 			{
@@ -34,16 +35,16 @@ struct SystemFontPicker: View
 			{
 				VStack(alignment: .leading, spacing: 10)
 				{
-					TextField("搜索系统字体", text: $panel.query)
+					TextField(displayLanguage.label("搜索系统字体"), text: $panel.query)
 						.textFieldStyle(.roundedBorder)
 					ScrollView
 					{
 						LazyVStack(alignment: .leading, spacing: 2)
 						{
-							Text("常用字体").font(.headline)
+							Text(displayLanguage.label("常用字体")).font(.headline)
 							ForEach(filtered(Self.common), id: \.self, content: row)
 							Divider().padding(.vertical, 6)
-							Text("全部系统字体").font(.headline)
+							Text(displayLanguage.label("全部系统字体")).font(.headline)
 							ForEach(filtered(Self.fonts), id: \.self, content: row)
 						}.padding(4)
 					}
@@ -83,6 +84,7 @@ struct SystemFontPicker: View
 
 struct PaperEditor: View
 {
+	@AppStorage("studio.language") private var displayLanguage = StudioLanguage.system
 	@Environment(\.dismiss) private var dismiss
 	private final class Session: ObservableObject
 	{
@@ -115,9 +117,9 @@ struct PaperEditor: View
 		{
 			HStack
 			{
-				Text("高级排版").font(.title2.bold())
+				Text(displayLanguage.label("高级排版")).font(.title2.bold())
 				Spacer()
-				Stepper("纸长 \(session.draft.height) 点", value: $session.draft.height, in: 120...1400, step: 20)
+				Stepper(displayLanguage.label("纸长") + " \(session.draft.height) pt", value: $session.draft.height, in: 120...1400, step: 20)
 					.fixedSize()
 			}
 			HStack
@@ -125,7 +127,7 @@ struct PaperEditor: View
 				ForEach(Self.kinds, id: \.self)
 				{
 					kind in
-					Button(kind.rawValue)
+					Button(displayLanguage.label(kind.rawValue))
 					{
 						insert(kind)
 					}
@@ -135,7 +137,7 @@ struct PaperEditor: View
 						}
 				}
 				Spacer()
-				Text("拖入对象或 Finder 图片，拖动纸面对象调整位置").font(.caption)
+				Text(displayLanguage.label("拖入对象或 Finder 图片，拖动纸面对象调整位置")).font(.caption)
 			}
 			HStack(alignment: .top, spacing: 16)
 			{
@@ -154,7 +156,7 @@ struct PaperEditor: View
 						inspector($session.draft.layers[index]).id(session.draft.layers[index].id)
 					} else
 					{
-						Text("选择纸上的对象以调整格式、位置和尺寸。")
+						Text(displayLanguage.label("选择纸上的对象以调整格式、位置和尺寸。"))
 							.foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
 					}
 				}.frame(width: 290)
@@ -165,13 +167,13 @@ struct PaperEditor: View
 			}
 			HStack
 			{
-				Text("576 点宽 · 对象按纸面所见顺序叠放").foregroundStyle(.secondary)
+				Text(displayLanguage.label("576 点宽 · 对象按纸面所见顺序叠放")).foregroundStyle(.secondary)
 				Spacer()
-				Button("取消")
+				Button(displayLanguage.label("取消"))
 				{
 					dismiss()
 				}.keyboardShortcut(.cancelAction)
-				Button("确认并渲染")
+				Button(displayLanguage.label("确认并渲染"))
 				{
 					do
 					{
@@ -252,7 +254,7 @@ struct PaperEditor: View
 						}.onEnded
 						{ _ in session.dragOrigin = nil }
 					)
-					.accessibilityLabel(layer.kind.rawValue)
+					.accessibilityLabel(displayLanguage.label(layer.kind.rawValue))
 					.accessibilityAddTraits(session.selected == layer.id ? .isSelected : [])
 			}
 		}
@@ -398,7 +400,7 @@ struct PaperEditor: View
 	{
 		VStack(alignment: .leading, spacing: 10)
 		{
-			Text(layer.wrappedValue.kind.rawValue).font(.headline)
+			Text(displayLanguage.label(layer.wrappedValue.kind.rawValue)).font(.headline)
 			number("左", layer.frame, \.origin.x, range: 0...576)
 			number("上", layer.frame, \.origin.y, range: 0...session.draft.height)
 			number("宽", layer.frame, \.size.width, range: 24...576)
@@ -407,62 +409,62 @@ struct PaperEditor: View
 			switch layer.wrappedValue.kind
 			{
 			case .qr:
-				Picker("内容格式", selection: layer.qr.format)
+				Picker(displayLanguage.label("内容格式"), selection: layer.qr.format)
 				{
 					ForEach(PaperQR.Format.allCases, id: \.self)
 					{
-						Text($0.rawValue).tag($0)
+						Text(displayLanguage.label($0.rawValue)).tag($0)
 					}
 				}
 				TextEditor(text: layer.qr.content).frame(height: 65)
 					.overlay(RoundedRectangle(cornerRadius: 4).stroke(.quaternary))
-					.accessibilityLabel("二维码内容")
-				Picker("模块形态", selection: layer.qr.shape)
+					.accessibilityLabel(displayLanguage.label("二维码内容"))
+				Picker(displayLanguage.label("模块形态"), selection: layer.qr.shape)
 				{
 					ForEach(PaperQR.Shape.allCases, id: \.self)
 					{
-						Text($0.rawValue).tag($0)
+						Text(displayLanguage.label($0.rawValue)).tag($0)
 					}
 				}
-				Picker("纠错级别", selection: layer.qr.correction)
+				Picker(displayLanguage.label("纠错级别"), selection: layer.qr.correction)
 				{
 					ForEach(["L", "M", "Q", "H"], id: \.self)
 					{
 						Text($0).tag($0)
 					}
 				}
-				Toggle("加外框", isOn: layer.qr.border)
+				Toggle(displayLanguage.label("加外框"), isOn: layer.qr.border)
 			case .text, .label:
 				RichPaperText(text: layer.text).frame(height: 140)
 					.overlay(RoundedRectangle(cornerRadius: 4).stroke(.quaternary))
-				Button("字体与样式…")
+				Button(displayLanguage.label("字体与样式…"))
 				{
 					NSFontManager.shared.orderFrontFontPanel(nil)
 				}
 				HStack
 				{
-					Button("左对齐")
+					Button(displayLanguage.label("左对齐"))
 					{
 						align(.left, text: layer.text)
 					}
-					Button("居中")
+					Button(displayLanguage.label("居中"))
 					{
 						align(.center, text: layer.text)
 					}
-					Button("右对齐")
+					Button(displayLanguage.label("右对齐"))
 					{
 						align(.right, text: layer.text)
 					}
 				}
-				Text("在编辑框中选中单字或一段文字，再打开字体与样式。对齐作用于整个文字框。")
+				Text(displayLanguage.label("在编辑框中选中单字或一段文字，再打开字体与样式。对齐作用于整个文字框。"))
 					.font(.caption).foregroundStyle(.secondary)
 			case .photo:
-				Text("图片按原比例适配对象边框").font(.caption).foregroundStyle(.secondary)
+				Text(displayLanguage.label("图片按原比例适配对象边框")).font(.caption).foregroundStyle(.secondary)
 			}
 			Divider()
 			HStack
 			{
-				Button("移到最上层")
+				Button(displayLanguage.label("移到最上层"))
 				{
 					if let index = session.draft.layers.firstIndex(where:
 					{
@@ -473,7 +475,7 @@ struct PaperEditor: View
 						session.draft.layers.append(moved)
 					}
 				}
-				Button("删除", role: .destructive)
+				Button(displayLanguage.label("删除"), role: .destructive)
 				{
 					session.draft.layers.removeAll
 					{

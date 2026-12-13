@@ -1,0 +1,36 @@
+<resources>
+    <string name="ble_timeout">Bluetooth-anslutningen tog för lång tid. Anslut igen.</string>
+    <string name="ble_gatt">Kan inte starta GATT-anslutning</string>
+    <string name="ble_lost">Frånkopplad. Kontrollera papperet.</string>
+    <string name="ble_partial">Utskriften avbröts. Delar kan ha skickats. Kontrollera papperet.</string>
+    <string name="ble_permission">Behörigheten för enheter i närheten har återkallats</string>
+    <string name="ble_disconnect">Bluetooth frånkopplad (%1$d)</string>
+    <string name="ble_discovery">Kan inte söka efter GATT-tjänster</string>
+    <string name="ble_service">Paperang FF00-tjänsten saknas</string>
+    <string name="ble_characteristics">P2 Bluetooth-egenskaper saknas</string>
+    <string name="ble_notifications">Kan inte prenumerera på P2-aviseringar</string>
+    <string name="ble_config">Kan inte skicka aviseringsinställningar</string>
+    <string name="ble_reject">Skrivaren avvisade aviseringsinställningar (%1$d)</string>
+    <string name="ble_model">Kunde inte verifiera Paperang P2</string>
+    <string name="ble_command">Skrivaren avvisade kommando 0x%1$02X</string>
+    <string name="ble_write">Bluetooth-skrivning misslyckades (%1$d)</string>
+    <string name="ble_gatt_write">GATT-skrivning misslyckades (%1$d)</string>
+    <string name="ble_reading">Läser skrivarstatus</string>
+    <string name="ble_invalid">Ogiltigt svar om pappersstatus</string>
+    <string name="ble_status">Paperang P2 · %1$s · Batteri %2$s · Svärta %3$s\nBLE-gräns %4$d byte</string>
+    <string name="ble_unknown">Okänd</string>
+    <string name="ble_density">Ställer in och verifierar svärta</string>
+    <string name="ble_verified">Svärta bekräftad · %1$d</string>
+    <string name="ble_unverified">Svärtan kunde inte verifieras. Sändningen avbröts.</string>
+    <string name="ble_checking">Kontrollerar papper</string>
+    <string name="ble_feed">Matningskommando bekräftat · %1$d rader</string>
+    <string name="ble_unavailable">Kan inte läsa pappersstatus</string>
+    <string name="ble_sent">Skickat. Kontrollera papperet.</string>
+    <string name="ble_progress">Kopia %1$d / %2$d · Paket %3$d / %4$d</string>
+    <string name="ble_media_unknown">Okänd pappersstatus</string>
+    <string name="ble_cover">Stäng luckan</string>
+    <string name="ble_empty">Papperet är slut. Sätt i en rulle.</string>
+    <string name="ble_ready">Papper klart</string>
+    <string name="history_sending">Skickar</string>
+    <string name="history_interrupted">Appen stängdes. Leverans okänd.</string>
+</resources>

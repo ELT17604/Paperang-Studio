@@ -1,0 +1,36 @@
+<resources>
+    <string name="ble_timeout">接続がタイムアウトしました。再接続してください。</string>
+    <string name="ble_gatt">GATT 接続を開始できません</string>
+    <string name="ble_lost">切断されました。用紙を確認してください。</string>
+    <string name="ble_partial">印刷が中断されました。一部送信済みの可能性があります。用紙を確認してください。</string>
+    <string name="ble_permission">付近のデバイスの権限が取り消されました</string>
+    <string name="ble_disconnect">Bluetooth 切断（%1$d）</string>
+    <string name="ble_discovery">GATT サービスを検索できません</string>
+    <string name="ble_service">Paperang FF00 サービスがありません</string>
+    <string name="ble_characteristics">P2 Bluetooth 特性がありません</string>
+    <string name="ble_notifications">P2 通知を購読できません</string>
+    <string name="ble_config">通知設定を送信できません</string>
+    <string name="ble_reject">通知設定が拒否されました（%1$d）</string>
+    <string name="ble_model">Paperang P2 を確認できません</string>
+    <string name="ble_command">コマンド 0x%1$02X が拒否されました</string>
+    <string name="ble_write">Bluetooth 書き込み失敗（%1$d）</string>
+    <string name="ble_gatt_write">GATT 書き込み失敗（%1$d）</string>
+    <string name="ble_reading">状態を取得中</string>
+    <string name="ble_invalid">用紙状態の応答が不正です</string>
+    <string name="ble_status">Paperang P2 · %1$s · 電池 %2$s · 濃度 %3$s\nBLE 上限 %4$d バイト</string>
+    <string name="ble_unknown">不明</string>
+    <string name="ble_density">濃度を設定し確認中</string>
+    <string name="ble_verified">濃度確認済み · %1$d</string>
+    <string name="ble_unverified">濃度を確認できないため送信を停止しました</string>
+    <string name="ble_checking">用紙を確認中</string>
+    <string name="ble_feed">紙送り指示を確認 · %1$d 行</string>
+    <string name="ble_unavailable">用紙状態を取得できません</string>
+    <string name="ble_sent">送信済み。用紙を確認してください。</string>
+    <string name="ble_progress">部数 %1$d / %2$d · パケット %3$d / %4$d</string>
+    <string name="ble_media_unknown">用紙状態不明</string>
+    <string name="ble_cover">カバーを閉じてください</string>
+    <string name="ble_empty">用紙切れです。ロールを入れてください。</string>
+    <string name="ble_ready">用紙準備完了</string>
+    <string name="history_sending">送信中</string>
+    <string name="history_interrupted">終了したため送信結果不明</string>
+</resources>

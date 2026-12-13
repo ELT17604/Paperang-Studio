@@ -66,7 +66,7 @@ internal sealed partial class WorkspaceWindow
 		var raw = new StackPanel { Spacing = 10 };
 		var commandHex = new TextBox { Header = "命令（十六进制）", Text = "04", MaxLength = 2 };
 		var payloadHex = new TextBox { Header = "载荷（十六进制）", Text = "01", MaxLength = 32 };
-		var unlock = new CheckBox { Content = "解锁工程参数写入（每次发送前仍确认）" };
+		var unlock = new CheckBox { Content = StudioLanguage.Text("解锁工程参数写入（每次发送前仍确认）") };
 		raw.Children.Add(TwoColumns(commandHex, payloadHex)); raw.Children.Add(unlock);
 		raw.Children.Add(ActionButton("发送单帧（仅一次）…", async token =>
 		{

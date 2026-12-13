@@ -311,7 +311,7 @@ extension Lab
 			throw PrintFailure("分包数量超过8位序号容量；请增加工程分包大小或缩短内容")
 		}
 		let entry = JobRecord(
-			title: title, detail: "\(r.width)×\(r.height) · \(s.copies)份 · 浓度\(s.density) · 批后\(s.feedAfter)行",
+			title: title, detail: "\(r.width)×\(r.height) · \(s.copies) \(ui("份")) · \(ui("打印浓度")) \(s.density) · \(ui("批后送纸")) \(s.feedAfter)",
 			status: "发送中")
 		jobs.append(entry)
 		if jobs.count > 30
@@ -354,7 +354,7 @@ extension Lab
 							0, Data(r.bytes[offset..<min(offset + s.packetBytes, r.bytes.count)]), index: UInt8(index),
 							ack: false)
 						self.progress = Double(copy * packets + index + 1) / Double(s.copies * packets)
-						self.jobStatus = "第\(copy+1)/\(s.copies)份 · 分包\(index+1)/\(packets)"
+						self.jobStatus = "\(copy+1)/\(s.copies) \(ui("份")) · \(ui("分包")) \(index+1)/\(packets)"
 						if s.framePauseMS > 0
 						{
 							try await Task.sleep(for: .milliseconds(s.framePauseMS))
@@ -399,7 +399,7 @@ extension Lab
 				}), self.jobs[i].status == "发送中"
 				{
 					self.jobs[i].status = "未完成"
-					self.jobStatus = "未完成：" + error.localizedDescription
+					self.jobStatus = ui("未完成") + " · " + ui(error.localizedDescription)
 				}
 				throw error
 			}

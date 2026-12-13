@@ -1,0 +1,184 @@
+<resources>
+    <string name="ui_add_to_layout" formatted="false">Lägg till i layout</string>
+    <string name="ui_add_to_sheet" formatted="false">Lägg till på arket</string>
+    <string name="ui_align_left" formatted="false">Vänsterjustera</string>
+    <string name="ui_align_right" formatted="false">Högerjustera</string>
+    <string name="ui_alignment" formatted="false">Justering</string>
+    <string name="ui_alignment_alt" formatted="false">Justering</string>
+    <string name="ui_allow_access_to_nearby_devices" formatted="false">Tillåt åtkomst till enheter i närheten.</string>
+    <string name="ui_apply" formatted="false">Använd</string>
+    <string name="ui_apply_and_verify_density" formatted="false">Ställ in och kontrollera svärta</string>
+    <string name="ui_asset_name" formatted="false">Materialnamn</string>
+    <string name="ui_bluetooth_scan_unavailable" formatted="false">Bluetooth-sökning är inte tillgänglig.</string>
+    <string name="ui_bold" formatted="false">Fetstil</string>
+    <string name="ui_brightness" formatted="false">Ljusstyrka</string>
+    <string name="ui_bring_to_front" formatted="false">Längst fram</string>
+    <string name="ui_build_details_unavailable" formatted="false">Bygginformation saknas</string>
+    <string name="ui_cancel" formatted="false">Avbryt</string>
+    <string name="ui_cannot_connect_check_bluetooth_and_nearby_device_per" formatted="false">Kan inte ansluta. Kontrollera Bluetooth och behörigheter.</string>
+    <string name="ui_cannot_export_preset" formatted="false">Exportfel</string>
+    <string name="ui_cannot_load_print_content" formatted="false">Kan inte läsa utskriftsinnehåll</string>
+    <string name="ui_cannot_open_editable_job" formatted="false">Kan inte öppna redigerbart jobb</string>
+    <string name="ui_cannot_open_file" formatted="false">Kan inte öppna filen</string>
+    <string name="ui_cannot_read_asset" formatted="false">Kan inte läsa material</string>
+    <string name="ui_cannot_read_preset" formatted="false">Kan inte läsa inställningar</string>
+    <string name="ui_cannot_restore_job" formatted="false">Kan inte återställa jobbet</string>
+    <string name="ui_cannot_save_asset_check_storage" formatted="false">Kan inte spara material. Kontrollera lagring.</string>
+    <string name="ui_cannot_save_job_check_storage" formatted="false">Kan inte spara jobbet. Kontrollera lagring.</string>
+    <string name="ui_cannot_save_print_content_check_storage" formatted="false">Kan inte spara utskriften. Kontrollera lagring.</string>
+    <string name="ui_center" formatted="false">Centrerat</string>
+    <string name="ui_check_bluetooth_and_nearby_device_permissions_before" formatted="false">Kontrollera Bluetooth och behörighet för enheter i närheten.</string>
+    <string name="ui_check_the_allowed_range" formatted="false">Kontrollera intervallet</string>
+    <string name="ui_choose_a_valid_raster1_json_or_raw_file" formatted="false">Välj en giltig raster1 JSON- eller .raw-fil.</string>
+    <string name="ui_choose_an_image_first" formatted="false">Välj en bild först</string>
+    <string name="ui_clear" formatted="false">Rensa</string>
+    <string name="ui_clear_drawing" formatted="false">Rensa teckningen?</string>
+    <string name="ui_confirm_feed" formatted="false">Bekräfta matning</string>
+    <string name="ui_connecting_and_checking_p2" formatted="false">Ansluter och kontrollerar P2…</string>
+    <string name="ui_content_type" formatted="false">Innehållstyp</string>
+    <string name="ui_content_width" formatted="false">Innehållsbredd</string>
+    <string name="ui_contrast" formatted="false">Kontrast (%)</string>
+    <string name="ui_conversion" formatted="false">Konvertering</string>
+    <string name="ui_copies" formatted="false">Antal exemplar</string>
+    <string name="ui_correction" formatted="false">Felkorrigering</string>
+    <string name="ui_create_or_import_a_preview_first" formatted="false">Skapa en förhandsvisning först</string>
+    <string name="ui_crop_height_px" formatted="false">Beskärningshöjd (px)</string>
+    <string name="ui_crop_to_fill" formatted="false">Beskär för att fylla</string>
+    <string name="ui_default" formatted="false">Standard</string>
+    <string name="ui_delete" formatted="false">Ta bort</string>
+    <string name="ui_delete_asset" formatted="false">Ta bort material</string>
+    <string name="ui_delete_asset_alt" formatted="false">Ta bort materialet?</string>
+    <string name="ui_delete_layer" formatted="false">Ta bort lager</string>
+    <string name="ui_delete_record" formatted="false">Ta bort post</string>
+    <string name="ui_delete_selected_layer" formatted="false">Ta bort valt lager?</string>
+    <string name="ui_delete_this_asset" formatted="false">Ta bort materialet?</string>
+    <string name="ui_delete_this_record_and_its_content" formatted="false">Ta bort posten och innehållet?</string>
+    <string name="ui_deletion_failed_try_again" formatted="false">Kunde inte ta bort. Försök igen.</string>
+    <string name="ui_density" formatted="false">Svärta · %</string>
+    <string name="ui_disconnect_the_current_printer_first" formatted="false">Koppla först från skrivaren.</string>
+    <string name="ui_disconnected_data_already_received_may_still_print" formatted="false">Frånkopplad. Redan mottagna data kan skrivas ut.</string>
+    <string name="ui_dots" formatted="false">Punkter</string>
+    <string name="ui_drag_objects_or_handles_use_two_fingers_to_pan_or_zo" formatted="false">Dra objekt eller handtag. Panorera eller zooma med två fingrar.</string>
+    <string name="ui_draw_a_note" formatted="false">Rita en lapp</string>
+    <string name="ui_draw_with_a_finger_or_pen_pan_or_zoom_with_two_finge" formatted="false">Rita med finger eller penna · Två fingrar för zoom och panorering · mm</string>
+    <string name="ui_drawing_canvas_with_millimeter_rulers" formatted="false">Rityta med millimeterlinjaler</string>
+    <string name="ui_email" formatted="false">E-post</string>
+    <string name="ui_enter_an_asset_name" formatted="false">Ange materialnamn</string>
+    <string name="ui_enter_or_import_content_to_preview" formatted="false">Ange eller importera innehåll för att förhandsvisa.</string>
+    <string name="ui_export_failed" formatted="false">Exporten misslyckades</string>
+    <string name="ui_export_preset" formatted="false">Exportera</string>
+    <string name="ui_export_preview" formatted="false">Exportera förhandsvisning</string>
+    <string name="ui_export_raster1_json" formatted="false">Exportera raster1 JSON</string>
+    <string name="ui_feed_after_lines" formatted="false">Matning efter (rader)</string>
+    <string name="ui_feed_before_lines" formatted="false">Matning före (rader)</string>
+    <string name="ui_feed_between_copies" formatted="false">Mata mellan kopior</string>
+    <string name="ui_feed_lines" formatted="false">Rader</string>
+    <string name="ui_finish_a_drawing_and_tap_save_as_asset" formatted="false">Rita klart och spara som material.</string>
+    <string name="ui_finish_drawing_then_tap_save_as_asset" formatted="false">Rita klart och spara som material.</string>
+    <string name="ui_fit_paper" formatted="false">Anpassa till papper</string>
+    <string name="ui_font_and_style" formatted="false">Typsnitt och stil</string>
+    <string name="ui_font_family_sans_serif_serif_monospace" formatted="false">Typsnitt (sans-serif, serif, monospace)</string>
+    <string name="ui_font_size_dots" formatted="false">Textstorlek (punkter)</string>
+    <string name="ui_gamma" formatted="false">Gamma (%)</string>
+    <string name="ui_height" formatted="false">Höjd</string>
+    <string name="ui_image" formatted="false">Bild</string>
+    <string name="ui_image_layout" formatted="false">Bildlayout</string>
+    <string name="ui_image_loaded" formatted="false">Bild inläst</string>
+    <string name="ui_image_unreadable_or_too_large" formatted="false">Bilden kan inte läsas eller är för stor</string>
+    <string name="ui_import_preset" formatted="false">Importera</string>
+    <string name="ui_insert_as_illustration" formatted="false">Infoga som bild</string>
+    <string name="ui_insert_layer" formatted="false">Infoga lager</string>
+    <string name="ui_invert" formatted="false">Invertera</string>
+    <string name="ui_italic" formatted="false">Kursiv</string>
+    <string name="ui_keep_order" formatted="false">Behåll ordning</string>
+    <string name="ui_label" formatted="false">Etikett</string>
+    <string name="ui_layer_order" formatted="false">Lagerordning</string>
+    <string name="ui_layer_properties" formatted="false">Lageregenskaper</string>
+    <string name="ui_layer_text" formatted="false">Lagertext</string>
+    <string name="ui_layers_back_to_front" formatted="false">Lager (bakifrån)</string>
+    <string name="ui_layout_canvas" formatted="false">Layoutyta</string>
+    <string name="ui_line_art" formatted="false">Linjer</string>
+    <string name="ui_line_spacing_dots" formatted="false">Radavstånd (punkter)</string>
+    <string name="ui_manual_feed" formatted="false">Manuell matning</string>
+    <string name="ui_maximum_10_000_characters" formatted="false">Högst 10 000 tecken</string>
+    <string name="ui_medium_5_dots" formatted="false">Mellan · 5 punkter</string>
+    <string name="ui_module_shape" formatted="false">Modulform</string>
+    <string name="ui_monochrome" formatted="false">Svartvitt</string>
+    <string name="ui_move_all_layers_inside_the_new_page_first" formatted="false">Flytta först alla lager innanför arket</string>
+    <string name="ui_move_down" formatted="false">Flytta ned</string>
+    <string name="ui_move_up" formatted="false">Flytta upp</string>
+    <string name="ui_no_layers_yet" formatted="false">Inga lager</string>
+    <string name="ui_no_printer_found_check_that_the_p2_is_on_and_disconn" formatted="false">Ingen skrivare hittades. Kontrollera att P2 är på och frånkopplad från andra appar.</string>
+    <string name="ui_ordered" formatted="false">Ordnad dithering</string>
+    <string name="ui_original" formatted="false">Original</string>
+    <string name="ui_original_pixels" formatted="false">Ursprungliga pixlar</string>
+    <string name="ui_paper" formatted="false">Papper</string>
+    <string name="ui_paper_length_dots" formatted="false">Papperslängd (punkter)</string>
+    <string name="ui_paper_too_short" formatted="false">Pappret är för kort</string>
+    <string name="ui_pen_width" formatted="false">Pennbredd</string>
+    <string name="ui_photo" formatted="false">Foto</string>
+    <string name="ui_plain_text" formatted="false">Oformaterad text</string>
+    <string name="ui_possible_paperang" formatted="false">Möjlig Paperang</string>
+    <string name="ui_preparing_preview" formatted="false">Förbereder förhandsvisning…</string>
+    <string name="ui_preset_applied" formatted="false">Inställningar tillämpade</string>
+    <string name="ui_preset_exported" formatted="false">Inställningar exporterade</string>
+    <string name="ui_preset_too_large" formatted="false">För stor förinställning</string>
+    <string name="ui_preview_exported" formatted="false">Förhandsvisning exporterad</string>
+    <string name="ui_preview_or_connection_changed_confirm_again" formatted="false">Förhandsvisning eller anslutning ändrad. Bekräfta igen.</string>
+    <string name="ui_print" formatted="false">Skriv ut</string>
+    <string name="ui_print_and_feed_history_appears_here" formatted="false">Utskrifter och matningar visas här.</string>
+    <string name="ui_print_settings" formatted="false">Utskriftsinställningar</string>
+    <string name="ui_print_this_preview" formatted="false">Skriv ut förhandsvisningen?</string>
+    <string name="ui_qr_code" formatted="false">QR-kod</string>
+    <string name="ui_qr_content" formatted="false">QR-innehåll</string>
+    <string name="ui_raw_bitmap_preview" formatted="false">Förhandsvisa bitmapp</string>
+    <string name="ui_reading_bitmap" formatted="false">Läser bitmapp…</string>
+    <string name="ui_restore" formatted="false">Återställ</string>
+    <string name="ui_restore_and_edit" formatted="false">Återställ och redigera</string>
+    <string name="ui_restore_print_job" formatted="false">Återställ jobbet?</string>
+    <string name="ui_rotate" formatted="false">Rotera</string>
+    <string name="ui_rounded" formatted="false">Rundad</string>
+    <string name="ui_save_to_library" formatted="false">Spara i bibliotek</string>
+    <string name="ui_saved_drawings" formatted="false">Sparade teckningar</string>
+    <string name="ui_saving_job" formatted="false">Sparar jobb</string>
+    <string name="ui_scaling" formatted="false">Skalning</string>
+    <string name="ui_scanning_for_printers" formatted="false">Söker skrivare…</string>
+    <string name="ui_select_a_printer" formatted="false">Välj en skrivare.</string>
+    <string name="ui_select_an_object_or_layer_first" formatted="false">Välj ett objekt eller lager</string>
+    <string name="ui_select_text_first" formatted="false">Markera text först</string>
+    <string name="ui_send_to_back" formatted="false">Längst bak</string>
+    <string name="ui_show_border" formatted="false">Visa ram</string>
+    <string name="ui_side_margins" formatted="false">Sidmarginaler</string>
+    <string name="ui_snap_to_center" formatted="false">Fäst i mitten</string>
+    <string name="ui_square" formatted="false">Kvadrat</string>
+    <string name="ui_style_selected_text" formatted="false">Formatera markerad text</string>
+    <string name="ui_tap_to_select" formatted="false">Tryck för att välja</string>
+    <string name="ui_text_box" formatted="false">Textruta</string>
+    <string name="ui_text_layout" formatted="false">Textlayout</string>
+    <string name="ui_thick_12_dots" formatted="false">Tjock · 12 punkter</string>
+    <string name="ui_thin_2_dots" formatted="false">Tunn · 2 punkter</string>
+    <string name="ui_this_replaces_the_current_content_in_that_mode" formatted="false">Detta ersätter innehållet i samma läge.</string>
+    <string name="ui_threshold" formatted="false">Tröskelvärde</string>
+    <string name="ui_trim_blank_rows" formatted="false">Beskär tomma rader</string>
+    <string name="ui_turn_on_bluetooth_in_settings" formatted="false">Aktivera Bluetooth i inställningarna.</string>
+    <string name="ui_undo" formatted="false">Ångra</string>
+    <string name="ui_up_to_24_layers_per_sheet" formatted="false">Högst 24 lager</string>
+    <string name="ui_use_an_image_under_40_megapixels" formatted="false">Välj en bild under 40 megapixlar</string>
+    <string name="ui_use_asset" formatted="false">Använd material</string>
+    <string name="ui_vertical_margins" formatted="false">Vertikala marginaler</string>
+    <string name="ui_view_asset" formatted="false">Visa material</string>
+    <string name="ui_view_bitmap" formatted="false">Visa bitmapp</string>
+    <string name="ui_view_print_content" formatted="false">Visa utskriftsinnehåll</string>
+    <string name="ui_web_link" formatted="false">Webblänk</string>
+    <string name="ui_width" formatted="false">Bredd</string>
+    <string name="ui_workspace_presets" formatted="false">Förinställningar</string>
+    <string name="ui_print_summary">Antal %1$d · Svärta %2$d · Matning %3$d rader före och %4$d efter</string>
+    <string name="ui_feed_each">Efter varje kopia</string>
+    <string name="ui_feed_batch">Efter hela jobbet</string>
+    <string name="ui_scan_failed">Sökning misslyckades (%1$d)</string>
+    <string name="ui_saved_asset">Sparat · %1$s</string>
+    <string name="ui_set_density">Ange svärta %1$d?</string>
+    <string name="ui_asset_count">Material · %1$d</string>
+    <string name="ui_history_count">Poster · %1$d</string>
+    <string name="ui_number_range">Ange ett heltal mellan %1$d och %2$d</string>
+</resources>

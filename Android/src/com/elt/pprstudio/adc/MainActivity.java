@@ -156,7 +156,7 @@ import java.util.concurrent.Executors;
 		printerPanel.addView(scanPrinter);
 		devices = column();
 		printerPanel.addView(devices);
-		disconnect = button(string("disconnect"), () -> disconnect("已断开。打印机已接收的数据可能继续打印。"));
+		disconnect = button(string("disconnect"), () -> disconnect(string("ui_disconnected_data_already_received_may_still_print")));
 
 		refreshPrinter = button(string("device_refresh"), () -> {
 			if (session != null)
@@ -489,7 +489,7 @@ import java.util.concurrent.Executors;
 		}
 		catch (java.io.IOException | PackageManager.NameNotFoundException error)
 		{
-			show("无法读取构建信息");
+			show(string("ui_build_details_unavailable"));
 		}
 	}
 
@@ -529,13 +529,13 @@ import java.util.concurrent.Executors;
 		}
 		if (session != null && session.isOpen())
 		{
-			show("请先断开当前打印机。");
+			show(string("ui_disconnect_the_current_printer_first"));
 			return;
 		}
 		BluetoothAdapter adapter = getSystemService(BluetoothManager.class).getAdapter();
 		if (adapter == null || !adapter.isEnabled())
 		{
-			show("请先在系统设置中打开蓝牙。");
+			show(string("ui_turn_on_bluetooth_in_settings"));
 			return;
 		}
 		stopScan();
@@ -544,7 +544,7 @@ import java.util.concurrent.Executors;
 		scanner = adapter.getBluetoothLeScanner();
 		if (scanner == null)
 		{
-			show("蓝牙扫描暂时不可用。");
+			show(string("ui_bluetooth_scan_unavailable"));
 			return;
 		}
 		scan = new ScanCallback() {
@@ -564,7 +564,7 @@ import java.util.concurrent.Executors;
 					String address = device.getAddress();
 					if (found.add(address))
 					{
-						String label = (name == null ? "Paperang 候选设备" : name) + " · " + address;
+						String label = (name == null ? string("ui_possible_paperang") : name) + " · " + address;
 						devices.addView(button(label, () -> connect(device)));
 					}
 				});
@@ -576,7 +576,7 @@ import java.util.concurrent.Executors;
 					if (scan != this)
 						return;
 					stopScan();
-					show("扫描失败（" + code + "）");
+					show(string("ui_scan_failed", code));
 				});
 			}
 		};
@@ -588,15 +588,15 @@ import java.util.concurrent.Executors;
 		catch (IllegalStateException | SecurityException error)
 		{
 			stopScan();
-			show("无法启动扫描，请检查蓝牙和附近设备权限。");
+			show(string("ui_check_bluetooth_and_nearby_device_permissions_before"));
 			return;
 		}
-		show("正在扫描附近打印机…");
+		show(string("ui_scanning_for_printers"));
 		main.postDelayed(() -> {
 			if (scan != active)
 				return;
 			stopScan();
-			show(found.isEmpty() ? "未发现打印机。请确认 P2 已开机并断开其他客户端。" : "扫描结束，请选择打印机。");
+			show(found.isEmpty() ? string("ui_no_printer_found_check_that_the_p2_is_on_and_disconn") : string("ui_select_a_printer"));
 		}, 12000);
 	}
 
@@ -626,7 +626,7 @@ import java.util.concurrent.Executors;
 		    grants[1] == PackageManager.PERMISSION_GRANTED)
 			startScan();
 		else
-			show("扫描和连接需要附近设备权限。");
+			show(string("ui_allow_access_to_nearby_devices"));
 	}
 
 	private void connect(BluetoothDevice device)
@@ -638,11 +638,11 @@ import java.util.concurrent.Executors;
 		try
 		{
 			session = new P2Session(this, device, this::show);
-			show("正在连接并核对 P2 型号…");
+			show(string("ui_connecting_and_checking_p2"));
 		}
 		catch (IllegalStateException | SecurityException error)
 		{
-			show("连接无法启动，请检查蓝牙和附近设备权限。");
+			show(string("ui_cannot_connect_check_bluetooth_and_nearby_device_per"));
 		}
 	}
 
@@ -696,7 +696,7 @@ import java.util.concurrent.Executors;
 	{
 		workspace.cancelPendingPreview();
 		int generation = ++importGeneration;
-		clearPreview("正在读取位图…");
+		clearPreview(string("ui_reading_bitmap"));
 		imports.execute(() -> {
 			try
 			{
@@ -706,13 +706,13 @@ import java.util.concurrent.Executors;
 				{
 					name = cursor != null && cursor.moveToFirst() ? cursor.getString(0) : null;
 				}
-				String filename = name == null ? "导入位图" : name;
+				String filename = name == null ? string("editor_raster") : name;
 				boolean raw = filename.toLowerCase(Locale.ROOT).endsWith(".raw");
 				byte[] bytes;
 				try (var input = getContentResolver().openInputStream(uri))
 				{
 					if (input == null)
-						throw new IllegalArgumentException("无法打开文件");
+						throw new IllegalArgumentException(string("ui_cannot_open_file"));
 					bytes = Raster.read(input, raw);
 				}
 				main.post(() -> {
@@ -725,7 +725,7 @@ import java.util.concurrent.Executors;
 				main.post(() -> {
 					if (!isDestroyed() && generation == importGeneration)
 					{
-						document.setText("导入失败。请选择有效的 raster1 JSON 或 .raw 文件。");
+						document.setText(string("ui_choose_a_valid_raster1_json_or_raw_file"));
 					}
 				});
 			}
@@ -739,23 +739,21 @@ import java.util.concurrent.Executors;
 		if (selected == null || printer == null || !printer.canPrint())
 			return;
 		new StudioDialog(this)
-		    .setTitle("打印当前预览？")
-		    .setMessage("打印 " + settings.copies() + " 份 · 浓度 " + settings.density() + " · 前送纸 " +
-			            settings.before() + " 行 · 后送纸 " + settings.after() + " 行")
+		    .setTitle(string("ui_print_this_preview"))
+		    .setMessage(string("ui_print_summary", settings.copies(), settings.density(), settings.before(), settings.after()))
 		    .setNegativeButton(string("cancel"), null)
 		    .setPositiveButton(
-		        "打印",
+		        string("ui_print"),
 		        (dialog, which) -> {
 			        if (session != printer || raster != selected || !printer.canPrint())
 				        return;
-			        String detail = settings.copies() + " 份 · 浓度 " + settings.density() + " · 前送纸 " +
-					                settings.before() + " 行 · 后送纸 " + settings.after() + " 行" +
-					                (settings.between() ? "（每份后）" : "（整批后）");
+			        String detail = string("ui_print_summary", settings.copies(), settings.density(), settings.before(), settings.after()) +
+					                " · " + string(settings.between() ? "ui_feed_each" : "ui_feed_batch");
 			        String title = document.getText().toString();
 			        PrintOptions options = settings;
 			        PrintDraft draft = workspace.draft(options);
 			        preparingPrint = true;
-			        show("正在保存打印任务");
+			        show(string("ui_saving_job"));
 			        imports.execute(() -> {
 				        try
 				        {
@@ -767,7 +765,7 @@ import java.util.concurrent.Executors;
 					        main.post(() -> {
 						        preparingPrint = false;
 						        if (!isDestroyed())
-							        show("无法保存打印任务，请检查设备存储。");
+							        show(string("ui_cannot_save_job_check_storage"));
 					        });
 				        }
 			        });
@@ -783,7 +781,7 @@ import java.util.concurrent.Executors;
 			return;
 		if (session != printer || raster != bytes || !printer.canPrint())
 		{
-			show("预览或连接已变更，请重新确认打印。");
+			show(string("ui_preview_or_connection_changed_confirm_again"));
 			return;
 		}
 		try
@@ -793,7 +791,7 @@ import java.util.concurrent.Executors;
 		}
 		catch (java.io.IOException error)
 		{
-			show("无法保存打印内容，请检查设备存储。");
+			show(string("ui_cannot_save_print_content_check_storage"));
 		}
 	}
 
@@ -831,7 +829,7 @@ import java.util.concurrent.Executors;
 		if (preview == null)
 			return;
 		++importGeneration;
-		clearPreview("输入或导入内容以生成预览。");
+		clearPreview(string("ui_enter_or_import_content_to_preview"));
 	}
 
 	private void clearPreview(String message)
@@ -846,7 +844,7 @@ import java.util.concurrent.Executors;
 	void generate(String title, java.util.function.Supplier<byte[]> renderer)
 	{
 		int generation = ++importGeneration;
-		clearPreview("正在生成预览…");
+		clearPreview(string("ui_preparing_preview"));
 		imports.execute(() -> {
 			try
 			{
@@ -889,7 +887,7 @@ import java.util.concurrent.Executors;
 					var size = info.getSize();
 					if ((long)size.getWidth() * size.getHeight() > 40_000_000)
 					{
-						throw new IllegalArgumentException("图片需小于 4000 万像素");
+						throw new IllegalArgumentException(string("ui_use_an_image_under_40_megapixels"));
 					}
 					int longest = Math.max(size.getWidth(), size.getHeight());
 					if (longest > 2048)
@@ -909,7 +907,7 @@ import java.util.concurrent.Executors;
 			{
 				main.post(() -> {
 					if (!isDestroyed())
-						show("图片无法读取或尺寸过大");
+						show(string("ui_image_unreadable_or_too_large"));
 				});
 			}
 		});
@@ -920,7 +918,7 @@ import java.util.concurrent.Executors;
 		byte[] bytes = raster;
 		if (bytes == null)
 		{
-			show("请先生成或导入预览");
+			show(string("ui_create_or_import_a_preview_first"));
 			return;
 		}
 		inspectRaster(document.getText(), bytes);
@@ -936,7 +934,7 @@ import java.util.concurrent.Executors;
 		var sheet = new ImageView(this);
 		sheet.setScaleType(ImageView.ScaleType.FIT_XY);
 		sheet.setBackgroundColor(Color.WHITE);
-		sheet.setContentDescription("原始点阵打印预览");
+		sheet.setContentDescription(string("ui_raw_bitmap_preview"));
 		var drawable = new android.graphics.drawable.BitmapDrawable(getResources(), Raster.preview(bytes));
 		drawable.setFilterBitmap(false);
 		sheet.setImageDrawable(drawable);
@@ -952,12 +950,12 @@ import java.util.concurrent.Executors;
 	{
 		if (raster == null)
 		{
-			show("请先生成或导入预览");
+			show(string("ui_create_or_import_a_preview_first"));
 			return;
 		}
 		byte[] selected = raster;
 		new StudioDialog(this)
-		    .setTitle("导出打印预览")
+		    .setTitle(string("ui_export_preview"))
 		    .setItems(new String[] {"PNG", "RAW", "raster1 JSON"},
 			          (dialog, index) -> exportRaster(selected, new int[] {5, 6, 9}[index]))
 		    .show();
@@ -982,7 +980,7 @@ import java.util.concurrent.Executors;
 		if (bytes == null)
 			return;
 		imports.execute(() -> {
-			String result = "已导出打印预览";
+			String result = string("ui_preview_exported");
 			try (var output = getContentResolver().openOutputStream(uri))
 			{
 				if (output == null)
@@ -999,7 +997,7 @@ import java.util.concurrent.Executors;
 			}
 			catch (Exception error)
 			{
-				result = "导出失败";
+				result = string("ui_export_failed");
 			}
 			String message = result;
 			main.post(() -> {
@@ -1014,29 +1012,29 @@ import java.util.concurrent.Executors;
 		LinearLayout fields = column();
 		var name = new android.widget.EditText(this);
 		name.setSingleLine(true);
-		name.setHint("素材名称");
+		name.setHint(string("ui_asset_name"));
 		design.input(name);
 		name.setId(View.generateViewId());
-		TextView nameLabel = label("素材名称", 14);
+		TextView nameLabel = label(string("ui_asset_name"), 14);
 		nameLabel.setLabelFor(name.getId());
 		fields.addView(nameLabel);
 		name.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(60)});
 		fields.addView(name);
-		workspace.form("保存到本地素材库", fields, () -> {
+		workspace.form(string("ui_save_to_library"), fields, () -> {
 			String value = name.getText().toString().strip();
 			if (value.isEmpty())
 			{
-				name.setError("请输入素材名称");
-				throw new IllegalArgumentException("请输入素材名称");
+				name.setError(string("ui_enter_an_asset_name"));
+				throw new IllegalArgumentException(string("ui_enter_an_asset_name"));
 			}
 			try
 			{
 				materials.save(value, bytes);
-				show("已保存素材 · " + value);
+				show(string("ui_saved_asset", value));
 			}
 			catch (java.io.IOException error)
 			{
-				throw new IllegalArgumentException("无法保存素材，请检查设备存储。", error);
+				throw new IllegalArgumentException(string("ui_cannot_save_asset_check_storage"), error);
 			}
 		});
 	}
@@ -1048,7 +1046,7 @@ import java.util.concurrent.Executors;
 		{
 			new StudioDialog(this)
 			    .setTitle(string("asset_library"))
-			    .setMessage("完成手绘后，点按「存为素材」。")
+			    .setMessage(string("ui_finish_drawing_then_tap_save_as_asset"))
 			    .setPositiveButton(string("close"), null)
 			    .show();
 			return;
@@ -1060,11 +1058,11 @@ import java.util.concurrent.Executors;
 			              var entry = entries.get(index);
 			              new StudioDialog(this)
 			                  .setTitle(entry.name())
-			                  .setItems(new String[] {"使用素材", "查看原始点阵", "导出 raster1 JSON", "删除素材"},
+			                  .setItems(new String[] {string("ui_use_asset"), string("ui_view_bitmap"), string("ui_export_raster1_json"), string("ui_delete_asset")},
 							            (actions, choice) -> {
 				                            if (choice == 3)
 				                            {
-					                            confirmDelete("删除素材？",
+					                            confirmDelete(string("ui_delete_asset_alt"),
 												              () -> materials.delete(entry), () -> chooseMaterial(use));
 					                            return;
 				                            }
@@ -1080,7 +1078,7 @@ import java.util.concurrent.Executors;
 				                            }
 				                            catch (Exception error)
 				                            {
-					                            show("无法读取本地素材");
+					                            show(string("ui_cannot_read_asset"));
 				                            }
 			                            })
 			                  .show();
@@ -1095,12 +1093,12 @@ import java.util.concurrent.Executors;
 		    .setTitle(title)
 		    .setNegativeButton(string("cancel"), null)
 		    .setPositiveButton(
-		        "删除",
+		        string("ui_delete"),
 		        (dialog, which) -> {
 			        if (delete.getAsBoolean())
 				        done.run();
 			        else
-				        new StudioDialog(this).setMessage("删除失败，请重试。").setPositiveButton(string("close"), null).show();
+				        new StudioDialog(this).setMessage(string("ui_deletion_failed_try_again")).setPositiveButton(string("close"), null).show();
 		        })
 		    .show();
 	}
@@ -1108,8 +1106,8 @@ import java.util.concurrent.Executors;
 	void presets()
 	{
 		new StudioDialog(this)
-		    .setTitle("工作台预设")
-		    .setItems(new String[] {"默认", "照片", "标签", "线稿", "导入预设", "导出预设"},
+		    .setTitle(string("ui_workspace_presets"))
+		    .setItems(new String[] {string("ui_default"), string("ui_photo"), string("ui_label"), string("ui_line_art"), string("ui_import_preset"), string("ui_export_preset")},
 			          (dialog, item) -> {
 			              if (item >= 4)
 			              {
@@ -1146,7 +1144,7 @@ import java.util.concurrent.Executors;
 	{
 		settings = preset.print();
 		workspace.apply(preset);
-		show("工作台预设已应用");
+		show(string("ui_preset_applied"));
 	}
 
 	private void transferPreset(android.net.Uri uri, boolean save)
@@ -1168,7 +1166,7 @@ import java.util.concurrent.Executors;
 					}
 					main.post(() -> {
 						if (!isDestroyed())
-							show("已导出工作台预设");
+							show(string("ui_preset_exported"));
 					});
 				}
 				else
@@ -1180,7 +1178,7 @@ import java.util.concurrent.Executors;
 							throw new java.io.IOException();
 						byte[] bytes = stream.readNBytes(128000);
 						if (bytes.length == 128000)
-							throw new IllegalArgumentException("预设超过大小上限");
+							throw new IllegalArgumentException(string("ui_preset_too_large"));
 						preset = WorkspacePreset.read(
 						    new org.json.JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8)));
 					}
@@ -1194,7 +1192,7 @@ import java.util.concurrent.Executors;
 			{
 				main.post(() -> {
 					if (!isDestroyed())
-						show(save ? "预设导出失败" : "无法读取工作台预设");
+						show(save ? string("ui_cannot_export_preset") : string("ui_cannot_read_preset"));
 				});
 			}
 		});
@@ -1203,13 +1201,13 @@ import java.util.concurrent.Executors;
 	private void printSettings()
 	{
 		LinearLayout form = column();
-		var copies = workspace.field(form, "份数", settings.copies());
-		var density = workspace.field(form, "打印浓度", settings.density());
-		var before = workspace.field(form, "打印前送纸（行）", settings.before());
-		var after = workspace.field(form, "打印后送纸（行）", settings.after());
-		var between = workspace.check("每份之间也送纸", settings.between());
+		var copies = workspace.field(form, string("ui_copies"), settings.copies());
+		var density = workspace.field(form, string("ui_density"), settings.density());
+		var before = workspace.field(form, string("ui_feed_before_lines"), settings.before());
+		var after = workspace.field(form, string("ui_feed_after_lines"), settings.after());
+		var between = workspace.check(string("ui_feed_between_copies"), settings.between());
 		form.addView(between);
-		Button applyDensity = button("仅应用浓度并回读", () -> {
+		Button applyDensity = button(string("ui_apply_and_verify_density"), () -> {
 			if (session == null || !session.canPrint())
 				return;
 			int value;
@@ -1223,9 +1221,9 @@ import java.util.concurrent.Executors;
 			}
 			P2Session printer = session;
 			new StudioDialog(this)
-			    .setTitle("将打印机浓度设为 " + value + "？")
+			    .setTitle(string("ui_set_density", value))
 			    .setNegativeButton(string("cancel"), null)
-			    .setPositiveButton("应用",
+			    .setPositiveButton(string("ui_apply"),
 				                   (dialog, which) -> {
 				                       if (session == printer)
 					                       printer.applyDensity(value);
@@ -1234,7 +1232,7 @@ import java.util.concurrent.Executors;
 		});
 		applyDensity.setEnabled(session != null && session.canPrint());
 		form.addView(applyDensity);
-		workspace.form("打印设置", form, () -> {
+		workspace.form(string("ui_print_settings"), form, () -> {
 			settings = new PrintOptions(workspace.number(copies, 1, 20), workspace.number(density, 0, 100),
 			                            workspace.number(before, 0, 2000), workspace.number(after, 0, 2000),
 			                            between.isChecked());
@@ -1248,12 +1246,12 @@ import java.util.concurrent.Executors;
 		if (printer == null || !printer.canPrint())
 			return;
 		LinearLayout form = column();
-		var lines = workspace.field(form, "送纸行数", Math.max(1, settings.after()));
-		workspace.form("确认送纸", form, () -> {
+		var lines = workspace.field(form, string("ui_feed_lines"), Math.max(1, settings.after()));
+		workspace.form(string("ui_confirm_feed"), form, () -> {
 			int count = workspace.number(lines, 1, 2000);
 			if (session != printer || !printer.canPrint())
 				return;
-			String id = history.start("手动送纸", count + " 行");
+			String id = history.start(string("ui_manual_feed"), string("ui_feed_lines") + " · " + count);
 			printer.feedPaper(count, outcome -> finishHistory(id, outcome));
 		});
 	}
@@ -1271,12 +1269,12 @@ import java.util.concurrent.Executors;
 		var header = card(materialPanel, string("saved_assets"));
 		var entries = materials.entries();
 		header.addView(
-		    label(entries.isEmpty() ? "在手绘工作台完成绘制后，点按「存为素材」。" : entries.size() + " 项素材", 14));
+		    label(entries.isEmpty() ? string("ui_finish_a_drawing_and_tap_save_as_asset") : string("ui_asset_count", entries.size()), 14));
 		for (var entry : entries)
 		{
 			var row = card(materialPanel, entry.name());
-			row.addView(actionRow(button("查看素材", () -> openMaterial(entry)),
-			                      button("插入排版", () -> useMaterial(entry, bytes -> {
+			row.addView(actionRow(button(string("ui_view_asset"), () -> openMaterial(entry)),
+			                      button(string("ui_add_to_layout"), () -> useMaterial(entry, bytes -> {
 				                             openPage.accept(0);
 				                             workspace.insertIllustration(bytes);
 			                             }))));
@@ -1292,9 +1290,9 @@ import java.util.concurrent.Executors;
 		           .setTitle(entry.name())
 		           .setView(rasterView(bytes))
 		           .setNegativeButton(
-		               "删除",
+		               string("ui_delete"),
 		               (dialog,
-					    which) -> confirmDelete("删除这项素材？", () -> materials.delete(entry), this::showMaterials))
+					    which) -> confirmDelete(string("ui_delete_this_asset"), () -> materials.delete(entry), this::showMaterials))
 		           .setPositiveButton(string("export_json"), (dialog, which) -> exportRaster(bytes, 9))
 		           .show());
 	}
@@ -1307,7 +1305,7 @@ import java.util.concurrent.Executors;
 		}
 		catch (Exception error)
 		{
-			new StudioDialog(this).setMessage("无法读取本地素材").setPositiveButton(string("close"), null).show();
+			new StudioDialog(this).setMessage(string("ui_cannot_read_asset")).setPositiveButton(string("close"), null).show();
 		}
 	}
 
@@ -1317,16 +1315,16 @@ import java.util.concurrent.Executors;
 		var body = column();
 		body.addView(rasterView(bytes), new LinearLayout.LayoutParams(-1, 0, 1));
 		var popup = new android.app.Dialog[1];
-		body.addView(button("恢复任务并编辑", () -> {
+		body.addView(button(string("ui_restore_and_edit"), () -> {
 			popup[0].dismiss();
 			new StudioDialog(this)
-			    .setTitle("恢复打印任务？")
-			    .setMessage("将把历史任务载入工作台，替换该模式中当前的内容。")
+			    .setTitle(string("ui_restore_print_job"))
+			    .setMessage(string("ui_this_replaces_the_current_content_in_that_mode"))
 			    .setNegativeButton(string("cancel"), null)
-			    .setPositiveButton("恢复", (dialog, which) -> restorePrint(id, bytes))
+			    .setPositiveButton(string("ui_restore"), (dialog, which) -> restorePrint(id, bytes))
 			    .show();
 		}));
-		body.addView(button("作为插画插入排版", () -> {
+		body.addView(button(string("ui_insert_as_illustration"), () -> {
 			popup[0].dismiss();
 			openPage.accept(0);
 			workspace.insertIllustration(bytes);
@@ -1353,7 +1351,7 @@ import java.util.concurrent.Executors;
 			{
 				main.post(() -> {
 					if (!isDestroyed())
-						new StudioDialog(this).setMessage("无法读取可编辑任务").setPositiveButton(string("close"), null).show();
+						new StudioDialog(this).setMessage(string("ui_cannot_open_editable_job")).setPositiveButton(string("close"), null).show();
 				});
 			}
 		});
@@ -1364,7 +1362,7 @@ import java.util.concurrent.Executors;
 		historyPanel.removeAllViews();
 		var rows = history.rows();
 		var heading = card(historyPanel, string("local_history"));
-		heading.addView(label(rows.length() == 0 ? "打印或送纸后，记录会出现在这里。" : rows.length() + " 条记录", 14));
+		heading.addView(label(rows.length() == 0 ? string("ui_print_and_feed_history_appears_here") : string("ui_history_count", rows.length()), 14));
 		var date = java.text.DateFormat.getDateTimeInstance();
 		for (int i = 0; i < rows.length(); i++)
 		{
@@ -1376,26 +1374,33 @@ import java.util.concurrent.Executors;
 			        getResources().getDisplayMetrics().density));
 			entry.setPadding(dp(16), dp(12), dp(16), dp(21));
 			entry.addView(label(row.optString("detail"), 14));
-			entry.addView(label(row.optString("status"), 15));
+			String outcome = switch (row.optString("status"))
+			{
+			case "发送中" -> string("history_sending");
+			case "应用退出，发送结果未知" -> string("history_interrupted");
+			case "已发送，请核对纸面" -> string("ble_sent");
+			default -> row.optString("status");
+			};
+			entry.addView(label(outcome, 15));
 			TextView time = label(date.format(new java.util.Date(row.optLong("time"))), 12);
 			time.setTextColor(color(MUTED));
 			entry.addView(time);
 			String id = row.optString("id");
 			Button delete =
-			    button("删除记录",
-				       () -> confirmDelete("删除这条记录及其打印内容？", () -> history.delete(id), this::showHistory));
+			    button(string("ui_delete_record"),
+				       () -> confirmDelete(string("ui_delete_this_record_and_its_content"), () -> history.delete(id), this::showHistory));
 			design.button(delete, StudioDesign.Action.DESTRUCTIVE);
 			delete.setEnabled(!"发送中".equals(row.optString("status")));
 			if (history.hasRaster(id))
 			{
-				Button content = button("查看打印内容", () -> {
+				Button content = button(string("ui_view_print_content"), () -> {
 					try
 					{
 						showPrintedContent(row.optString("title"), id);
 					}
 					catch (Exception error)
 					{
-						new StudioDialog(this).setMessage("无法读取打印内容").setPositiveButton(string("close"), null).show();
+						new StudioDialog(this).setMessage(string("ui_cannot_load_print_content")).setPositiveButton(string("close"), null).show();
 					}
 				});
 				entry.addView(actionRow(content, delete));

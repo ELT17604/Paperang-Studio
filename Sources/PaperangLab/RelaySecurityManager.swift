@@ -713,6 +713,7 @@ import PrintCore
 
 @MainActor struct RelaySecurityManager: View
 {
+	@AppStorage("studio.language") private var displayLanguage = StudioLanguage.system
 	@StateObject private var model: RelayAdminModel
 	init(
 		server: String, previewCredential: Binding<String>, clearPreview: @escaping () -> Void,
@@ -734,65 +735,65 @@ import PrintCore
 		{
 			HStack
 			{
-				SecureField("C 密钥或完整口令", text: $model.credential)
-				Button("登录")
+				SecureField(displayLanguage.label("C 密钥或完整口令"), text: $model.credential)
+				Button(displayLanguage.label("登录"))
 				{
 					model.perform
 				{
 					try await model.login()
 				} }
-				Button("所有者私钥登录")
+				Button(displayLanguage.label("所有者私钥登录"))
 				{
 					model.perform
 				{
 					try await model.privateLogin()
 				} }
-				Button("锁定", action: model.lock)
+				Button(displayLanguage.label("锁定"), action: model.lock)
 			}
 			HSplitView
 			{
 				VStack(alignment: .leading)
 				{
-					Picker("管理类别", selection: $model.section)
+					Picker(displayLanguage.label("管理类别"), selection: $model.section)
 					{
-						Text("凭证").tag("keys")
-						Text("身份").tag("identities")
-						Text("会话").tag("sessions")
-						Text("历史任务").tag("jobs")
-						Text("审计").tag("audit")
+						Text(displayLanguage.label("凭证")).tag("keys")
+						Text(displayLanguage.label("身份")).tag("identities")
+						Text(displayLanguage.label("会话")).tag("sessions")
+						Text(displayLanguage.label("历史任务")).tag("jobs")
+						Text(displayLanguage.label("审计")).tag("audit")
 					}.pickerStyle(.radioGroup)
-					TextField("稳定用户 ID 筛选", text: $model.userID).textFieldStyle(.roundedBorder)
-					Toggle("隐藏已吊销", isOn: $model.hideRevoked)
-					Picker("每页", selection: $model.pageSize)
+					TextField(displayLanguage.label("稳定用户 ID 筛选"), text: $model.userID).textFieldStyle(.roundedBorder)
+					Toggle(displayLanguage.label("隐藏已吊销"), isOn: $model.hideRevoked)
+					Picker(displayLanguage.label("每页"), selection: $model.pageSize)
 					{
 						ForEach([25, 50, 100], id: \.self)
 						{
 							Text(String($0)).tag($0)
 						}
 					}
-					Button("刷新")
+					Button(displayLanguage.label("刷新"))
 					{
 						model.perform
 					{
 						try await model.refresh()
 					} }
-					Button("新建凭证")
+					Button(displayLanguage.label("新建凭证"))
 					{
 						model.creating = true
 					}
-					Button("生成配对私钥")
+					Button(displayLanguage.label("生成配对私钥"))
 					{
 						model.perform
 					{
 						try await model.generateOwner()
 					} }
-					Button("登记公钥")
+					Button(displayLanguage.label("登记公钥"))
 					{
 						model.perform
 					{
 						try await model.trustPublicKey()
 					} }
-					Button("导出历史 JSONL")
+					Button(displayLanguage.label("导出历史 JSONL"))
 					{
 						model.perform
 					{
@@ -803,9 +804,9 @@ import PrintCore
 				{
 					HStack
 					{
-						Button("上一页", action: model.previousPage).disabled(!model.hasPrevious)
-						Text("第 \(model.pageNumber) 页")
-						Button("下一页")
+						Button(displayLanguage.label("上一页"), action: model.previousPage).disabled(!model.hasPrevious)
+						Text(displayLanguage.label("页码") + " \(model.pageNumber)")
+						Button(displayLanguage.label("下一页"))
 						{
 							model.perform
 						{
@@ -855,14 +856,14 @@ import PrintCore
 						} }.disabled(
 							!["keys", "identities", "sessions"].contains(model.section) || model.selected.isEmpty)
 					}
-					Button("确认纸面完成")
+					Button(displayLanguage.label("确认纸面完成"))
 					{
 						model.perform
 					{
 						try await model.confirm()
 					} }.disabled(
 						model.section != "jobs" || model.selectedRow?["state"] as? String != "sent")
-					Button("用于新凭证的现有身份")
+					Button(displayLanguage.label("用于新凭证的现有身份"))
 					{
 						model.existingIdentity =
 							model.selectedRow?[model.section == "identities" ? "id" : "user_id"] as? String ?? ""
@@ -873,7 +874,7 @@ import PrintCore
 				{
 					VStack(alignment: .leading, spacing: 8)
 					{
-						Text("记录详情").font(.headline)
+						Text(displayLanguage.label("记录详情")).font(.headline)
 						if !model.detailText.isEmpty
 						{
 							Text(model.detailText).textSelection(.enabled)
@@ -883,11 +884,11 @@ import PrintCore
 							Image(nsImage: image).resizable().interpolation(.none).scaledToFit().frame(maxWidth: 460)
 								.background(.white)
 						}
-						DisclosureGroup("原始 JSON / 新凭证（仅本次显示）")
+						DisclosureGroup(displayLanguage.label("原始 JSON / 新凭证（仅本次显示）"))
 						{
 							Text(model.details).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
 						}
-						Button("清除详情")
+						Button(displayLanguage.label("清除详情"))
 						{
 							model.details = ""
 							model.detailText = ""
@@ -932,35 +933,35 @@ import PrintCore
 		{
 			VStack(alignment: .leading, spacing: 12)
 			{
-				Text("新建凭证").font(.title2)
-				TextField("展示名称", text: $model.name)
-				Picker("权限", selection: $model.role)
+				Text(displayLanguage.label("新建凭证")).font(.title2)
+				TextField(displayLanguage.label("展示名称"), text: $model.name)
+				Picker(displayLanguage.label("权限"), selection: $model.role)
 				{
 					ForEach(["A", "B", "C", "M"], id: \.self)
 				{
 					Text($0)
 				} }
-				Picker("种类", selection: $model.kind)
+				Picker(displayLanguage.label("种类"), selection: $model.kind)
 				{
-					Text("随机密钥").tag("token")
-					Text("口令").tag("passphrase")
+					Text(displayLanguage.label("随机密钥")).tag("token")
+					Text(displayLanguage.label("口令")).tag("passphrase")
 				}.disabled(model.role == "M")
 				SecureField("自定义口令（空白随机生成）", text: $model.phrase)
-				Picker("身份", selection: $model.existingIdentity)
+				Picker(displayLanguage.label("身份"), selection: $model.existingIdentity)
 				{
-					Text("由服务器新建身份").tag("")
+					Text(displayLanguage.label("由服务器新建身份")).tag("")
 					ForEach(model.identityChoices, id: \.0)
 					{ id, name in Text(name + " · " + id).tag(id) }
 				}
 				Text("身份和凭证编号由服务器生成；选择现有身份可保留用量及历史关联。").font(.caption)
 				HStack
 				{
-					Button("取消")
+					Button(displayLanguage.label("取消"))
 					{
 						model.phrase = ""
 						model.creating = false
 					}
-					Button("创建")
+					Button(displayLanguage.label("创建"))
 					{
 						model.perform
 					{
@@ -983,29 +984,29 @@ import PrintCore
 	}
 	private var quotaEditor: some View
 	{
-		DisclosureGroup("用量与限额")
+		DisclosureGroup(displayLanguage.label("用量与限额"))
 		{
 			VStack(alignment: .leading)
 			{
-				Picker("对象", selection: $model.quotaTarget)
+				Picker(displayLanguage.label("对象"), selection: $model.quotaTarget)
 				{
-					Text("匿名默认").tag("anonymous")
-					Text("注册默认").tag("authenticated")
-					Text("所选身份").tag("selected")
+					Text(displayLanguage.label("匿名默认")).tag("anonymous")
+					Text(displayLanguage.label("注册默认")).tag("authenticated")
+					Text(displayLanguage.label("所选身份")).tag("selected")
 				}.onChange(of: model.quotaTarget)
 				{ _, _ in model.invalidateQuota() }
-				TextField("每小时任务数（空白继承）", text: $model.quotaJobs)
-				TextField("每小时内容量（空白继承）", text: $model.quotaUnits)
-				TextField("单次内容量（空白继承）", text: $model.quotaLength)
+				TextField(displayLanguage.label("每小时任务数（空白继承）"), text: $model.quotaJobs)
+				TextField(displayLanguage.label("每小时内容量（空白继承）"), text: $model.quotaUnits)
+				TextField(displayLanguage.label("单次内容量（空白继承）"), text: $model.quotaLength)
 				HStack
 				{
-					Button("读取")
+					Button(displayLanguage.label("读取"))
 					{
 						model.perform
 					{
 						try await model.quotaRequest(false)
 					} }
-					Button("保存")
+					Button(displayLanguage.label("保存"))
 					{
 						model.perform
 					{

@@ -19,8 +19,8 @@ internal sealed partial class WorkspaceWindow
 	private readonly RichEditBox layerText = new() { Height = 180, IsSpellCheckEnabled = false, AcceptsReturn = true };
 	private readonly ComboBox layerTypeface = Choice("选区字体", "Microsoft YaHei", "Arial", "Consolas");
 	private readonly NumberBox layerPointSize = Number("选区字号（pt）", 6, 72, 18);
-	private readonly CheckBox layerBold = new() { Content = "粗体" };
-	private readonly CheckBox layerItalic = new() { Content = "斜体" };
+	private readonly CheckBox layerBold = new() { Content = StudioLanguage.Text("粗体") };
+	private readonly CheckBox layerItalic = new() { Content = StudioLanguage.Text("斜体") };
 	private readonly CheckBox layerUnderline = new() { Content = "下划线" };
 	private readonly ComboBox layerConversion = Choice("对象黑白方式", "阈值", "Floyd–Steinberg", "有序抖动");
 	private readonly NumberBox layerThreshold = Number("对象黑白阈值", 0, 255, 128);
